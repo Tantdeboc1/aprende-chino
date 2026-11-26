@@ -28,6 +28,13 @@ test('Ajustes: activar "Alto contraste" persiste tras recargar la página', asyn
   await page.getByRole('button', { name: 'Perfil', exact: true }).click();
   await page.getByRole('button', { name: 'Ajustes' }).click();
 
+  const appearance = page.getByRole('region', { name: 'Apariencia y accesibilidad' });
+  const sample = appearance.getByRole('figure').getByText('你好，你最近怎么样？');
+  const sampleSize = await sample.evaluate(element => parseFloat(getComputedStyle(element).fontSize));
+  await appearance.getByRole('button', { name: 'Grande', exact: true }).click();
+  await expect.poll(() => sample.evaluate(element => parseFloat(getComputedStyle(element).fontSize)))
+    .toBeGreaterThan(sampleSize);
+
   const contrastRow = page.getByText('Alto contraste').locator('../..');
   const contrastToggle = contrastRow.getByRole('button');
   await expect(contrastToggle).toHaveAttribute('aria-pressed', 'false');

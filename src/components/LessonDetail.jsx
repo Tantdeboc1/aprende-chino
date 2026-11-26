@@ -11,7 +11,8 @@ import { useWindowSize } from '@/hooks/useWindowSize.js';
 import { useTranslation } from 'react-i18next';
 import { loc } from '@/utils/loc.js';
 import { locationComparison, topicWorkshop } from '@/data/topicWorkshop.js';
-import { defaultLessonTab, introductionStories, introductionWorkshops, lessonActivities, lessonIntroductions } from '@/data/lessonIntroductions.js';
+import { introductionStories, introductionWorkshops, lessonActivities, lessonIntroductions } from '@/data/lessonIntroductions.js';
+import { defaultLessonTab } from '@/data/lessonTabs.js';
 import LessonIntroduction from '@/components/LessonIntroduction.jsx';
 import LessonStoryPreview from '@/components/LessonStoryPreview.jsx';
 import { J } from '@/styles/tokens';
@@ -136,7 +137,10 @@ export default function LessonDetail({
   const introWorkshop = introductionWorkshops[lessonNum];
   const storyPreview = introductionStories[lessonNum];
   const activity = lessonActivities[lessonNum];
-  const [tab, setTab] = useState(defaultTab && (defaultTab !== 'intro' || hasIntro) ? defaultTab : (hasIntro ? 'intro' : 'study'));
+  const lessonVideos = LESSON_VIDEOS[lessonNum] || [];
+  const canOpenDefaultTab = defaultTab && (defaultTab !== 'intro' || hasIntro) &&
+    (defaultTab !== 'videos' || lessonVideos.length > 0);
+  const [tab, setTab] = useState(canOpenDefaultTab ? defaultTab : (hasIntro ? 'intro' : 'study'));
   const { width, height } = useWindowSize();
   // Accesibilidad: respeta "reducir movimiento" — sin confetti animado.
   const reduceMotion = useLocalSnapshot(motionReduced);
@@ -150,7 +154,6 @@ export default function LessonDetail({
   const videoLanguage = Math.max(0, VIDEO_LANGUAGES.indexOf(i18n.resolvedLanguage?.split('-')[0] || 'en'));
   const videoFormats = VIDEO_FORMATS[VIDEO_LANGUAGES[videoLanguage]];
   const videoLanguageLabels = VIDEO_LANGUAGE_LABELS[VIDEO_LANGUAGES[videoLanguage]];
-  const lessonVideos = LESSON_VIDEOS[lessonNum] || [];
   const [activeVideo, setActiveVideo] = useState(null);
   const [showSupp, setShowSupp] = useState(initialState?.showSupp || false);
   const [showLegend, setShowLegend] = useState(initialState?.showLegend || false);

@@ -21,7 +21,8 @@ import { APP_VERSION } from '@/utils/version.js';
 import { getThemePref, setThemePref } from '@/utils/theme.js';
 import { getFontScalePref, setFontScalePref } from '@/utils/fontScale.js';
 import { getHighContrast, setHighContrast } from '@/utils/highContrast.js';
-import { downloadBackup, restoreBackup } from '@/utils/backup.js';
+import { downloadBackup, inspectBackup, restoreBackup } from '@/utils/backup.js';
+import ReadingAid from '@/components/ui/ReadingAid.jsx';
 import { checkForUpdate } from '@/utils/pwaUpdate.js';
 import { getSoundPrefs, setSoundPrefs } from '@/utils/soundPrefs.js';
 import { assetUrl } from '@/utils/assets';
@@ -36,6 +37,25 @@ const LANGUAGES = [
   { code: 'it', name: 'Italiano',  cn: '意' },
   { code: 'pt', name: 'Português', cn: '葡' },
 ];
+
+function ReadingPreview({ aids }) {
+  const { t } = useTranslation();
+  const pinyin = <span lang="zh-Latn-pinyin">Nǐ hǎo, nǐ zuìjìn zěnmeyàng?</span>;
+  const translation = t('settings_preview_translation');
+
+  return (
+    <figure className="mt-3 space-y-1 rounded-xl border border-[var(--hair)] bg-[var(--paper)] p-3">
+      <figcaption className="text-sm font-semibold text-[var(--ink-soft)]">{t('settings_reading_preview')}</figcaption>
+      <p lang="zh-Hans" className="font-cn text-2xl text-[var(--ink)]">你好，你最近怎么样？</p>
+      <p className="text-base text-[var(--jade-deep)]">
+        {aids ? <ReadingAid key={aids.pinyin} kind="pinyin">{pinyin}</ReadingAid> : pinyin}
+      </p>
+      <p className="text-sm text-[var(--ink-soft)]">
+        {aids ? <ReadingAid key={aids.translation} kind="translation">{translation}</ReadingAid> : translation}
+      </p>
+    </figure>
+  );
+}
 
 // ─── Toggle reutilizable (mismo estilo que música/intros) ────────────────────
 function PrefToggle({ label, hint, value, onChange, first = false }) {
@@ -346,22 +366,53 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
   // ── Exportar / importar progreso (backup local en JSON) ─────────────
   const importInputRef = useRef(null);
   const [importMsg, setImportMsg] = useState(null); // { ok: bool, text: string }
+  const [pendingBackup, setPendingBackup] = useState(null);
+  const [importBusy, setImportBusy] = useState(false);
+  const backupReviewRef = useRef(null);
+  useEffect(() => { if (pendingBackup) backupReviewRef.current?.focus(); }, [pendingBackup]);
 
   const handleImportFile = async (e) => {
     const file = e.target.files?.[0];
     e.target.value = ''; // permite re-seleccionar el mismo archivo
-    if (!file) return;
+    if (!file || importBusy) return;
+    setImportBusy(true);
+    setPendingBackup(null);
+    setImportMsg(null);
     try {
       const text = await file.text();
-      restoreBackup(text);
-      // En modo Google subimos el snapshot importado (si no, el pull de la
-      // nube en el próximo arranque pisaría lo importado).
-      if (mode === 'google') { try { await pushSnapshot(); } catch { /* noop */ } }
-      setImportMsg({ ok: true, text: t('settings_import_ok', 'Progreso importado. Recargando…') });
-      setTimeout(() => window.location.reload(), 900);
+      setPendingBackup({ text, ...inspectBackup(text) });
     } catch {
       setImportMsg({ ok: false, text: t('settings_import_error', 'Archivo no válido: usa un backup exportado desde la app.') });
+    } finally {
+      setImportBusy(false);
     }
+  };
+
+  const confirmImport = async () => {
+    if (!pendingBackup || importBusy) return;
+    setImportBusy(true);
+    setImportMsg(null);
+    try {
+      restoreBackup(pendingBackup.text);
+    } catch {
+      setImportMsg({ ok: false, text: t('settings_backup_write_error') });
+      setImportBusy(false);
+      return;
+    }
+    setPendingBackup(null);
+    // Guarda primero en la nube para que el arranque recupere los datos importados.
+    if (mode === 'google') {
+      let synced = false;
+      try { synced = await pushSnapshot(); } catch { /* Keep the restored data available locally. */ }
+      if (!synced) {
+        bumpLocalDataRev();
+        setImportMsg({ ok: true, text: t('settings_backup_sync_pending') });
+        setImportBusy(false);
+        return;
+      }
+    }
+    setImportMsg({ ok: true, text: t('settings_import_ok', 'Progreso importado. Recargando…') });
+    setTimeout(() => window.location.reload(), 900);
   };
 
   // Tras cualquier cambio de perfil, sincroniza con Firestore (no-op en
@@ -657,6 +708,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
               onClick={() => setLearningPrefs({ [kind]: value })} className="rounded-xl px-3 py-2 text-xs font-semibold"
               style={{ background: aids[kind] === value ? J.jadeBg : J.paper, color: J.inkSoft, border: `1px solid ${J.hair}` }}>{t('settings_aid_' + value)}</button>)}</div>
           </div>)}
+          <ReadingPreview aids={aids} />
         </JCard>
         </section>
         <section id="settings-appearance" className="settings-group" aria-labelledby="settings-title-appearance"><h2 id="settings-title-appearance" className="settings-group-title">{t('settings_group_appearance')}</h2>
@@ -722,6 +774,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
           <p style={{ margin: '10px 0 0', fontSize: '0.6875rem', color: J.mute }}>
             {t('settings_text_size_hint', 'Agranda todo el texto de la app para leerlo mejor.')}
           </p>
+          <ReadingPreview />
         </JCard>
 
         {/* ─── Alto contraste (accesibilidad) ──────────────────────────── */}
@@ -932,6 +985,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
             </button>
             <button
               onClick={() => importInputRef.current?.click()}
+              disabled={importBusy}
               style={{
                 flex: 1, padding: '12px 10px', borderRadius: 14,
                 border: `1px solid ${J.hair}`, background: J.paperHi,
@@ -943,11 +997,37 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
             <input
               ref={importInputRef}
               type="file"
+              aria-label={t('settings_import')}
               accept=".json,application/json"
               onChange={handleImportFile}
               style={{ display: 'none' }}
             />
           </div>
+          {pendingBackup && (
+            <section className="mb-3 space-y-3 rounded-xl border border-[var(--hair)] bg-[var(--paper)] p-3"
+              aria-labelledby="settings-backup-review">
+              <h3 id="settings-backup-review" ref={backupReviewRef} tabIndex={-1} className="font-semibold">
+                {t('settings_backup_review')}
+              </h3>
+              <dl className="space-y-1 break-words text-sm">
+                <div><dt className="inline font-semibold">{t('settings_backup_date')} </dt>
+                  <dd className="inline">{pendingBackup.date ? new Intl.DateTimeFormat(i18n.resolvedLanguage || i18n.language,
+                    { dateStyle: 'medium', timeStyle: 'short' }).format(pendingBackup.date) : '—'}</dd></div>
+                <div><dt className="inline font-semibold">{t('settings_backup_profile')} </dt>
+                  <dd className="inline">{pendingBackup.name || '—'}</dd></div>
+              </dl>
+              <p className="text-sm">{t(mode === 'google' ? 'settings_backup_replace_cloud' : 'settings_backup_replace')}</p>
+              <ul className="list-disc pl-5 text-sm">
+                {pendingBackup.groups.map(group => <li key={group}>{t(`settings_backup_group_${group}`)}</li>)}
+              </ul>
+              <div className="flex flex-wrap gap-2">
+                <button type="button" onClick={() => setPendingBackup(null)} disabled={importBusy}
+                  className="min-h-11 rounded-xl border border-[var(--hair)] px-4 font-semibold">{t('settings_cancel')}</button>
+                <button type="button" onClick={confirmImport} disabled={importBusy}
+                  className="min-h-11 rounded-xl bg-[var(--jade)] px-4 font-semibold text-[var(--on-accent)]">{t('settings_backup_confirm')}</button>
+              </div>
+            </section>
+          )}
           {importMsg && (
             <p role="status" style={{
               fontSize: '0.78125rem', textAlign: 'center', marginBottom: 12,

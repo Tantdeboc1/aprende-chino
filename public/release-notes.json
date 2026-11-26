@@ -1,35 +1,59 @@
 {
-  "version": "v0.9.5",
+  "version": "v0.9.8",
   "notes": {
     "es": [
-      "Los ocho temas empiezan con una escena ilustrada, una frase con audio y acceso directo a la historia completa.",
-      "Practica con ejercicios más variados para cada tema, explicaciones de gramática ampliadas y un plano interactivo para distinguir 在, 有 y 是.",
-      "Actualizamos los vídeos y ampliamos la Biblioteca con libros en español e inglés."
+      "Los ocho temas tienen nuevas conversaciones para practicar. Añadimos 24 frases modelo y 24 ejercicios, con un diálogo con audio y transcripción por tema.",
+      "En el Quiz rápido puedes revisar y repetir solo tus fallos. Continuar recupera la última pestaña de tu lección y Repaso permite elegir 5, 10 o 20 tarjetas por tanda.",
+      "Activa «Escucha primero» en las historias para oír cada frase antes de leerla. Las transcripciones de los ejercicios respetan tu ajuste de pinyin.",
+      "El diccionario acepta pinyin con marcas de tono, números o sin tonos. También encuentra traducciones de varias palabras aunque escribas sin tildes o con espacios de más.",
+      "En Ajustes puedes revisar una copia antes de restaurarla y probar el pinyin, la traducción y el tamaño del texto con una frase de muestra.",
+      "El examen de vocabulario ahora se llama «Práctica HSK 1».",
+      "Corregimos un fallo de arranque en Chrome Mobile 90 y un problema del minijuego de escritura. El JavaScript principal pesa alrededor de un 15 % menos comprimido."
     ],
     "en": [
-      "All eight units now open with an illustrated scene, a line with audio, and a link to the full story.",
-      "Try more varied unit exercises, expanded grammar explanations, and an interactive map for practicing 在, 有, and 是.",
-      "We updated the videos and added Spanish and English books to the Library."
+      "All eight units have new conversations to practise. We added 24 model sentences and 24 exercises, with an audio dialogue and transcript in each unit.",
+      "In the Quick Quiz, review and retry only missed questions. Continue reopens the last tab in your lesson, and Review lets you choose 5, 10 or 20 cards per batch.",
+      "Turn on ‘Listen first’ in stories to hear each line before reading it. Exercise transcripts follow your pinyin preference.",
+      "The dictionary accepts pinyin with tone marks, tone numbers or no tones. It also finds multiword translations typed without accents or with extra spaces.",
+      "In Settings, review a backup before restoring it and try out pinyin, translation and text size with a sample sentence.",
+      "The vocabulary test is now called ‘HSK 1 Practice’.",
+      "We fixed a startup crash in Chrome Mobile 90 and an issue in handwriting practice. The main JavaScript bundle is about 15% smaller when compressed."
     ],
     "fr": [
-      "Les huit unités s’ouvrent sur une scène illustrée, une phrase avec audio et un lien vers l’histoire complète.",
-      "Retrouve des exercices plus variés, des explications grammaticales enrichies et un plan interactif pour distinguer 在, 有 et 是.",
-      "Les vidéos ont été mises à jour et la bibliothèque accueille de nouveaux livres en espagnol et en anglais."
+      "Les huit unités proposent de nouvelles conversations. Nous avons ajouté 24 phrases modèles et 24 exercices, avec un dialogue audio et sa transcription dans chaque unité.",
+      "Dans le quiz rapide, révise et refais uniquement les questions ratées. « Continuer » rouvre le dernier onglet de ta leçon, et la révision propose des séries de 5, 10 ou 20 cartes.",
+      "Active « Écouter d’abord » dans les histoires pour entendre chaque réplique avant de la lire. Les transcriptions des exercices suivent ton réglage de pinyin.",
+      "Le dictionnaire accepte le pinyin avec des accents de ton, des chiffres ou sans tons. Il retrouve aussi les traductions de plusieurs mots saisies sans accents ou avec des espaces en trop.",
+      "Dans les paramètres, tu peux vérifier une sauvegarde avant de la restaurer et essayer le pinyin, la traduction et la taille du texte sur une phrase d’exemple.",
+      "Le test de vocabulaire s’appelle désormais « Entraînement HSK 1 ».",
+      "Nous avons corrigé un plantage au démarrage dans Chrome Mobile 90 et un problème dans le jeu d’écriture. Le fichier JavaScript principal compressé est environ 15 % plus léger."
     ],
     "de": [
-      "Alle acht Lektionen beginnen mit einer illustrierten Szene, einem Satz mit Audio und einem Link zur ganzen Geschichte.",
-      "Übe mit abwechslungsreicheren Aufgaben, ausführlicheren Grammatikerklärungen und einem interaktiven Stadtplan für 在, 有 und 是.",
-      "Die Videos wurden aktualisiert und die Bibliothek um spanische und englische Bücher erweitert."
+      "Alle acht Lektionen bieten neue Gespräche zum Üben. Dazu kommen 24 Beispielsätze und 24 Übungen, mit einem Audiodialog und Transkript pro Lektion.",
+      "Im Schnellquiz kannst du deine Fehler ansehen und nur die falsch beantworteten Fragen wiederholen. „Fortsetzen“ öffnet den letzten Tab deiner Lektion. Bei der Wiederholung kannst du zwischen 5, 10 und 20 Karten wählen.",
+      "Aktiviere in Geschichten „Zuerst hören“, um jede Zeile vor dem Lesen anzuhören. Übungstranskripte berücksichtigen deine Pinyin-Einstellung.",
+      "Das Wörterbuch nimmt Pinyin mit Tonzeichen, Tonzahlen oder ohne Töne an. Es findet auch mehrteilige Übersetzungen ohne Akzente oder mit zusätzlichen Leerzeichen.",
+      "In den Einstellungen kannst du eine Sicherung vor dem Wiederherstellen prüfen und Pinyin, Übersetzung und Textgröße an einem Beispielsatz ausprobieren.",
+      "Der Wortschatztest heißt jetzt „HSK-1-Übung“.",
+      "Wir haben einen Absturz beim Start in Chrome Mobile 90 und einen Fehler in der Schreibübung behoben. Die komprimierte JavaScript-Hauptdatei ist rund 15 % kleiner."
     ],
     "it": [
-      "Tutte e otto le unità si aprono con una scena illustrata, una frase con audio e un link alla storia completa.",
-      "Troverai esercizi più vari, spiegazioni grammaticali ampliate e una mappa interattiva per distinguere 在, 有 e 是.",
-      "Abbiamo aggiornato i video e aggiunto alla biblioteca nuovi libri in spagnolo e in inglese."
+      "Tutte e otto le unità propongono nuove conversazioni. Abbiamo aggiunto 24 frasi modello e 24 esercizi, con un dialogo audio e la trascrizione per ogni unità.",
+      "Nel quiz rapido puoi rivedere e ripetere solo le domande sbagliate. «Continua» riapre l’ultima scheda della lezione e nel ripasso puoi scegliere tra 5, 10 o 20 schede.",
+      "Attiva «Ascolta prima» nelle storie per sentire ogni battuta prima di leggerla. Le trascrizioni degli esercizi rispettano le tue preferenze per il pinyin.",
+      "Il dizionario accetta il pinyin con segni tonali, numeri o senza toni. Trova anche traduzioni di più parole scritte senza accenti o con spazi in più.",
+      "Nelle impostazioni puoi controllare un backup prima di ripristinarlo e provare pinyin, traduzione e dimensione del testo con una frase di esempio.",
+      "La prova di vocabolario ora si chiama «Pratica HSK 1».",
+      "Abbiamo corretto un arresto anomalo all’avvio in Chrome Mobile 90 e un problema nell’esercizio di scrittura. Il file JavaScript principale compresso pesa circa il 15% in meno."
     ],
     "pt": [
-      "As oito unidades começam com uma cena ilustrada, uma frase com áudio e uma ligação para a história completa.",
-      "Pratica com exercícios mais variados, explicações de gramática mais completas e um mapa interativo para distinguir 在, 有 e 是.",
-      "Atualizámos os vídeos e acrescentámos à biblioteca livros em espanhol e em inglês."
+      "Os oito temas têm novas conversas para praticar. Acrescentámos 24 frases-modelo e 24 exercícios, com um diálogo áudio e a respetiva transcrição em cada tema.",
+      "No quiz rápido, podes rever e repetir só as perguntas que falhaste. «Continuar» reabre o último separador da lição e a revisão permite escolher 5, 10 ou 20 cartões por ronda.",
+      "Ativa «Ouvir primeiro» nas histórias para ouvires cada fala antes de a leres. As transcrições dos exercícios respeitam a tua preferência de pinyin.",
+      "O dicionário aceita pinyin com marcas de tom, números ou sem tons. Também encontra traduções de várias palavras escritas sem acentos ou com espaços a mais.",
+      "Nas definições, podes rever uma cópia antes de a restaurar e experimentar o pinyin, a tradução e o tamanho do texto com uma frase de exemplo.",
+      "O teste de vocabulário chama-se agora «Prática HSK 1».",
+      "Corrigimos uma falha no arranque em Chrome Mobile 90 e um problema no exercício de escrita. O ficheiro JavaScript principal comprimido é cerca de 15% mais pequeno."
     ]
   }
 }

@@ -1,6 +1,6 @@
 import PracticeBreadcrumb from './components/ui/PracticeBreadcrumb.jsx';
 import { exerciseReturnScreen } from '@/utils/exerciseReturn.js';
-import { defaultLessonTab } from '@/data/lessonIntroductions.js';
+import { defaultLessonTab } from '@/data/lessonTabs.js';
 import { assetUrl } from './utils/assets';
 import { hanziCharDataLoader } from './utils/hanziCharData.js';
 import { useState, useEffect, useMemo, useCallback, Suspense, useRef } from "react";
@@ -269,20 +269,19 @@ export default function App() {
     return () => window.removeEventListener('online', retrySync);
   }, []);
 
-  // Skill-only activities do not necessarily update character progress.
-  // Queue their history through the same debounced account snapshot.
-  useEffect(() => {
-    const syncSkills = () => {
-      if (modeRef.current !== 'google') return;
-      clearTimeout(pushTimerRef.current);
-      pushTimerRef.current = setTimeout(async () => {
-        const synced = await pushSnapshotRef.current();
-        window.dispatchEvent(new CustomEvent('progress-save-status', { detail: synced ? 'synced' : 'offline' }));
-      }, 1500);
-    };
-    window.addEventListener('skill-progress-saved', syncSkills);
-    return () => window.removeEventListener('skill-progress-saved', syncSkills);
+  // Skill and lesson navigation changes can be saved without changing character progress.
+  const scheduleAccountSnapshot = useCallback(() => {
+    if (modeRef.current !== 'google') return;
+    clearTimeout(pushTimerRef.current);
+    pushTimerRef.current = setTimeout(async () => {
+      const synced = await pushSnapshotRef.current();
+      window.dispatchEvent(new CustomEvent('progress-save-status', { detail: synced ? 'synced' : 'offline' }));
+    }, 1500);
   }, []);
+  useEffect(() => {
+    window.addEventListener('skill-progress-saved', scheduleAccountSnapshot);
+    return () => window.removeEventListener('skill-progress-saved', scheduleAccountSnapshot);
+  }, [scheduleAccountSnapshot]);
 
   // Deep link inicial (#/lesson/3, #/stories…): solo si ya hay perfil creado.
   const [initialNav] = useState(() => (loadUserName() ? parseHash(window.location.hash) : null));
@@ -631,12 +630,28 @@ export default function App() {
   }, [allCharacters, selectedLesson, showSupplementary]);
 
   // Navegar al detalle de lección
-  const goToLesson = (num) => {
-    setSelectedLesson(num);
+  const rememberLesson = (num, tab) => {
     setLastLesson(num);
-    try { localStorage.setItem(STORAGE_KEYS.LAST_LESSON, String(num)); } catch { /* la lección sigue accesible en esta sesión */ }
-    if (mode === 'google') pushSnapshot();
-    setLessonDetailTab(defaultLessonTab(num));
+    try {
+      localStorage.setItem(STORAGE_KEYS.LAST_LESSON, String(num));
+      localStorage.setItem(STORAGE_KEYS.LAST_LESSON_TAB, `${num}:${tab}`);
+    } catch { /* la lección sigue accesible en esta sesión */ }
+    scheduleAccountSnapshot();
+  };
+
+  const goToLesson = (num, resume = false) => {
+    let tab = defaultLessonTab(num);
+    if (resume) {
+      try {
+        const [lesson, savedTab] = (localStorage.getItem(STORAGE_KEYS.LAST_LESSON_TAB) || '').split(':');
+        if (Number(lesson) === num && ['intro', 'study', 'vocab', 'grammar', 'exercises', 'videos', 'culture'].includes(savedTab)) {
+          tab = savedTab;
+        }
+      } catch { /* abre la pestaña inicial */ }
+    }
+    setSelectedLesson(num);
+    setLessonDetailTab(tab);
+    rememberLesson(num, tab);
     setLearnSection(null); setCharacterSection(null); setToneSection(null);
     setRadicalSection(null); setWritingSection(null); setDailySection(null);
     setScreen('lesson-detail');
@@ -826,6 +841,7 @@ export default function App() {
           progress={progress}
           allCharacters={allCharacters}
           onSelectLesson={goToLesson}
+          onResumeLesson={num => goToLesson(num, true)}
           onSelectIntro={goToIntro}
           onSelectClassifiers={() => setScreen('classifiers')}
           onSelectConnectors={handleStartConnectors}
@@ -906,7 +922,10 @@ export default function App() {
               }}
               speakChinese={speak}
               defaultTab={lessonDetailTab}
-              onTabChange={setLessonDetailTab}
+              onTabChange={tab => {
+                setLessonDetailTab(tab);
+                rememberLesson(selectedLesson, tab);
+              }}
               onTrackSeen={handleStudySeen}
             />
           </Suspense>

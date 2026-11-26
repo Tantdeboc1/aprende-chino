@@ -129,5 +129,27 @@ describe('Quiz de caracteres — acierto/fallo determinista', () => {
       fireEvent.click(screen.getAllByRole('button').at(-1)); // Next / Ver resultados
     }
     expect(screen.getByText('10/10')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Retry missed questions' })).toBeNull();
+  });
+
+  it('repite solo las preguntas falladas y limpia el resumen tras acertarlas', () => {
+    const onTrackResult = vi.fn();
+    render(<Quiz goBack={() => {}} characters={CHARS} onTrackResult={onTrackResult} />);
+    startQuiz();
+    for (let i = 0; i < 10; i++) {
+      fireEvent.click(optionButtons()[i === 0 ? 0 : 3]);
+      fireEvent.keyDown(window, { key: 'Enter' });
+    }
+    const missedWord = onTrackResult.mock.calls[0][0];
+    expect(screen.getByText('9/10')).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Retry missed questions' }));
+
+    expect(screen.getByText(missedWord.char)).toBeTruthy();
+    expect(screen.getByText(/1\/1 · 0/)).toBeTruthy();
+    fireEvent.click(optionButtons()[3]);
+    fireEvent.keyDown(window, { key: 'Enter' });
+    expect(onTrackResult).toHaveBeenLastCalledWith(missedWord, true);
+    expect(screen.getByText('1/1')).toBeTruthy();
+    expect(screen.queryByRole('button', { name: 'Retry missed questions' })).toBeNull();
   });
 });

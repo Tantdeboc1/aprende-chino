@@ -186,6 +186,18 @@ const grammarData = {
           ],
         },
       },
+      {
+        id: 'p5',
+        pattern: '再见！',
+        pinyin: 'Zàijiàn!',
+        translation: T("¡Hasta luego!", "Goodbye!", "Au revoir !", "Auf Wiedersehen!", "Arrivederci!", "Até logo!"),
+        explanation: T("Usa 谢谢 para dar las gracias, 不客气 para responder y 再见 para despedirte.", "Use 谢谢 to say thanks, 不客气 to reply and 再见 to say goodbye.", "Utilise 谢谢 pour remercier, 不客气 pour répondre et 再见 pour dire au revoir.", "Bedanke dich mit 谢谢, antworte mit 不客气 und verabschiede dich mit 再见.", "Usa 谢谢 per ringraziare, 不客气 per rispondere e 再见 per salutare.", "Usa 谢谢 para agradecer, 不客气 para responder e 再见 para te despedires."),
+        examples: [
+          { zh: '谢谢！', pinyin: 'Xièxie!', translation: T("¡Gracias!", "Thank you!", "Merci !", "Danke!", "Grazie!", "Obrigado/a!") },
+          { zh: '不客气。', pinyin: 'Bú kèqi.', translation: T("De nada.", "You’re welcome.", "De rien.", "Gern geschehen.", "Di niente.", "De nada.") },
+          { zh: '再见！', pinyin: 'Zàijiàn!', translation: T("¡Hasta luego!", "Goodbye!", "Au revoir !", "Auf Wiedersehen!", "Arrivederci!", "Até logo!") },
+        ],
+      },
     ],
     structures: [
       {
@@ -380,6 +392,25 @@ const grammarData = {
           { zh: '我不是日本人。', pinyin: 'Wǒ bú shì Rìběn rén.', translation: T('No soy japonés/a.', 'I am not Japanese.', 'Je ne suis pas japonais/e.', 'Ich bin kein Japaner/keine Japanerin.', 'Non sono giapponese.', 'Não sou japonês/a.') },
           { zh: '他不是老师。', pinyin: 'Tā bú shì lǎoshī.', translation: T('Él no es profesor.', 'He is not a teacher.', "Il n'est pas professeur.", 'Er ist kein Lehrer.', 'Lui non è insegnante.', 'Ele não é professor.') },
           { zh: '这不是我的书。', pinyin: 'Zhè bú shì wǒ de shū.', translation: T('Este no es mi libro.', 'This is not my book.', "Ce n'est pas mon livre.", 'Das ist nicht mein Buch.', 'Questo non è il mio libro.', 'Este não é o meu livro.') },
+        ],
+      },
+      {
+        id: 'p5',
+        pattern: '请再说一遍。',
+        pinyin: 'Qǐng zài shuō yí biàn.',
+        translation: T('Repítelo, por favor.', 'Please say that again.', 'Répète, s’il te plaît.', 'Sag das bitte noch einmal.', 'Ripetilo, per favore.', 'Repete, por favor.'),
+        explanation: T(
+          'Si no has entendido algo, di 我没听懂. Usa 请再说一遍 para pedir que te lo repitan. Si necesitas que hablen más despacio, pregunta 你能说慢一点吗？',
+          'If you did not understand what you heard, say 我没听懂. Use 请再说一遍 to ask for a repeat. If you need the speaker to slow down, ask 你能说慢一点吗？',
+          'Si tu n’as pas compris ce que tu as entendu, dis 我没听懂. Utilise 请再说一遍 pour demander de répéter. Si tu veux que la personne parle plus lentement, demande 你能说慢一点吗？',
+          'Wenn du etwas nicht verstanden hast, sag 我没听懂. Bitte mit 请再说一遍 um eine Wiederholung. Wenn dein Gegenüber langsamer sprechen soll, frag 你能说慢一点吗？',
+          'Se non hai capito quello che hai sentito, di’ 我没听懂. Usa 请再说一遍 per chiedere di ripetere. Per chiedere di parlare più lentamente, usa 你能说慢一点吗？',
+          'Se não percebeste o que ouviste, diz 我没听懂. Usa 请再说一遍 para pedir que repitam. Para pedir que falem mais devagar, pergunta 你能说慢一点吗？',
+        ),
+        examples: [
+          { zh: '对不起，我没听懂。', pinyin: 'Duìbuqǐ, wǒ méi tīng dǒng.', translation: T('Perdona, no he entendido.', 'Sorry, I didn’t understand.', 'Désolé, je n’ai pas compris.', 'Entschuldigung, ich habe das nicht verstanden.', 'Scusa, non ho capito.', 'Desculpa, não percebi.') },
+          { zh: '请再说一遍。', pinyin: 'Qǐng zài shuō yí biàn.', translation: T('Repítelo, por favor.', 'Please say that again.', 'Répète, s’il te plaît.', 'Sag das bitte noch einmal.', 'Ripetilo, per favore.', 'Repete, por favor.') },
+          { zh: '你能说慢一点吗？', pinyin: 'Nǐ néng shuō màn yìdiǎn ma?', translation: T('¿Puedes hablar un poco más despacio?', 'Can you speak a little more slowly?', 'Peux-tu parler un peu plus lentement ?', 'Kannst du etwas langsamer sprechen?', 'Puoi parlare un po’ più lentamente?', 'Podes falar um pouco mais devagar?') },
         ],
       },
     ],
@@ -578,6 +609,18 @@ const grammarData = {
           { zh: '两个问题', pinyin: 'liǎng gè wèntí', translation: T('dos preguntas', 'two questions', 'deux questions', 'zwei Fragen', 'due domande', 'duas perguntas') },
         ],
       },
+      {
+        id: 'p5',
+        pattern: '这是我姐姐。',
+        pinyin: 'Zhè shì wǒ jiějie.',
+        translation: T("Esta es mi hermana mayor.", "This is my older sister.", "Voici ma grande sœur.", "Das ist meine ältere Schwester.", "Questa è mia sorella maggiore.", "Esta é a minha irmã mais velha."),
+        explanation: T("Usa 这是 para presentar a alguien. Luego añade una frase para contar algo sobre esa persona.", "Use 这是 to introduce someone. Then add a sentence to say something about them.", "Utilise 这是 pour présenter quelqu’un. Ajoute ensuite une phrase à son sujet.", "Stelle jemanden mit 这是 vor. Erzähle dann in einem Satz etwas über die Person.", "Usa 这是 per presentare qualcuno. Poi aggiungi una frase su quella persona.", "Usa 这是 para apresentar alguém. Depois acrescenta uma frase sobre essa pessoa."),
+        examples: [
+          { zh: '这是我姐姐。', pinyin: 'Zhè shì wǒ jiějie.', translation: T("Esta es mi hermana mayor.", "This is my older sister.", "Voici ma grande sœur.", "Das ist meine ältere Schwester.", "Questa è mia sorella maggiore.", "Esta é a minha irmã mais velha.") },
+          { zh: '她在北京学习。', pinyin: 'Tā zài Běijīng xuéxí.', translation: T("Estudia en Pekín.", "She studies in Beijing.", "Elle étudie à Pékin.", "Sie studiert in Peking.", "Studia a Pechino.", "Ela estuda em Pequim.") },
+          { zh: '这是我弟弟。他是学生。', pinyin: 'Zhè shì wǒ dìdi. Tā shì xuésheng.', translation: T("Este es mi hermano menor. Es estudiante.", "This is my younger brother. He is a student.", "Voici mon petit frère. Il est étudiant.", "Das ist mein jüngerer Bruder. Er ist Schüler.", "Questo è mio fratello minore. È studente.", "Este é o meu irmão mais novo. É estudante.") },
+        ],
+      },
     ],
     structures: [
       {
@@ -772,6 +815,18 @@ const grammarData = {
           { zh: '上午九点有课。', pinyin: 'Shàngwǔ jiǔ diǎn yǒu kè.', translation: T('A las nueve de la mañana hay clase.', 'There is class at 9 a.m.', 'À 9 h du matin il y a cours.', 'Um 9 Uhr vormittags ist Unterricht.', 'Alle 9 di mattina c\'è lezione.', 'Às 9 da manhã há aula.') },
           { zh: '下午两点半', pinyin: 'xiàwǔ liǎng diǎn bàn', translation: T('las dos y media de la tarde', 'half past two in the afternoon', 'deux heures et demie de l\'après-midi', 'halb drei nachmittags', 'le due e mezza del pomeriggio', 'duas e meia da tarde') },
           { zh: '晚上我不忙。', pinyin: 'Wǎnshang wǒ bù máng.', translation: T('Por la noche no estoy ocupado/a.', "I'm not busy in the evening.", 'Le soir je ne suis pas occupé/e.', 'Abends bin ich nicht beschäftigt.', 'La sera non sono occupato/a.', 'À noite não estou ocupado/a.') },
+        ],
+      },
+      {
+        id: 'p5',
+        pattern: '三点可以吗？',
+        pinyin: 'Sān diǎn kěyǐ ma?',
+        translation: T('¿Te va bien a las tres?', 'Does three o’clock work for you?', 'Trois heures, ça te va ?', 'Passt dir drei Uhr?', 'Ti va bene alle tre?', 'Às três pode ser?'),
+        explanation: T('Propón una hora con la hora seguida de 可以吗. Para rechazarla, di 不行 y propón otra. 好 expresa que aceptas.', 'Suggest a time by putting it before 可以吗. To decline, say 不行 and suggest another time. 好 shows you agree.', 'Propose une heure en la plaçant avant 可以吗. Pour refuser, dis 不行 et propose une autre heure. 好 indique que tu acceptes.', 'Schlage eine Uhrzeit vor, indem du 可以吗 anhängst. Passt sie nicht, sag 不行 und schlage eine andere vor. Mit 好 stimmst du zu.', 'Proponi un orario mettendolo prima di 可以吗. Per rifiutare, di’ 不行 e proponi un altro orario. 好 indica che accetti.', 'Propõe uma hora colocando 可以吗 a seguir. Para recusar, diz 不行 e propõe outra hora. 好 indica que aceitas.'),
+        examples: [
+          { zh: '三点可以吗？', pinyin: 'Sān diǎn kěyǐ ma?', translation: T('¿Te va bien a las tres?', 'Does three o’clock work for you?', 'Trois heures, ça te va ?', 'Passt dir drei Uhr?', 'Ti va bene alle tre?', 'Às três pode ser?') },
+          { zh: '三点不行。四点可以吗？', pinyin: 'Sān diǎn bù xíng. Sì diǎn kěyǐ ma?', translation: T('A las tres no puedo. ¿A las cuatro te va bien?', 'I can’t at three. Does four work?', 'Je ne peux pas à trois heures. Quatre heures, ça te va ?', 'Um drei kann ich nicht. Passt dir vier Uhr?', 'Alle tre non posso. Ti va bene alle quattro?', 'Às três não posso. Às quatro pode ser?') },
+          { zh: '好，四点见！', pinyin: 'Hǎo, sì diǎn jiàn!', translation: T('Vale, ¡nos vemos a las cuatro!', 'Okay, see you at four!', 'D’accord, à quatre heures !', 'Gut, bis um vier!', 'Va bene, ci vediamo alle quattro!', 'Está bem, até às quatro!') },
         ],
       },
     ],
@@ -970,6 +1025,18 @@ const grammarData = {
           { zh: '她属马。', pinyin: 'Tā shǔ mǎ.', translation: T('Ella es del año del caballo.', "She's in the year of the horse.", 'Elle est du signe du cheval.', 'Sie ist im Jahr des Pferdes.', 'Lei è dell\'anno del cavallo.', 'Ela é do ano do cavalo.') },
         ],
       },
+      {
+        id: 'p5',
+        pattern: '是五月十日吗？',
+        pinyin: 'Shì wǔ yuè shí rì ma?',
+        translation: T("¿Es el 10 de mayo?", "Is it May 10?", "C’est le 10 mai ?", "Ist es der 10. Mai?", "È il 10 maggio?", "É dia 10 de maio?"),
+        explanation: T("Para confirmar una fecha, pregunta con 是…吗. Si el mes ya está claro, puedes corregir solo el día con 不是…，是….", "To confirm a date, ask with 是…吗. If the month is already clear, you can correct just the day with 不是…，是….", "Pour confirmer une date, pose la question avec 是…吗. Si le mois est clair, corrige seulement le jour avec 不是…，是….", "Bestätige ein Datum mit der Frageform 是…吗. Ist der Monat klar, kannst du mit 不是…，是… nur den Tag korrigieren.", "Per confermare una data, chiedi con 是…吗. Se il mese è chiaro, puoi correggere solo il giorno con 不是…，是….", "Para confirmar uma data, pergunta com 是…吗. Se o mês estiver claro, podes corrigir só o dia com 不是…，是…."),
+        examples: [
+          { zh: '是五月十日吗？', pinyin: 'Shì wǔ yuè shí rì ma?', translation: T("¿Es el 10 de mayo?", "Is it May 10?", "C’est le 10 mai ?", "Ist es der 10. Mai?", "È il 10 maggio?", "É dia 10 de maio?") },
+          { zh: '不是十日，是十一日。', pinyin: 'Bú shì shí rì, shì shíyī rì.', translation: T("El 10 no, el 11.", "It’s the 11th, not the 10th.", "Pas le 10, le 11.", "Nicht am Zehnten, sondern am Elften.", "Non il 10, l’11.", "Não é dia 10, é dia 11.") },
+          { zh: '好，我记住了。', pinyin: 'Hǎo, wǒ jìzhù le.', translation: T("Vale, ya lo tengo.", "Okay, I’ve got it.", "D’accord, j’ai retenu la date.", "Okay, ich hab’s mir gemerkt.", "Va bene, me lo ricorderò.", "Está bem, já fixei a data.") },
+        ],
+      },
     ],
     structures: [
       {
@@ -1164,6 +1231,18 @@ const grammarData = {
           { zh: '别着急。', pinyin: 'Bié zháojí.', translation: T('No te preocupes.', "Don't worry.", 'Ne t\'inquiète pas.', 'Mach dir keine Sorgen.', 'Non preoccuparti.', 'Não te preocupes.') },
           { zh: '别客气。', pinyin: 'Bié kèqi.', translation: T('No seas cortés / De nada.', "Don't stand on ceremony / You're welcome.", 'Ne fais pas de manières / De rien.', 'Mach keine Umstände / Gern geschehen.', 'Non fare complimenti / Prego.', 'Não te incomodes / De nada.') },
           { zh: '别去那儿。', pinyin: 'Bié qù nàr.', translation: T('No vayas allí.', "Don't go there.", 'N\'y va pas.', 'Geh nicht dorthin.', 'Non andare lì.', 'Não vás lá.') },
+        ],
+      },
+      {
+        id: 'p5',
+        pattern: '请问，医院怎么走？',
+        pinyin: 'Qǐngwèn, yīyuàn zěnme zǒu?',
+        translation: T('Perdona, ¿cómo se llega al hospital?', 'Excuse me, how do I get to the hospital?', 'Excuse-moi, comment aller à l’hôpital ?', 'Entschuldigung, wie komme ich zum Krankenhaus?', 'Scusa, come si arriva all’ospedale?', 'Desculpa, como se vai para o hospital?'),
+        explanation: T('Usa el nombre del lugar seguido de 怎么走 para preguntar cómo llegar. 一直走 indica seguir recto. En 往左拐 y 往右拐, 往 introduce la dirección.', 'Put 怎么走 after the place to ask how to get there. 一直走 means go straight. In 往左拐 and 往右拐, 往 introduces the direction.', 'Ajoute 怎么走 après le lieu pour demander le chemin. 一直走 veut dire aller tout droit. Dans 往左拐 et 往右拐, 往 introduit la direction.', 'Setze 怎么走 hinter den Ort, um nach dem Weg zu fragen. 一直走 bedeutet geradeaus gehen. In 往左拐 und 往右拐 leitet 往 die Richtung ein.', 'Aggiungi 怎么走 dopo il luogo per chiedere come arrivarci. 一直走 significa andare dritto. In 往左拐 e 往右拐, 往 introduce la direzione.', 'Põe 怎么走 depois do lugar para perguntar como lá chegar. 一直走 significa seguir em frente. Em 往左拐 e 往右拐, 往 introduz a direção.'),
+        examples: [
+          { zh: '请问，医院怎么走？', pinyin: 'Qǐngwèn, yīyuàn zěnme zǒu?', translation: T('Perdona, ¿cómo se llega al hospital?', 'Excuse me, how do I get to the hospital?', 'Excuse-moi, comment aller à l’hôpital ?', 'Entschuldigung, wie komme ich zum Krankenhaus?', 'Scusa, come si arriva all’ospedale?', 'Desculpa, como se vai para o hospital?') },
+          { zh: '一直走，然后往左拐。', pinyin: 'Yìzhí zǒu, ránhòu wǎng zuǒ guǎi.', translation: T('Sigue recto y luego gira a la izquierda.', 'Go straight, then turn left.', 'Va tout droit, puis tourne à gauche.', 'Geh geradeaus und biege dann links ab.', 'Vai dritto, poi gira a sinistra.', 'Segue em frente e depois vira à esquerda.') },
+          { zh: '在学校门口往右拐。', pinyin: 'Zài xuéxiào ménkǒu wǎng yòu guǎi.', translation: T('Gira a la derecha en la entrada de la escuela.', 'Turn right at the school entrance.', 'Tourne à droite à l’entrée de l’école.', 'Biege am Schuleingang rechts ab.', 'Gira a destra all’ingresso della scuola.', 'Vira à direita à entrada da escola.') },
         ],
       },
     ],
@@ -1362,6 +1441,18 @@ const grammarData = {
           { zh: '三斤苹果', pinyin: 'sān jīn píngguǒ', translation: T('tres jin de manzanas (≈1,5 kg)', 'three jin of apples (~1.5 kg)', 'trois jin de pommes (~1,5 kg)', 'drei Jin Äpfel (~1,5 kg)', 'tre jin di mele (~1,5 kg)', 'três jin de maçãs (~1,5 kg)') },
         ],
       },
+      {
+        id: 'p5',
+        pattern: '有大一点的吗？',
+        pinyin: 'Yǒu dà yìdiǎn de ma?',
+        translation: T('¿Hay una un poco más grande?', 'Is there a slightly bigger one?', 'Il y en a une un peu plus grande ?', 'Gibt es eins, das etwas größer ist?', 'Ce n’è una un po’ più grande?', 'Há uma um pouco maior?'),
+        explanation: T('太小了 expresa que algo es demasiado pequeño. Con 大一点的 o 小一点的 puedes pedir otra prenda, un poco más grande o más pequeña, cuando ya se sabe de cuál hablas.', '太小了 means something is too small. Use 大一点的 or 小一点的 for a slightly bigger or smaller garment when it is clear which item you mean.', '太小了 veut dire que c’est trop petit. Quand le vêtement est déjà identifié, 大一点的 et 小一点的 servent à demander le même un peu plus grand ou plus petit.', '太小了 bedeutet, dass etwas zu klein ist. Wenn klar ist, um welches Kleidungsstück es geht, kannst du mit 大一点的 oder 小一点的 nach einem etwas größeren oder kleineren fragen.', '太小了 significa che qualcosa è troppo piccolo. Se è chiaro di quale capo parli, usa 大一点的 o 小一点的 per chiederne uno un po’ più grande o più piccolo.', '太小了 significa que algo é demasiado pequeno. Quando já se sabe de que peça falas, usa 大一点的 ou 小一点的 para pedir uma um pouco maior ou menor.'),
+        examples: [
+          { zh: '这件太小了。', pinyin: 'Zhè jiàn tài xiǎo le.', translation: T('Esta me queda pequeña.', 'This one is too small.', 'Celle-ci est trop petite.', 'Das hier ist zu klein.', 'Questa è troppo piccola.', 'Esta fica-me pequena.') },
+          { zh: '有大一点的吗？', pinyin: 'Yǒu dà yìdiǎn de ma?', translation: T('¿Hay una un poco más grande?', 'Is there a slightly bigger one?', 'Il y en a une un peu plus grande ?', 'Gibt es eins, das etwas größer ist?', 'Ce n’è una un po’ più grande?', 'Há uma um pouco maior?') },
+          { zh: '有小一点的吗？', pinyin: 'Yǒu xiǎo yìdiǎn de ma?', translation: T('¿Hay una un poco más pequeña?', 'Is there a slightly smaller one?', 'Il y en a une un peu plus petite ?', 'Gibt es eins, das etwas kleiner ist?', 'Ce n’è una un po’ più piccola?', 'Há uma um pouco menor?') },
+        ],
+      },
     ],
     structures: [
       {
@@ -1556,6 +1647,18 @@ const grammarData = {
           { zh: '我有点儿累。', pinyin: 'Wǒ yǒu diǎnr lèi.', translation: T('Estoy un poco cansado/a. (queja)', "I'm a bit tired. (complaint)", 'Je suis un peu fatigué/e. (plainte)', 'Ich bin etwas müde. (Klage)', 'Sono un po\' stanco/a. (lamento)', 'Estou um pouco cansado/a. (queixa)') },
           { zh: '便宜点儿吧！', pinyin: 'Piányi diǎnr ba!', translation: T('¡Un poco más barato!', 'A bit cheaper!', 'Un peu moins cher !', 'Etwas billiger!', 'Un po\' meno!', 'Um pouco mais barato!') },
           { zh: '今天有点儿冷。', pinyin: 'Jīntiān yǒu diǎnr lěng.', translation: T('Hoy hace algo de frío.', "It's a bit cold today.", 'Il fait un peu froid aujourd\'hui.', 'Heute ist es etwas kalt.', 'Oggi fa un po\' freddo.', 'Hoje está um pouco frio.') },
+        ],
+      },
+      {
+        id: 'p5',
+        pattern: '我头疼两天了。',
+        pinyin: 'Wǒ tóuténg liǎng tiān le.',
+        translation: T('Me duele la cabeza desde hace dos días.', 'I’ve had a headache for two days.', 'J’ai mal à la tête depuis deux jours.', 'Ich habe seit zwei Tagen Kopfschmerzen.', 'Ho mal di testa da due giorni.', 'Tenho dores de cabeça há dois dias.'),
+        explanation: T('Para decir cuánto tiempo llevas con un síntoma, pon la duración después del síntoma y añade 了 al final. 头疼几天了？ pregunta cuántos días lleva el dolor.', 'To say how long you have had a symptom, put the duration after the symptom and add 了 at the end. 头疼几天了？ asks how many days the headache has lasted.', 'Pour dire depuis combien de temps tu as un symptôme, indique la durée après le symptôme et ajoute 了 à la fin. 头疼几天了？ demande depuis combien de jours dure le mal de tête.', 'Setze die Dauer hinter das Symptom und 了 ans Satzende, um zu sagen, wie lange du die Beschwerden schon hast. 头疼几天了？ fragt, seit wie vielen Tagen die Kopfschmerzen bestehen.', 'Per dire da quanto tempo hai un sintomo, indica la durata dopo il sintomo e aggiungi 了 alla fine. 头疼几天了？ chiede da quanti giorni dura il mal di testa.', 'Para dizer há quanto tempo tens um sintoma, indica a duração depois do sintoma e acrescenta 了 no fim. 头疼几天了？ pergunta há quantos dias te dói a cabeça.'),
+        examples: [
+          { zh: '你头疼几天了？', pinyin: 'Nǐ tóuténg jǐ tiān le?', translation: T('¿Desde hace cuántos días te duele la cabeza?', 'How many days have you had a headache?', 'Depuis combien de jours as-tu mal à la tête ?', 'Seit wie vielen Tagen hast du Kopfschmerzen?', 'Da quanti giorni hai mal di testa?', 'Há quantos dias te dói a cabeça?') },
+          { zh: '我头疼两天了。', pinyin: 'Wǒ tóuténg liǎng tiān le.', translation: T('Me duele la cabeza desde hace dos días.', 'I’ve had a headache for two days.', 'J’ai mal à la tête depuis deux jours.', 'Ich habe seit zwei Tagen Kopfschmerzen.', 'Ho mal di testa da due giorni.', 'Tenho dores de cabeça há dois dias.') },
+          { zh: '我发烧三天了。', pinyin: 'Wǒ fāshāo sān tiān le.', translation: T('Tengo fiebre desde hace tres días.', 'I’ve had a fever for three days.', 'J’ai de la fièvre depuis trois jours.', 'Ich habe seit drei Tagen Fieber.', 'Ho la febbre da tre giorni.', 'Tenho febre há três dias.') },
         ],
       },
     ],

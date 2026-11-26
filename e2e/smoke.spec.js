@@ -29,3 +29,13 @@ test('entrar como invitado lleva al onboarding', async ({ page }) => {
   // El onboarding empieza pidiendo el nombre.
   await expect(page.getByPlaceholder(/cómo te llamas/i)).toBeVisible();
 });
+
+test('el arranque llega al login sin Object.hasOwn', async ({ page }) => {
+  await page.addInitScript(() => {
+    delete Object.hasOwn;
+  });
+
+  await page.goto('/');
+
+  await expect(page.getByRole('button', { name: /invitado/i })).toBeVisible();
+});

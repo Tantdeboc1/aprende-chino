@@ -54,6 +54,7 @@ export default function StoryPlayer({ story, userName, speak, onExit, onFinish, 
   // Título localizado (tituloTr {es,en,...}); cae al titulo legado si falta.
   const storyTitle = loc(story.tituloTr, baseLang(i18n.language)) || story.titulo;
   const [difficulty, setDifficulty] = useState(loadDifficulty);
+  const [listenFirst, setListenFirst] = useState(false);
   const [phase, setPhase] = useState('intro'); // intro | dialogue | exercises | results
   const [idx, setIdx] = useState(0);
   const [score, setScore] = useState({ score: 0, total: 0 });
@@ -246,6 +247,14 @@ export default function StoryPlayer({ story, userName, speak, onExit, onFinish, 
               </p>
             </div>
 
+            {speak && (
+              <label className="mt-3 flex min-h-11 cursor-pointer items-center gap-2 text-sm font-semibold">
+                <input type="checkbox" checked={listenFirst} onChange={event => setListenFirst(event.target.checked)}
+                  className="accent-[var(--jade)]" />
+                {t('story_listen_first')}
+              </label>
+            )}
+
             {/* Start */}
             <button
               onClick={() => setPhase(story.id === 't1-h1' ? 'opening' : 'dialogue')}
@@ -377,6 +386,7 @@ export default function StoryPlayer({ story, userName, speak, onExit, onFinish, 
           onAdvance={handleAdvance}
           isLast={idx === total - 1}
           speak={speak}
+          listenFirst={listenFirst}
           wordHelp
           vocabulary={allCharacters}
         />}

@@ -82,7 +82,7 @@ export default function MiniGames({ goBack, navigateTo, progress, allCharacters 
   const sessions = useLocalSnapshot(loadSkillSessions);
   const recommendation = useMemo(() => recommendPractice(sessions), [sessions]);
 
-  // Certificación HSK 1: vivía en el Home, pero su sitio natural es la sección
+  // La práctica HSK 1 se abre desde la sección
   // Examen, junto al MCER y al examen global. Se desbloquea al dominar
   // UNLOCK_MASTERY_PCT del vocabulario, así que la tarjeta muestra el candado
   // y el avance (el resto de juegos no tienen estado bloqueado).
@@ -371,17 +371,17 @@ export default function MiniGames({ goBack, navigateTo, progress, allCharacters 
                           background: examResult?.passed ? J.jadeBg : examUnlocked ? J.redBg : J.sandBg,
                           color: examResult?.passed ? J.jade : examUnlocked ? J.red : J.sand,
                         }}>
-                        {examResult?.passed ? '证' : examUnlocked ? '试' : '关'}
+                        {examResult?.passed ? '成' : examUnlocked ? '试' : '关'}
                       </div>
                       <div className="flex-1 min-w-0">
                         <h4 className="text-base font-bold leading-tight mb-1" style={{ color: J.ink }}>
-                          {t('level_exam_title', 'Examen Final · HSK 1')}
+                          {t('level_exam_title', 'Práctica HSK 1')}
                         </h4>
                         <p className="text-xs leading-snug" style={{ color: J.inkSoft }}>
                           {examResult?.passed
-                            ? `${t('level_exam_already_passed', 'Nivel superado')} · ${t('level_exam_best', 'mejor')} ${examResult.bestPct}%`
+                            ? `${t('level_exam_already_passed', 'Práctica superada')} · ${t('level_exam_best', 'mejor')} ${examResult.bestPct}%`
                             : examUnlocked
-                              ? t('level_exam_ready_hint', '¡Desbloqueado! Certifícate ahora')
+                              ? t('level_exam_ready_hint', '¡Desbloqueada! Empieza a practicar')
                               : `${t('level_exam_locked_hint', 'Domina el vocabulario para desbloquear')} · ${examMastery.pct}/${UNLOCK_MASTERY_PCT}%`}
                         </p>
                         {!examUnlocked && (

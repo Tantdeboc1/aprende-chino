@@ -9,6 +9,8 @@ test.beforeEach(async ({ page }) => {
     localStorage.setItem('i18nextLng', 'es');
   });
   await page.goto('/#/word-search', { waitUntil: 'domcontentloaded' });
+  const updateNotice = page.getByRole('dialog', { name: 'Actualización instalada' });
+  await updateNotice.getByRole('button', { name: 'Cerrar', exact: true }).first().click();
   await expect(page.getByTestId('wordsearch-board')).toBeVisible({ timeout: 30000 });
 });
 

@@ -15,6 +15,11 @@ const USER_KEYS = [
   ...SYNCED_EXTRA_KEYS,
 ];
 
+const BACKUP_GROUPS = {
+  profile: [STORAGE_KEYS.USERNAME, STORAGE_KEYS.PROFILE],
+  favorites: [STORAGE_KEYS.FAVORITES, STORAGE_KEYS.PRACTICE_FAVORITES],
+};
+
 /** Construye el objeto de backup con las claves de usuario presentes. */
 export function buildBackup() {
   const data = {};
@@ -45,13 +50,7 @@ export function downloadBackup() {
   URL.revokeObjectURL(url);
 }
 
-/**
- * Restaura un backup desde el texto del archivo. Solo escribe claves de la
- * lista blanca USER_KEYS (un JSON manipulado no puede tocar otras claves).
- * @returns {number} nº de claves restauradas.
- * @throws {Error} con message 'invalid-json' | 'invalid-backup' | 'empty-backup'.
- */
-export function restoreBackup(text) {
+function parseBackup(text) {
   let parsed;
   try { parsed = JSON.parse(text); } catch { throw new Error('invalid-json'); }
   if (!parsed || parsed.app !== 'aprende-chino' || typeof parsed.data !== 'object' || parsed.data === null) {
@@ -60,6 +59,43 @@ export function restoreBackup(text) {
   const entries = Object.entries(parsed.data)
     .filter(([k, v]) => USER_KEYS.includes(k) && typeof v === 'string');
   if (entries.length === 0) throw new Error('empty-backup');
-  for (const [k, v] of entries) localStorage.setItem(k, v);
+  return { entries, exportedAt: parsed.exportedAt };
+}
+
+/** Lee los datos que se podrán importar sin modificar el progreso actual. */
+export function inspectBackup(text) {
+  const { entries, exportedAt } = parseBackup(text);
+  const data = new Map(entries);
+  const groups = Object.keys(BACKUP_GROUPS).filter(group => BACKUP_GROUPS[group].some(key => data.has(key)));
+  if (entries.some(([key]) => !BACKUP_GROUPS.profile.includes(key) && !BACKUP_GROUPS.favorites.includes(key))) {
+    groups.push('progress');
+  }
+  const date = typeof exportedAt === 'string' ? new Date(exportedAt) : null;
+  return {
+    date: date && Number.isFinite(date.getTime()) ? date : null,
+    name: data.get(STORAGE_KEYS.USERNAME) || '',
+    groups,
+  };
+}
+
+/** Restaura las claves admitidas y revierte las escrituras si se agota el espacio. */
+export function restoreBackup(text) {
+  const { entries } = parseBackup(text);
+  const before = entries.map(([key]) => [key, localStorage.getItem(key)]);
+  let written = 0;
+  try {
+    for (const [key, value] of entries) {
+      localStorage.setItem(key, value);
+      written++;
+    }
+  } catch (error) {
+    for (const [key, value] of before.slice(0, written).reverse()) {
+      try {
+        if (value === null) localStorage.removeItem(key);
+        else localStorage.setItem(key, value);
+      } catch { /* Storage may have become unavailable. */ }
+    }
+    throw error;
+  }
   return entries.length;
 }

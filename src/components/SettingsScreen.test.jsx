@@ -24,6 +24,7 @@ import { getSoundPrefs } from '@/utils/soundPrefs.js';
 import { getStreak } from '@/utils/streak.js';
 import { introsEnabled } from '@/utils/gameIntroPrefs.js';
 import { getMotionPref, getLearningPrefs } from '@/utils/learningPrefs.js';
+import { STORAGE_KEYS } from '@/utils/storageKeys.js';
 
 function setup(overrides = {}) {
   const props = {
@@ -77,9 +78,31 @@ describe('SettingsScreen — persistencia de preferencias', () => {
 
   it('cambiar el tamaño de texto a "Large" persiste', () => {
     setup();
+    const preview = within(screen.getByRole('region', { name: 'Appearance and accessibility' })).getByRole('figure');
+    expect(preview.textContent).toContain('你好，你最近怎么样？');
     expect(getFontScalePref()).toBe('normal');
     fireEvent.click(screen.getByRole('button', { name: /^large$/i }));
     expect(getFontScalePref()).toBe('large');
+    expect(preview.textContent).toContain('Nǐ hǎo, nǐ zuìjìn zěnmeyàng?');
+    expect(preview.textContent).toContain('Hi, how have you been lately?');
+  });
+
+  it('previsualiza pinyin y traducción de forma independiente', () => {
+    setup();
+    const reading = within(screen.getByRole('region', { name: 'Learning' }));
+    const preview = within(reading.getByRole('figure'));
+    for (const label of ['Pinyin', 'Translation']) {
+      const preference = within(reading.getByText(label, { exact: true }).parentElement);
+      fireEvent.click(preference.getByRole('button', { name: 'Reveal on tap' }));
+    }
+    expect(preview.getByText('你好，你最近怎么样？')).toBeTruthy();
+    expect(preview.queryByText('Nǐ hǎo, nǐ zuìjìn zěnmeyàng?')).toBeNull();
+    expect(preview.queryByText('Hi, how have you been lately?')).toBeNull();
+    fireEvent.click(preview.getByRole('button', { name: 'Show pinyin' }));
+    expect(preview.getByText('Nǐ hǎo, nǐ zuìjìn zěnmeyàng?')).toBeTruthy();
+    expect(preview.queryByText('Hi, how have you been lately?')).toBeNull();
+    fireEvent.click(preview.getByRole('button', { name: 'Show translation' }));
+    expect(preview.getByText('Hi, how have you been lately?')).toBeTruthy();
   });
 
   it('el toggle de alto contraste persiste al activarlo y desactivarlo', () => {
@@ -135,4 +158,37 @@ describe('SettingsScreen — persistencia de preferencias', () => {
     fireEvent.click(screen.getByRole('button', { name: /profile/i }));
     expect(props.onBack).toHaveBeenCalledTimes(1);
   });
+});
+
+it('revisa y permite cancelar una copia antes de confirmar la restauración', async () => {
+  localStorage.setItem(STORAGE_KEYS.USERNAME, 'Tester');
+  localStorage.setItem(STORAGE_KEYS.PROGRESS, '{"lesson_1":{}}');
+  setup();
+  const file = { text: async () => JSON.stringify({ app: 'aprende-chino', exportedAt: '2026-11-24T15:00:00Z', data: {
+    [STORAGE_KEYS.USERNAME]: 'Ana', [STORAGE_KEYS.PROGRESS]: '{"lesson_2":{}}',
+  } }) };
+  const selectBackup = () => fireEvent.change(screen.getByLabelText('Import progress'), { target: { files: [file] } });
+  selectBackup();
+  const preview = within(await screen.findByRole('region', { name: 'Review backup' }));
+  expect(preview.getByText('Ana')).toBeTruthy();
+  expect(preview.getByText(/Nov.*24.*2026/i)).toBeTruthy();
+  expect(preview.getByText('Progress, history and other learning data')).toBeTruthy();
+  expect(localStorage.getItem(STORAGE_KEYS.USERNAME)).toBe('Tester');
+  expect(localStorage.getItem(STORAGE_KEYS.PROGRESS)).toBe('{"lesson_1":{}}');
+  fireEvent.click(preview.getByRole('button', { name: 'Cancel' }));
+  expect(screen.queryByRole('region', { name: 'Review backup' })).toBeNull();
+  expect(localStorage.getItem(STORAGE_KEYS.USERNAME)).toBe('Tester');
+
+  selectBackup();
+  const confirm = await screen.findByRole('button', { name: 'Restore backup' });
+  vi.useFakeTimers();
+  try {
+    fireEvent.click(confirm);
+    expect(localStorage.getItem(STORAGE_KEYS.USERNAME)).toBe('Ana');
+    expect(localStorage.getItem(STORAGE_KEYS.PROGRESS)).toBe('{"lesson_2":{}}');
+    expect(screen.getByText(/Progress imported/)).toBeTruthy();
+  } finally {
+    vi.clearAllTimers();
+    vi.useRealTimers();
+  }
 });

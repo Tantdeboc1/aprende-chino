@@ -87,7 +87,7 @@ describe('MiniGames', () => {
   it('pulsar el examen de nivel navega a "level-exam"', () => {
     const props = setup();
     fireEvent.click(screen.getByRole('button', { name: /^Exams$/i }));
-    fireEvent.click(screen.getByText('Final Exam · HSK 1').closest('button'));
+    fireEvent.click(screen.getByText('HSK 1 Practice').closest('button'));
     expect(props.navigateTo).toHaveBeenCalledWith('level-exam');
   });
 

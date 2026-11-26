@@ -3,7 +3,7 @@ import { useSkillSession } from '@/hooks/useSkillSession.js';
 import MistakeReview from '@/components/ui/MistakeReview.jsx';
 import { useMistakeReview } from '@/hooks/useMistakeReview.js';
 // src/components/LevelExam.jsx
-// Examen Final del nivel (certificación HSK-1).
+// Práctica cronometrada de vocabulario HSK 1.
 //  - Bloqueado hasta dominar UNLOCK_MASTERY_PCT % del vocabulario.
 //  - Cronometrado (estilo HSK) y con tipos de pregunta mixtos
 //    (carácter→significado y significado→carácter).
@@ -147,10 +147,10 @@ export default function LevelExam({ goBack, allCharacters = [], progress }) {
             <div className="font-cn mx-auto mb-4 flex items-center justify-center"
               style={{ width: 72, height: 72, borderRadius: 18, fontSize: '2.5rem', background: J.sandBg, color: J.sand }}>关</div>
             <h1 className="text-2xl font-bold mb-2" style={{ color: J.ink }}>
-              {t('level_exam_locked_title', 'Examen Final bloqueado')}
+              {t('level_exam_locked_title', 'Práctica HSK 1 bloqueada')}
             </h1>
             <p className="text-sm mb-6" style={{ color: J.inkSoft }}>
-              {t('level_exam_locked_desc', 'Domina el {{pct}}% del vocabulario HSK-1 para desbloquear el examen de certificación.', { pct: UNLOCK_MASTERY_PCT })}
+              {t('level_exam_locked_desc', 'Domina el {{pct}}% del vocabulario HSK 1 para desbloquear la práctica.', { pct: UNLOCK_MASTERY_PCT })}
             </p>
             <div className="h-3 rounded-full overflow-hidden mb-2" style={{ background: J.hair }}>
               <div className="h-full rounded-full transition-all duration-700"
@@ -175,10 +175,10 @@ export default function LevelExam({ goBack, allCharacters = [], progress }) {
             <div className="font-cn mx-auto mb-4 flex items-center justify-center"
               style={{ width: 72, height: 72, borderRadius: 18, fontSize: '2.5rem', background: J.redBg, color: J.red }}>试</div>
             <h1 className="text-2xl font-bold mb-1" style={{ color: J.ink }}>
-              {t('level_exam_title', 'Examen Final · HSK 1')}
+              {t('level_exam_title', 'Práctica HSK 1')}
             </h1>
             <p className="text-sm mb-6" style={{ color: J.inkSoft }}>
-              {t('level_exam_subtitle', 'Certificación cronometrada del nivel')}
+              {t('level_exam_subtitle', 'Prueba de vocabulario cronometrada')}
             </p>
 
             {prevResult?.passed && (
@@ -186,7 +186,7 @@ export default function LevelExam({ goBack, allCharacters = [], progress }) {
                 style={{ background: J.jadeBg, color: J.jadeDeep }}>
                 <span>✅</span>
                 <span className="text-sm font-semibold">
-                  {t('level_exam_already_passed', 'Nivel superado')} · {t('level_exam_best', 'mejor')}: {prevResult.bestPct}%
+                  {t('level_exam_already_passed', 'Práctica superada')} · {t('level_exam_best', 'mejor')}: {prevResult.bestPct}%
                 </span>
               </div>
             )}
@@ -200,7 +200,7 @@ export default function LevelExam({ goBack, allCharacters = [], progress }) {
             <button onClick={startExam}
               className="w-full py-3 rounded-xl font-bold text-sm transition-colors"
               style={{ background: J.red, color: J.onAccent, border: 0, cursor: 'pointer' }}>
-              {t('level_exam_start', 'Empezar examen')} →
+              {t('level_exam_start', 'Empezar práctica')} →
             </button>
           </div>
         </div>
@@ -220,14 +220,14 @@ export default function LevelExam({ goBack, allCharacters = [], progress }) {
             <div className="font-cn mx-auto mb-4 flex items-center justify-center"
               style={{ width: 72, height: 72, borderRadius: 18, fontSize: '2.5rem', fontWeight: 700,
                 background: passed ? J.jadeBg : J.redBg, color: passed ? J.jade : J.red }}>
-              {passed ? '证' : '试'}
+              {passed ? '成' : '试'}
             </div>
             <h2 className="text-2xl font-bold mb-1" style={{ color: J.ink }}>
-              {passed ? t('level_exam_passed_title', '¡Nivel superado!') : t('level_exam_failed_title', 'Aún no')}
+              {passed ? t('level_exam_passed_title', '¡Práctica superada!') : t('level_exam_failed_title', 'Aún no')}
             </h2>
             <p className="text-sm mb-6" style={{ color: J.inkSoft }}>
               {passed
-                ? t('level_exam_passed_sub', 'Has certificado el HSK-1')
+                ? t('level_exam_passed_sub', 'Has aprobado la práctica HSK 1 de HanyuPath.')
                 : t('level_exam_failed_sub', 'Necesitas {{pct}}% para aprobar', { pct: PASS_PCT })}
             </p>
 

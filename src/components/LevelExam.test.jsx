@@ -50,24 +50,25 @@ describe('LevelExam', () => {
   it('sin dominar el % necesario, el examen aparece bloqueado', () => {
     setup({ progress: {} }); // 0% de dominio
     expect(screen.getByText(/locked|bloqueado/i)).toBeTruthy();
-    expect(screen.queryByRole('button', { name: /start exam|empezar examen/i })).toBeNull();
+    expect(screen.queryByRole('button', { name: /start practice|empezar práctica/i })).toBeNull();
   });
 
   it('con el dominio suficiente, el examen se puede empezar', () => {
     setup();
-    expect(screen.getByRole('button', { name: /start exam|empezar examen/i })).toBeTruthy();
+    expect(screen.getByRole('button', { name: /start practice|empezar práctica/i })).toBeTruthy();
   });
 
   it('acertar todas las preguntas aprueba y muestra el % final', async () => {
     setup();
-    fireEvent.click(screen.getByRole('button', { name: /start exam|empezar examen/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start practice|empezar práctica/i }));
 
     for (let i = 0; i < 4; i++) {
       fireEvent.click(options()[0]); // shuffle=identidad → siempre la correcta
       await advance(650);
     }
     expect(screen.getByText('100%')).toBeTruthy();
-    expect(screen.getByText(/passed|superado/i)).toBeTruthy();
+    expect(screen.getByRole('heading', { name: /practice passed|práctica superada/i })).toBeTruthy();
+    expect(screen.getByText(/practice test in HanyuPath|práctica HSK 1 de HanyuPath/i)).toBeTruthy();
 
     const saved = JSON.parse(localStorage.getItem('aprende-chino-level-exam-v1'));
     expect(saved.passed).toBe(true);
@@ -75,7 +76,7 @@ describe('LevelExam', () => {
 
   it('fallar todas las preguntas suspende', async () => {
     setup();
-    fireEvent.click(screen.getByRole('button', { name: /start exam|empezar examen/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start practice|empezar práctica/i }));
 
     for (let i = 0; i < 4; i++) {
       fireEvent.click(options()[3]); // no es la correcta
@@ -87,7 +88,7 @@ describe('LevelExam', () => {
 
   it('agotar el tiempo (5 min) termina el examen aunque queden preguntas', async () => {
     setup();
-    fireEvent.click(screen.getByRole('button', { name: /start exam|empezar examen/i }));
+    fireEvent.click(screen.getByRole('button', { name: /start practice|empezar práctica/i }));
     await advance(300_000);
     expect(screen.getByText(/not yet|aún no|passed|superado/i)).toBeTruthy();
   });

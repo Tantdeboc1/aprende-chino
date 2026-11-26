@@ -20,9 +20,11 @@ const FAV_KEY = STORAGE_KEYS.FAVORITES;
 
 // ── Normalización (puras, a nivel de módulo para que sean estables y no entren
 // como dependencias de los useMemo de filtrado) ─────────────────────────────
-const mapUmlautToV   = (s) => (s || "").replace(/ü|ü/gi, "v");
-const normalizeBase  = (s) => mapUmlautToV(String(s || "")).toLowerCase().normalize("NFD").replace(/\p{Diacritic}/gu, "").trim();
-const normToneAgnost = (s) => normalizeBase(s).replace(/[\s_-]/g, "").replace(/[1-4]/g, "");
+const decompose = (value) => String(value || '').toLowerCase().normalize('NFD');
+const normalizeText = (value) => decompose(value).replace(/\p{Diacritic}/gu, '')
+  .trim().replace(/\s+/g, ' ');
+const normalizePinyin = (value) => decompose(value).replace(/u(?:\u0308|:)/g, 'v')
+  .replace(/\p{Diacritic}/gu, '').replace(/[\s_'’0-5-]/g, '');
 
 function loadFavorites() {
   try { return new Set(JSON.parse(localStorage.getItem(FAV_KEY) || '[]')); }
@@ -211,16 +213,15 @@ export default function Dictionary({
       });
     }
 
-    const qRaw  = (debouncedQuery || '').trim();
-    const qNorm = normToneAgnost(qRaw);
-    if (!qNorm) return list;
-
-    const pinyinLike = /^[a-zA-Züǖǘǚǜv\s_\-0-9]+$/.test(qRaw);
+    const qRaw = debouncedQuery.trim();
+    if (!qRaw) return list;
+    const qText = normalizeText(qRaw);
+    const qPinyin = normalizePinyin(qRaw);
+    const pinyinLike = /^[a-z]+$/.test(qPinyin);
     return list.filter(c => {
-      if (pinyinLike && normToneAgnost(c.pinyin).startsWith(qNorm)) return true;
+      if (pinyinLike && [c.pinyin, c.pinyinNumeric].some(value => normalizePinyin(value).startsWith(qPinyin))) return true;
       return String(c.char || "").includes(qRaw)
-        || normalizeBase(c.meaning).includes(qNorm)
-        || normalizeBase(c.radical).includes(qNorm);
+        || Boolean(qText && (normalizeText(c.meaning).includes(qText) || normalizeText(c.radical).includes(qText)));
     });
   }, [characters, debouncedQuery, selectedLesson, showSupplementary, showFavorites, favorites]);
 

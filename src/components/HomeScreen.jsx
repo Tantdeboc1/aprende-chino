@@ -351,7 +351,7 @@ function CollapsibleSection({ id, label, count, open, onToggle, children }) {
   );
 }
 
-export default function HomeScreen({ userName, progress, allCharacters, onSelectLesson, onSelectIntro, onSelectClassifiers, onSelectConnectors, onOpenProfile, onOpenChinaMap, lastLesson }) {
+export default function HomeScreen({ userName, progress, allCharacters, onSelectLesson, onResumeLesson = onSelectLesson, onSelectIntro, onSelectClassifiers, onSelectConnectors, onOpenProfile, onOpenChinaMap, lastLesson }) {
   const { t, i18n } = useTranslation();
   // Una sola pasada sobre allCharacters en vez de 4 llamadas a getLessonStats
   // (cada una filtra la lista completa 3 veces para devolver total/seen/mastered,
@@ -529,7 +529,7 @@ export default function HomeScreen({ userName, progress, allCharacters, onSelect
         )}
 
         {(lastLesson || ![1, 3, 6].includes(startingLesson)) && (
-          <button onClick={() => onSelectLesson(lastLesson || 1)} className="w-full flex items-center gap-4 p-6 text-left active:scale-[0.99] transition-transform"
+          <button onClick={() => lastLesson ? onResumeLesson(lastLesson) : onSelectLesson(1)} className="w-full flex items-center gap-4 p-6 text-left active:scale-[0.99] transition-transform"
             style={{ background: J.jadeBg, border: `1px solid ${J.jadeMid}`, borderRadius: 18 }}>
             <span className="font-cn flex h-12 w-12 shrink-0 items-center justify-center text-xl font-bold"
               style={{ background: J.jadeBg, color: J.jadeDeep, borderRadius: 14 }}>续</span>

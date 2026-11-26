@@ -40,6 +40,7 @@ function StrokeWriter({ character, onComplete }) {
   completeRef.current = onComplete;
 
   useEffect(() => {
+    const target = targetRef.current;
     let mounted = true;
     let writer = null;
     activeStrokeRef.current = 0;
@@ -49,9 +50,9 @@ function StrokeWriter({ character, onComplete }) {
     const createWriter = async () => {
       try {
         const HanziWriter = await import('hanzi-writer');
-        if (!mounted || !targetRef.current) return;
-        targetRef.current.innerHTML = '';
-        writer = HanziWriter.default.create(targetRef.current, character, {
+        if (!mounted || !target) return;
+        target.innerHTML = '';
+        writer = HanziWriter.default.create(target, character, {
           charDataLoader: hanziCharDataLoader,
           width: 220,
           height: 220,
@@ -87,7 +88,7 @@ function StrokeWriter({ character, onComplete }) {
       mounted = false;
       writer?.cancelQuiz?.();
       if (writerRef.current === writer) writerRef.current = null;
-      if (targetRef.current) targetRef.current.innerHTML = '';
+      if (target) target.innerHTML = '';
     };
   }, [character]);
 

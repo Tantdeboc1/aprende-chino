@@ -2,6 +2,7 @@ import { PracticeCard, PracticeOption, PracticeNext, PracticeProgress, PracticeF
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import SpeakButton from '@/components/ui/SpeakButton.jsx';
+import ReadingAid from '@/components/ui/ReadingAid.jsx';
 import { practiceLabels, topicPractice } from '@/data/topicPractice.js';
 import { topicWorkshop, workshopLabels } from '@/data/topicWorkshop.js';
 import { loc } from '@/utils/loc.js';
@@ -121,8 +122,12 @@ export default function TopicPractice({ lesson, guided = false, title, descripti
               <SpeakButton text={question.audio} title={label('listen')} />
               <details className="text-sm">
                 <summary className="cursor-pointer">{label('transcript')}</summary>
-                <p lang="zh-Hans" className="font-cn">{question.audio}</p>
-                {question.audioPinyin && <p lang="zh-Latn-pinyin">{question.audioPinyin}</p>}
+                <p lang="zh-Hans" className="font-cn whitespace-pre-line">{question.audio}</p>
+                {question.audioPinyin && (
+                  <p className="whitespace-pre-line">
+                    <ReadingAid kind="pinyin"><span lang="zh-Latn-pinyin">{question.audioPinyin}</span></ReadingAid>
+                  </p>
+                )}
               </details>
             </div>
           )}

@@ -2,7 +2,7 @@
 import { useState, useMemo, useCallback } from 'react';
 import { useTranslation } from 'react-i18next';
 import { J } from '@/styles/tokens';
-import { updateSRS, getDueCards, getDueCount, getWeakCards, getLeechCards, SESSION_LIMIT } from '@/utils/srs.js';
+import { updateSRS, getDueCards, getDueCount, getWeakCards, isLeech, SESSION_LIMIT } from '@/utils/srs.js';
 import { markDailyActivity, addXP } from '@/utils/streak.js';
 import { shuffle } from '@/utils/arrayUtils.js';
 import { useKeyAnswers } from '@/utils/useKeyAnswers.js';
@@ -15,11 +15,12 @@ const RELEARN_GAP = 3;
 // Orden de los botones de evaluación → quality SM-2. También es el orden de las
 // teclas 1-4.
 const RATING_QUALITIES = [0, 3, 4, 5];
+const BATCH_SIZES = [5, 10, SESSION_LIMIT];
 
 // ─── Selección de modo ────────────────────────────────────────────────────────
-function ModeSelector({ dueCount, weakCount, leechCount = 0, onSelect, goBack, t }) {
+function ModeSelector({ dueCount, weakCount, leechCount, batchLimit, onBatchLimitChange, onSelect, goBack, t }) {
   // Cuántas se repasarán realmente en esta tanda (el resto sigue vencido).
-  const batchSize = Math.min(dueCount, SESSION_LIMIT);
+  const batchSize = Math.min(dueCount, batchLimit);
   const bothEmpty = dueCount === 0 && weakCount === 0;
 
   return (
@@ -78,6 +79,18 @@ function ModeSelector({ dueCount, weakCount, leechCount = 0, onSelect, goBack, t
           </div>
         ) : (
           <>
+            <fieldset className="rounded-2xl border border-[var(--hair)] bg-[var(--paper-hi)] px-4 pb-3">
+              <legend className="px-1 text-sm font-semibold text-[var(--ink)]">{t('srs_batch_size_label')}</legend>
+              <div className="grid grid-cols-3 gap-2">
+                {BATCH_SIZES.map(size => (
+                  <label key={size} className="flex min-h-11 cursor-pointer items-center justify-center gap-2 rounded-lg text-sm font-semibold text-[var(--ink)]">
+                    <input type="radio" name="review-batch-size" checked={batchLimit === size}
+                      onChange={() => onBatchLimitChange(size)} className="accent-[var(--jade)]" />
+                    {size}
+                  </label>
+                ))}
+              </div>
+            </fieldset>
             {/* Opción A: Pendientes */}
             <button
               onClick={() => dueCount > 0 && onSelect('due')}
@@ -102,7 +115,7 @@ function ModeSelector({ dueCount, weakCount, leechCount = 0, onSelect, goBack, t
                       ? t('srs_mode_due_count', '{{count}} tarjetas vencidas hoy', { count: dueCount })
                       : t('srs_mode_due_empty', 'Sin repasos pendientes ahora')}
                   </p>
-                  {dueCount > SESSION_LIMIT && (
+                  {dueCount > batchLimit && (
                     <p className="text-xs mt-1" style={{ color: J.sandDeep, fontWeight: 600 }}>
                       {t('srs_batch_note', 'Repasarás {{shown}} ahora · el resto queda para la siguiente tanda', { shown: batchSize })}
                     </p>
@@ -368,15 +381,12 @@ export default function ReviewSession({
   const { t } = useTranslation();
 
   // Totales para el menú, congelados al montar (no deben bailar mientras eliges).
-  const dueTotal  = useMemo(() => getDueCount(progress, allCharacters), []); // eslint-disable-line
+  const initialDue = useMemo(() => getDueCards(progress, allCharacters), []); // eslint-disable-line
   const weakTotal = useMemo(() => getWeakCards(progress, allCharacters, SESSION_LIMIT).length, []); // eslint-disable-line
-  // Palabras rebeldes (leeches). El aviso vivía en la tarjeta de Repaso del
-  // Home; al quitarla se quedó sin sitio, y este es el suyo: caen dentro de
-  // esta misma tanda, no son un modo aparte.
-  const leechTotal = useMemo(() => getLeechCards(progress, allCharacters).length, []); // eslint-disable-line
 
   // ── Estado de la sesión ──────────────────────────────────────────────────
   const [phase,   setPhase]   = useState('select'); // 'select' | 'playing'
+  const [batchLimit, setBatchLimit] = useState(SESSION_LIMIT);
   const [mode,    setMode]    = useState(null);      // 'due' | 'weak'
   const [queue,   setQueue]   = useState([]);
   const [index,   setIndex]   = useState(0);
@@ -403,8 +413,8 @@ export default function ReviewSession({
   // el progreso ya guardado de la tanda anterior.
   const startBatch = useCallback((selectedMode) => {
     const q = selectedMode === 'due'
-      ? shuffle(getDueCards(progress, allCharacters, { limit: SESSION_LIMIT }))
-      : getWeakCards(progress, allCharacters, SESSION_LIMIT);
+      ? shuffle(getDueCards(progress, allCharacters, { limit: batchLimit }))
+      : getWeakCards(progress, allCharacters, batchLimit);
     setMode(selectedMode);
     setQueue(q);
     setIndex(0);
@@ -413,7 +423,7 @@ export default function ReviewSession({
     setStats({ again: 0, hard: 0, good: 0, easy: 0, total: 0 });
     setFailedQueue([]);
     setPhase('playing');
-  }, [progress, allCharacters]);
+  }, [progress, allCharacters, batchLimit]);
 
   // ── Voltear tarjeta + audio automático ────────────────────────────────────
   const handleFlip = useCallback(() => {
@@ -483,9 +493,11 @@ export default function ReviewSession({
   if (phase === 'select') {
     return (
       <ModeSelector
-        dueCount={dueTotal}
-        weakCount={weakTotal}
-        leechCount={leechTotal}
+        dueCount={initialDue.length}
+        weakCount={Math.min(weakTotal, batchLimit)}
+        leechCount={initialDue.slice(0, batchLimit).filter(word => isLeech(progress, word.char)).length}
+        batchLimit={batchLimit}
+        onBatchLimitChange={setBatchLimit}
         onSelect={startBatch}
         goBack={goBack}
         t={t}

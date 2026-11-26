@@ -1,5 +1,5 @@
 // src/utils/levelExam.js
-// Lógica del Examen Final del nivel (certificación HSK-1):
+// Lógica de la práctica cronometrada HSK 1:
 //  - Se DESBLOQUEA al dominar un % del vocabulario del nivel.
 //  - Cronometrado, con umbral de aprobado estilo HSK.
 //  - Al aprobar marca el nivel como "superado" (con vistas a desbloquear

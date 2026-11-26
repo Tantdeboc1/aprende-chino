@@ -114,9 +114,6 @@ export const introductionStories = {
   },
 };
 
-export function defaultLessonTab(lesson) {
-  return Number(lesson) === 6 || Object.hasOwn(lessonIntroductions, lesson) ? 'intro' : 'study';
-}
 
 const worked = (hanzi, pinyin, meaning) => [hanzi, pinyin, text(meaning)];
 

@@ -95,6 +95,27 @@ describe('Dictionary', () => {
     });
   });
 
+  it.each(['nǐ', 'ni3'])('encuentra 你 al buscar «%s»', async (query) => {
+    setup();
+    fireEvent.change(screen.getByPlaceholderText(/search/i), { target: { value: query } });
+
+    await waitFor(() => {
+      expect(screen.getByText('你')).toBeTruthy();
+      expect(screen.queryByText('好')).toBeNull();
+    });
+  });
+
+  it.each(['nǚ  hái', 'nu:3-hai2', 'nvhai', 'NINA   pequena'])('encuentra 女孩 al buscar «%s»', async (query) => {
+    const entry = { char: '女孩', pinyin: 'nǚ hái', meaning: 'niña pequeña', lesson: 1, examples: [] };
+    setup({ characters: [...CHARS, entry] });
+    fireEvent.change(screen.getByPlaceholderText(/search/i), { target: { value: query } });
+
+    await waitFor(() => {
+      expect(screen.getByText('女孩')).toBeTruthy();
+      expect(screen.queryByText('好')).toBeNull();
+    });
+  });
+
   it('marcar/desmarcar favorito persiste en localStorage y el filtro de favoritos funciona', () => {
     setup();
     // Botón favorito (收) de la primera tarjeta (你).

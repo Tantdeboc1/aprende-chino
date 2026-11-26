@@ -1,6 +1,8 @@
 import { PracticeOption, PracticeNext } from '@/components/ui/PracticeControls.jsx';
 import { useSkillSession } from '@/hooks/useSkillSession.js';
 import AnswerCorrection from '@/components/ui/AnswerCorrection.jsx';
+import MistakeReview from '@/components/ui/MistakeReview.jsx';
+import { useMistakeReview } from '@/hooks/useMistakeReview.js';
 // src/components/learn/Characters/Quiz.jsx
 import { useEffect, useState } from "react";
 import { useTranslation } from "react-i18next";
@@ -38,18 +40,21 @@ export default function Quiz({ goBack, characters = [], onTrackResult }) {
   const [selected, setSelected]         = useState(null);
   const [showResult, setShowResult]     = useState(false);
   const [showInstructions, setShowInstructions] = useState(true);
+  const { mistakes, recordMistake, clearMistakes } = useMistakeReview();
 
-  const initQuiz = (mode = quizMode) => {
-    if (!Array.isArray(characters) || characters.length < 4) return;
-    const pool = [...characters];
-    // Protagonistas sin repetir mientras el pool dé de sí (ver pickCycle).
-    const qs   = pickCycle(pool, 10).map(c => buildQuestion(mode, pool, c));
+  const startRound = (qs) => {
     setQuestions(qs);
+    clearMistakes();
     setIndex(0);
     setScore(0);
     setSelected(null);
     setShowResult(false);
     setShowInstructions(false);
+  };
+
+  const initQuiz = (mode = quizMode) => {
+    if (!Array.isArray(characters) || characters.length < 4) return;
+    startRound(pickCycle(characters, 10).map(c => buildQuestion(mode, characters, c)));
   };
 
   useEffect(() => {
@@ -68,6 +73,7 @@ export default function Quiz({ goBack, characters = [], onTrackResult }) {
     setShowResult(true);
     const isCorrect = opt.char === current.correct.char;
     if (isCorrect) setScore(s => s + 1);
+    else recordMistake({ word: current.correct, chosenWord: opt, question: current });
     onTrackResult?.(current.correct, isCorrect);
   };
 
@@ -157,6 +163,7 @@ export default function Quiz({ goBack, characters = [], onTrackResult }) {
 
   // ── Resultado final ────────────────────────────────────────────────────────
   if (index >= questions.length) {
+    const accuracy = score / questions.length;
     return (
       <div className="min-h-screen bg-[var(--paper)] flex items-center justify-center p-4">
         <div className="bg-[var(--paper-hi)] rounded-2xl shadow-sm p-8 max-w-md w-full text-center border border-[rgba(28,24,19,0.10)]">
@@ -164,8 +171,15 @@ export default function Quiz({ goBack, characters = [], onTrackResult }) {
           <h2 className="text-3xl font-bold text-[var(--ink)] mb-4">{t('quiz_completed_title')}</h2>
           <p className="text-5xl font-bold text-[var(--jade)] mb-6">{score}/{questions.length}</p>
           <p className="text-[var(--ink-soft)] mb-6">
-            {score >= 8 ? t('quiz_result_excellent') : score >= 6 ? t('quiz_result_good') : t('quiz_result_keep_going')}
+            {accuracy >= 0.8 ? t('quiz_result_excellent') : accuracy >= 0.6 ? t('quiz_result_good') : t('quiz_result_keep_going')}
           </p>
+          <MistakeReview items={mistakes} />
+          {mistakes.length > 0 && (
+            <button onClick={() => startRound(mistakes.map(({ question }) => ({ ...question, options: shuffle(question.options) })))}
+              className="mb-3 w-full rounded-lg border border-[var(--jade)] py-3 font-semibold text-[var(--ink)]">
+              {t('quiz_repeat_mistakes')}
+            </button>
+          )}
           <div className="flex gap-3">
             <button onClick={() => setShowInstructions(true)} className="flex-1 bg-[var(--jade)] hover:bg-[var(--jade-deep)] text-[var(--on-accent)] font-semibold py-3 rounded-lg transition">
               {t('quiz_play_again_button')}

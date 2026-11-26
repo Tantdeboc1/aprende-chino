@@ -43,12 +43,15 @@ export default function DialogueBox({
   onAdvance,
   isLast = false,
   speak,                  // (text, opts) => Promise — TTS de la app
+  listenFirst = false,
   wordHelp = false,
   vocabulary = [],
 }) {
   const { t, i18n } = useTranslation();
   const aids = getLearningPrefs();
   const reduceMotion = motionReduced();
+  const [revealed, setRevealed] = useState(false);
+  const textHidden = listenFirst && !revealed;
   const [shown, setShown] = useState('');
   const [done, setDone] = useState(false);
   const [showPinyin, setShowPinyin] = useState(dificultad === 'facil' || (dificultad === 'normal' && aidInitiallyVisible(aids.pinyin, false)));
@@ -56,6 +59,11 @@ export default function DialogueBox({
   const [playing, setPlaying] = useState(false);
   const [selectedWord, setSelectedWord] = useState(null);
   const timerRef = useRef(null);
+  const dialogueRef = useRef(null);
+
+  useEffect(() => {
+    if (listenFirst && revealed) dialogueRef.current?.focus();
+  }, [listenFirst, revealed]);
 
   useEffect(() => {
     // reset al cambiar de frase
@@ -68,7 +76,11 @@ export default function DialogueBox({
     // Cancelar cualquier TTS en curso al cambiar de frase
     try { window.speechSynthesis?.cancel?.(); } catch {}
 
-    if (reduceMotion) { setShown(chino || ''); setDone(true); return; }
+    const cleanup = () => {
+      clearTimeout(timerRef.current);
+      try { window.speechSynthesis?.cancel?.(); } catch {}
+    };
+    if (listenFirst || reduceMotion) { setShown(chino || ''); setDone(true); return cleanup; }
     let i = 0;
     const chars = Array.from(chino || '');
     const tick = () => {
@@ -82,11 +94,8 @@ export default function DialogueBox({
     };
     timerRef.current = setTimeout(tick, TYPE_SPEED_MS);
 
-    return () => {
-      clearTimeout(timerRef.current);
-      try { window.speechSynthesis?.cancel?.(); } catch {}
-    };
-  }, [chino, dificultad, aids.pinyin, aids.translation, reduceMotion]);
+    return cleanup;
+  }, [chino, dificultad, aids.pinyin, aids.translation, reduceMotion, listenFirst]);
 
   const handlePlay = async (e) => {
     e.stopPropagation();
@@ -135,10 +144,11 @@ export default function DialogueBox({
 
   return (
     <div
-      onClick={handleClick}
-      role="button"
-      tabIndex={0}
-      onKeyDown={(e) => { if (e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleClick(); } }}
+      ref={dialogueRef}
+      onClick={textHidden ? undefined : handleClick}
+      role={textHidden ? undefined : 'button'}
+      tabIndex={textHidden ? undefined : 0}
+      onKeyDown={(e) => { if (!textHidden && e.target === e.currentTarget && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); handleClick(); } }}
       style={{
         background: 'rgba(20, 16, 12, 0.78)',
         border: `1px solid ${J.hairS}`,
@@ -147,7 +157,7 @@ export default function DialogueBox({
         color: J.onAccent,
         backdropFilter: 'blur(6px)',
         WebkitBackdropFilter: 'blur(6px)',
-        cursor: 'pointer',
+        cursor: textHidden ? 'default' : 'pointer',
         userSelect: 'none',
       }}
     >
@@ -173,20 +183,22 @@ export default function DialogueBox({
         {speak && (
           <button
             onClick={handlePlay}
-            aria-label="Escuchar frase"
-            title="Escuchar"
+            aria-label={t('story_listen_line')}
+            title={t('story_listen_line')}
             disabled={playing}
             style={{
               background: playing ? J.red : 'rgba(255,255,255,0.10)',
               border: `1px solid ${playing ? J.redDeep : 'rgba(255,255,255,0.18)'}`,
               color: J.onAccent,
               borderRadius: 999,
-              width: 30, height: 30,
+              width: textHidden ? 'auto' : 30,
+              height: textHidden ? 44 : 30,
+              gap: 8,
               display: 'inline-flex',
               alignItems: 'center',
               justifyContent: 'center',
               cursor: playing ? 'default' : 'pointer',
-              padding: 0,
+              padding: textHidden ? '0 12px' : 0,
               transition: 'background 200ms ease, border 200ms ease',
             }}
           >
@@ -202,10 +214,18 @@ export default function DialogueBox({
                 <path d="M18 5a8 8 0 0 1 0 14" stroke="currentColor" strokeWidth="1.8" fill="none" strokeLinecap="round"/>
               </svg>
             )}
+            {textHidden && <span className="text-sm font-semibold">{t('story_listen_line')}</span>}
           </button>
         )}
       </div>
 
+      {textHidden ? (
+        <button type="button" onClick={() => setRevealed(true)}
+          className="min-h-11 rounded-xl border px-3 text-sm font-semibold"
+          style={{ borderColor: J.hairS, color: J.onAccent }}>
+          {t('story_reveal_line')}
+        </button>
+      ) : <>
       {/* Frase china */}
       <p
         onClick={handleChineseClick}
@@ -286,6 +306,7 @@ export default function DialogueBox({
           ? (isLast ? t('story_tap_finish', 'TOCA PARA TERMINAR ▸') : t('story_tap_continue', 'TOCA PARA CONTINUAR ▸'))
           : t('story_tap_skip', 'TOCA PARA SALTAR ▸')}
       </div>
+      </>}
 
       <style>{`
         @keyframes story-caret { 0%, 100% { opacity: 0.2; } 50% { opacity: 1; } }
