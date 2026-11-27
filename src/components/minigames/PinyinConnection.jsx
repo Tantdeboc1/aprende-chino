@@ -41,14 +41,18 @@ export default function PinyinConnection({ goBack, characters = [], onTrackResul
 
     const shuffled = shuffleArray(characters);
     const correctChar = shuffled[0];
-    const options = shuffled.slice(1, 4).map(c => c.pinyin);
-    options.push(correctChar.pinyin);
+    const distractors = new Set();
+    for (const candidate of shuffled.slice(1)) {
+      if (candidate.char === correctChar.char || candidate.pinyin === correctChar.pinyin) continue;
+      distractors.add(candidate.pinyin);
+      if (distractors.size === 3) break;
+    }
 
     setCurrentQuestion({
       character: correctChar.char,
       correctPinyin: correctChar.pinyin,
       charObj: correctChar,
-      options: shuffleArray(options),
+      options: shuffleArray([...distractors, correctChar.pinyin]),
     });
     nextQuestion();
   }, [characters, nextQuestion]);

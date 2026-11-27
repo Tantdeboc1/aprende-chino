@@ -34,6 +34,7 @@ export default function DictationGame({ goBack, characters = [], speak, onTrackR
     answer, resetCounts, nextQuestion,
   } = useAnswerFeedback();
   const scheduleNext = useDelayedRun();
+  const scheduleAudio = useDelayedRun();
   // Evita doble audio si el usuario pulsa replay mientras suena.
   const speakingRef = useRef(false);
 
@@ -79,8 +80,8 @@ export default function DictationGame({ goBack, characters = [], speak, onTrackR
     nextQuestion();
     // Reproducir el audio al entrar en la ronda (pequeño delay para que
     // el cambio de pantalla no se coma el inicio del sonido).
-    setTimeout(() => playAudio(q.correct), 350);
-  }, [generateQuestion, playAudio, finish, nextQuestion]);
+    scheduleAudio(() => playAudio(q.correct), 350);
+  }, [generateQuestion, playAudio, finish, nextQuestion, scheduleAudio]);
 
   const startGame = useCallback(() => {
     resetCounts();
@@ -122,9 +123,6 @@ export default function DictationGame({ goBack, characters = [], speak, onTrackR
     onSelect: !isIntro && !isFinished && question && !feedback
       ? (i) => handleAnswer(question.options[i]) : null,
   });
-
-  // Cancela cualquier timeout de audio pendiente al desmontar.
-  useEffect(() => () => { speakingRef.current = true; }, []);
 
   // ── Pantalla de explicación ─────────────────────────────────────────
   if (isIntro) {

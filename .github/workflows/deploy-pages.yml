@@ -40,7 +40,7 @@ jobs:
         run: |
           REUSE_VERSION="$(git log -1 --format='%(trailers:key=Release-Version,valueonly)')"
           if [ -n "$REUSE_VERSION" ]; then
-            [[ "$REUSE_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+$ ]]
+            [[ "$REUSE_VERSION" =~ ^v[0-9]+\.[0-9]+\.[0-9]+(\.[0-9]+)?$ ]]
             RELEASE_BASE="$(git rev-parse HEAD^)"
             test "$(git rev-parse "refs/tags/$REUSE_VERSION^{commit}")" = "$RELEASE_BASE"
             APP_VERSION="$REUSE_VERSION"

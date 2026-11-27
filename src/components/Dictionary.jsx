@@ -1,6 +1,6 @@
 import WordExamples from '@/components/ui/WordExamples.jsx';
 // src/components/Dictionary.jsx
-import { useCallback, useEffect, useMemo, useState, memo } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState, memo } from "react";
 import Card from "@/components/ui/Card.jsx";
 import Container from "@/components/ui/Container.jsx";
 import { useTranslation } from 'react-i18next';
@@ -52,9 +52,10 @@ function SRSDot({ srsData, t }) {
 // el buscador no debe forzar a React a reconciliar cada una — solo las que
 // realmente entran o salen del resultado filtrado.
 const DictionaryCard = memo(function DictionaryCard({ char, srsData, isFav, onSelect, onToggleFavorite, onSpeak, t }) {
+  const characterButtonRef = useRef(null);
   return (
     <Card
-      onClick={() => onSelect(char)}
+      onClick={() => onSelect(char, characterButtonRef.current)}
       className="hover:shadow-sm transition cursor-pointer relative active:scale-[0.98]"
       style={{
         background: J.paperHi, border: `1px solid ${J.hair}`,
@@ -105,7 +106,14 @@ const DictionaryCard = memo(function DictionaryCard({ char, srsData, isFav, onSe
       </div>
 
       {/* Carácter principal */}
-      <div className="text-6xl text-center mb-3 font-cn" style={{ color: J.ink }}>{char.char}</div>
+      <button
+        ref={characterButtonRef}
+        type="button"
+        className="block w-full text-6xl text-center mb-3 font-cn rounded-lg"
+        style={{ color: J.ink }}
+      >
+        {char.char}
+      </button>
 
       <div className="space-y-2.5 j-rise">
         {/* Pinyin + audio */}
@@ -165,6 +173,18 @@ export default function Dictionary({
   const [favorites, setFavorites] = useState(loadFavorites);
   const [showFavorites, setShowFavorites] = useState(false);
   const [selectedChar, setSelectedChar] = useState(null);
+  const characterTriggerRef = useRef(null);
+
+  const openCharacter = useCallback((char, trigger) => {
+    characterTriggerRef.current = trigger;
+    setSelectedChar(char);
+  }, []);
+
+  const closeCharacter = () => {
+    setSelectedChar(null);
+    characterTriggerRef.current?.focus();
+    characterTriggerRef.current = null;
+  };
 
   const toggleFavorite = useCallback((char) => {
     setFavorites(prev => {
@@ -373,7 +393,7 @@ export default function Dictionary({
               char={char}
               srsData={progress?.__srs?.[char.char] || null}
               isFav={favorites.has(char.char)}
-              onSelect={setSelectedChar}
+              onSelect={openCharacter}
               onToggleFavorite={toggleFavorite}
               onSpeak={handleSpeak}
               t={t}
@@ -395,7 +415,8 @@ export default function Dictionary({
       {selectedChar && (
         <CharacterSheet
           char={selectedChar}
-          onClose={() => setSelectedChar(null)}
+          onClose={closeCharacter}
+          focusOnOpen
           onSpeak={handleSpeak}
           onToggleFavorite={toggleFavorite}
           isFav={favorites.has(selectedChar.char)}

@@ -1,0 +1,34 @@
+import { test, expect } from '@playwright/test';
+
+test('las fichas del diccionario se abren con teclado y devuelven el foco', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: /invitado/i }).click();
+  await page.getByPlaceholder(/cómo te llamas/i).fill('Tester Estudio');
+  await page.getByRole('button', { name: /siguiente/i }).click();
+  await page.getByRole('button', { name: /hombre/i }).click();
+  await page.getByRole('button', { name: /siguiente/i }).click();
+  await page.locator('button:has(img)').first().click();
+  await page.getByRole('button', { name: /siguiente/i }).click();
+  await page.getByRole('button', { name: /comenzar/i }).click();
+  await page.getByRole('button', { name: 'Saltar y explorar', exact: true }).click();
+  await page.getByRole('button', { name: /saltar tutorial/i }).click();
+  await page.getByRole('button', { name: 'Diccionario', exact: true }).click();
+  const search = page.getByPlaceholder(/buscar por carácter/i);
+  await search.fill('ni3');
+  await expect(page.getByRole('button', { name: '好', exact: true })).toHaveCount(0);
+  const word = page.getByRole('button', { name: '你', exact: true }).first();
+  await expect(word).toBeVisible();
+  await word.locator('..').getByTitle('Añadir a favoritos').focus();
+  await page.keyboard.press('Tab');
+  await expect(word).toBeFocused();
+  await page.keyboard.press('Enter');
+  const close = page.getByRole('button', { name: 'Cerrar', exact: true });
+  await expect(close).toBeFocused();
+  await page.keyboard.press('Escape');
+  await expect(close).toHaveCount(0);
+  await expect(word).toBeFocused();
+  await page.keyboard.press('Space');
+  await expect(close).toBeFocused();
+  await close.click();
+  await expect(word).toBeFocused();
+});

@@ -52,6 +52,7 @@ export default function ToneEar({ goBack, characters = [], speak, onTrackResult 
     answer, resetCounts, nextQuestion,
   } = useAnswerFeedback(); // `selected` = tono elegido
   const scheduleNext = useDelayedRun();
+  const scheduleAudio = useDelayedRun();
   const speakingRef = useRef(false);
 
   const playAudio = useCallback(async (charObj) => {
@@ -75,8 +76,8 @@ export default function ToneEar({ goBack, characters = [], speak, onTrackResult 
     if (!q) { finish(); return; }
     setQuestion(q);
     nextQuestion();
-    setTimeout(() => playAudio(q.char), 350);
-  }, [generateQuestion, playAudio, finish, nextQuestion]);
+    scheduleAudio(() => playAudio(q.char), 350);
+  }, [generateQuestion, playAudio, finish, nextQuestion, scheduleAudio]);
 
   const startGame = useCallback(() => {
     resetCounts();
@@ -117,9 +118,6 @@ export default function ToneEar({ goBack, characters = [], speak, onTrackResult 
     onSelect: !isIntro && !isFinished && question && !feedback
       ? (i) => handleAnswer(TONES[i]) : null,
   });
-
-  // Cancela cualquier audio pendiente al desmontar.
-  useEffect(() => () => { speakingRef.current = true; }, []);
 
   // ── Pantalla de explicación ─────────────────────────────────────────
   if (isIntro) {

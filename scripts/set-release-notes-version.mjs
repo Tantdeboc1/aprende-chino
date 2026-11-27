@@ -1,7 +1,7 @@
 import { readFile, writeFile } from 'node:fs/promises';
 
 const version = process.env.APP_VERSION;
-if (!/^v\d+\.\d+\.\d+$/.test(version || '')) {
+if (!/^v\d+\.\d+\.\d+(?:\.\d+)?$/.test(version || '')) {
   throw new Error(`APP_VERSION is missing or invalid: ${version || '(empty)'}`);
 }
 

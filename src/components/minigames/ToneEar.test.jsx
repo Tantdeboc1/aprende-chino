@@ -3,6 +3,7 @@
 // `characters` que cumpla isSingleToned (pinyinNumeric sin espacios + tono
 // 1-4). Los 4 botones de tono son siempre TONES en el mismo orden fijo
 // (1º..4º), así que el botón correcto es el de índice `tone - 1`.
+import { StrictMode } from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import '@/i18n';
@@ -17,7 +18,7 @@ const CHARACTERS = [
 ];
 
 function start(speak = vi.fn().mockResolvedValue(true)) {
-  render(<ToneEar goBack={() => {}} characters={CHARACTERS} speak={speak} />);
+  render(<StrictMode><ToneEar goBack={() => {}} characters={CHARACTERS} speak={speak} /></StrictMode>);
   fireEvent.click(screen.getByRole('button', { name: /start game/i }));
   act(() => { vi.advanceTimersByTime(350); });
   return speak;

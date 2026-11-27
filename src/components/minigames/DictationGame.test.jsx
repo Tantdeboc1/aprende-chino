@@ -3,6 +3,7 @@
 // respuesta correcta siempre es CHARACTERS[0] ('你') y las opciones quedan
 // en el mismo orden ['你','好','我','他']. El audio se dispara con un
 // setTimeout(350ms) al entrar en cada ronda — se usan fake timers.
+import { StrictMode } from 'react';
 import { describe, it, expect, vi, beforeEach, afterEach } from 'vitest';
 import { render, screen, fireEvent, cleanup, act } from '@testing-library/react';
 import '@/i18n';
@@ -19,7 +20,7 @@ const CHARACTERS = [
 ];
 
 function start(speak = vi.fn().mockResolvedValue(true)) {
-  render(<DictationGame goBack={() => {}} characters={CHARACTERS} speak={speak} />);
+  render(<StrictMode><DictationGame goBack={() => {}} characters={CHARACTERS} speak={speak} /></StrictMode>);
   fireEvent.click(screen.getByRole('button', { name: /start game/i }));
   act(() => { vi.advanceTimersByTime(350); });
   return speak;
@@ -29,6 +30,15 @@ beforeEach(() => vi.useFakeTimers());
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe('DictationGame', () => {
+  it('cancela el audio automático al salir antes de que empiece', () => {
+    const speak = vi.fn();
+    const { unmount } = render(<DictationGame goBack={() => {}} characters={CHARACTERS} speak={speak} />);
+    fireEvent.click(screen.getByRole('button', { name: /start game/i }));
+    unmount();
+    act(() => { vi.advanceTimersByTime(350); });
+    expect(speak).not.toHaveBeenCalled();
+  });
+
   it('arranca la ronda 1 y reproduce el audio de la palabra correcta (你)', () => {
     const speak = start();
     expect(screen.getByText('1 / 10')).toBeTruthy();

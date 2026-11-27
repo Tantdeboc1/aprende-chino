@@ -127,7 +127,7 @@ function HanziWriterCanvas({ char }) {
   );
 }
 
-export default function CharacterSheet({ char, onClose, onSpeak, onToggleFavorite, isFav, progress }) {
+export default function CharacterSheet({ char, onClose, onSpeak, onToggleFavorite, isFav, progress, focusOnOpen = false }) {
   const { t } = useTranslation();
   const sheetRef = useRef(null);
   // Cierre animado: el sheet baja y el backdrop se funde antes de desmontar.
@@ -205,6 +205,7 @@ export default function CharacterSheet({ char, onClose, onSpeak, onToggleFavorit
           </div>
           <button
             onClick={requestClose}
+            autoFocus={focusOnOpen}
             aria-label={t('reading_close')}
             className="p-1"
             style={{ color: J.mute, background: 'none', border: 0, cursor: 'pointer', fontSize: '1.25rem', fontWeight: 700 }}

@@ -56,6 +56,9 @@ export default function HanziWriting({ goBack, characters, speakChinese, progres
           height: 200,
           padding: 10,
           strokeColor: resolveColor(J.jade),
+          // Trazo del usuario: sin esto HanziWriter usa #333 y desaparece
+          // sobre el fondo oscuro del tema noche.
+          drawingColor: resolveColor(J.ink),
           strokeAnimationSpeed: 1.5,
           delayBetweenStrokes: 600,
           radicalColor: resolveColor(J.red),

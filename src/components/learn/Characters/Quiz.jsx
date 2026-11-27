@@ -9,15 +9,6 @@ import { useTranslation } from "react-i18next";
 import { shuffle, pickCycle } from "@/utils/arrayUtils.js";
 import { useKeyAnswers } from "@/utils/useKeyAnswers.js";
 
-function pickN(arr, n) {
-  const copy = [...arr];
-  const out  = [];
-  while (copy.length && out.length < n) {
-    out.push(copy.splice(Math.floor(Math.random() * copy.length), 1)[0]);
-  }
-  return out;
-}
-
 // ─── Modos disponibles ────────────────────────────────────────────────────────
 const QUIZ_MODES = [
   { id: 'char_to_meaning', icon: '汉→A', labelKey: 'quiz_mode_char_to_meaning' },
@@ -26,8 +17,16 @@ const QUIZ_MODES = [
 ];
 
 function buildQuestion(mode, pool, correct) {
-  const wrongPool = pool.filter(c => c.char !== correct.char);
-  const options   = shuffle([...pickN(wrongPool, 3), correct]);
+  const clueKey = mode === 'pinyin_to_char' ? 'pinyin' : 'meaning';
+  const answerKey = mode === 'char_to_meaning' ? 'meaning' : 'char';
+  const seen = new Set([correct[answerKey]]);
+  const wrongPool = shuffle(pool).filter(candidate => {
+    const answer = candidate[answerKey];
+    if (candidate.char === correct.char || candidate[clueKey] === correct[clueKey] || seen.has(answer)) return false;
+    seen.add(answer);
+    return true;
+  });
+  const options = shuffle([...wrongPool.slice(0, 3), correct]);
   return { correct, options, mode };
 }
 

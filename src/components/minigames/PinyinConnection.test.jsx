@@ -18,8 +18,8 @@ const CHARACTERS = [
   { char: '他', pinyin: 'tā' },
 ];
 
-function start() {
-  render(<PinyinConnection goBack={() => {}} characters={CHARACTERS} />);
+function start(characters = CHARACTERS) {
+  render(<PinyinConnection goBack={() => {}} characters={characters} />);
   fireEvent.click(screen.getByRole('button', { name: /start game/i }));
 }
 
@@ -27,6 +27,13 @@ beforeEach(() => vi.useFakeTimers());
 afterEach(() => { cleanup(); vi.useRealTimers(); });
 
 describe('PinyinConnection', () => {
+  it('rellena las cuatro opciones sin repetir el pinyin de homófonos', () => {
+    start([CHARACTERS[3], { char: '她', pinyin: 'tā' }, ...CHARACTERS.slice(0, 3)]);
+    for (const { pinyin } of CHARACTERS) {
+      expect(screen.getAllByRole('button', { name: pinyin, exact: true })).toHaveLength(1);
+    }
+  });
+
   it('arranca con el carácter 你 y sus 4 opciones de pinyin', () => {
     start();
     expect(screen.getByText('你')).toBeTruthy();

@@ -145,11 +145,13 @@ describe('Dictionary', () => {
 
   it('al pulsar una tarjeta abre la ficha del carácter (CharacterSheet) y se puede cerrar', () => {
     setup();
-    fireEvent.click(screen.getByText('你'));
+    const characterButton = screen.getByRole('button', { name: '你', exact: true });
+    fireEvent.click(characterButton);
     expect(screen.getByTestId('character-sheet')).toBeTruthy();
 
     fireEvent.click(screen.getByText('cerrar ficha'));
     expect(screen.queryByTestId('character-sheet')).toBeNull();
+    expect(document.activeElement).toBe(characterButton);
   });
 
   it('sin resultados muestra el mensaje de "no characters found"', async () => {

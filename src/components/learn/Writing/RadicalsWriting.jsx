@@ -68,6 +68,9 @@ export default function RadicalsWriting({ goBack, radicals, speakChinese }) {
           height: 200,
           padding: 5,
           strokeColor: resolveColor(J.jade),
+          // Trazo del usuario visible también en modo oscuro (el defecto de
+          // HanziWriter es #333, casi negro).
+          drawingColor: resolveColor(J.ink),
           radicalColor: resolveColor(J.red),
           strokeAnimationSpeed: 2,
           delayBetweenStrokes: 400,

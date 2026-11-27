@@ -78,6 +78,31 @@ const COLOR_FALLBACKS = {
   '--shadow-md': 'rgba(28,24,19,0.14)', '--shadow-lg': 'rgba(28,24,19,0.20)',
 };
 
+// HanziWriter NO entiende el hex de 8 dígitos (#rrggbbaa): su parser de
+// colores lanza «Invalid color». El minificador CSS del build convierte
+// rgba(28,24,19,0.10) en #1c18131a, así que en producción los colores con
+// alfa (--hair, etc.) rompían la inicialización de los trazos. Normalizamos
+// cualquier hex con alfa a rgba(), que sí acepta.
+export function normalizeColor(value) {
+  if (typeof value !== 'string') return value;
+  const v = value.trim();
+  const long = v.match(/^#([0-9a-f]{6})([0-9a-f]{2})$/i);
+  if (long) {
+    const r = parseInt(long[1].slice(0, 2), 16);
+    const g = parseInt(long[1].slice(2, 4), 16);
+    const b = parseInt(long[1].slice(4, 6), 16);
+    const a = Math.round((parseInt(long[2], 16) / 255) * 1000) / 1000;
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  }
+  const short = v.match(/^#([0-9a-f]{3})([0-9a-f])$/i);
+  if (short) {
+    const [r, g, b] = short[1].split('').map((c) => parseInt(c + c, 16));
+    const a = Math.round((parseInt(short[2] + short[2], 16) / 255) * 1000) / 1000;
+    return `rgba(${r}, ${g}, ${b}, ${a})`;
+  }
+  return v;
+}
+
 // Resuelve un token 'var(--x)' a su color computado (hex/rgb). Necesario para
 // librerías que pintan en canvas y NO entienden variables CSS — sobre todo
 // HanziWriter (colorStringToVals falla con 'var(--jade)'). Para CSS normal
@@ -87,11 +112,11 @@ export function resolveColor(value) {
     const name = value.slice(4, -1).trim(); // 'var(--jade)' → '--jade'
     if (typeof window !== 'undefined' && typeof document !== 'undefined') {
       const resolved = getComputedStyle(document.documentElement).getPropertyValue(name).trim();
-      if (resolved && !resolved.startsWith('var(')) return resolved;
+      if (resolved && !resolved.startsWith('var(')) return normalizeColor(resolved);
     }
     // No devolvemos `var(...)`: HanziWriter lo interpreta como un color
     // inválido y lanza "Invalid color" desde su parser interno.
-    return COLOR_FALLBACKS[name] || '#000000';
+    return normalizeColor(COLOR_FALLBACKS[name] || '#000000');
   }
-  return value;
+  return normalizeColor(value);
 }

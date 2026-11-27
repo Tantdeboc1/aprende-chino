@@ -3,7 +3,7 @@
 // teclado) → avanzar. Caza regresiones tipo "el quiz no avanza de ronda".
 //
 // El segundo describe (más abajo) mockea `shuffle` a identidad: Quiz.jsx arma
-// cada pregunta con `shuffle([...pickN(wrongPool,3), correct])`, así que con
+// cada pregunta poniendo primero los distractores, así que con
 // shuffle=identidad la respuesta correcta cae SIEMPRE en la última de las 4
 // opciones — determinismo suficiente para comprobar que "acertar" y "fallar"
 // distinguen de verdad la opción correcta, algo que el primer describe no
@@ -81,6 +81,27 @@ describe('Quiz de caracteres', () => {
     render(<Quiz goBack={() => {}} characters={[]} />);
     startQuiz(); // initQuiz no hace nada con <4 chars → mensaje de vacío
     expect(document.body.textContent.length).toBeGreaterThan(0);
+  });
+
+  it.each([
+    [null, 'a menudo'],
+    [/meaning.*character/i, '常'],
+    [/pinyin.*character/i, '常'],
+  ])('evita respuestas ambiguas en el modo %s', (mode, excluded) => {
+    const random = vi.spyOn(Math, 'random').mockReturnValue(0.999);
+    try {
+      const characters = [
+        { ...CHARS[0], char: '常常', pinyin: 'cháng', meaning: 'a menudo' },
+        { ...CHARS[1], char: '常', pinyin: 'cháng', meaning: 'a menudo' },
+        ...CHARS.slice(2, 4),
+      ];
+      render(<Quiz goBack={() => {}} characters={characters} />);
+      if (mode) fireEvent.click(screen.getByRole('button', { name: mode }));
+      startQuiz();
+      expect(screen.queryAllByRole('button', { name: excluded, exact: true })).toHaveLength(mode ? 0 : 1);
+    } finally {
+      random.mockRestore();
+    }
   });
 });
 

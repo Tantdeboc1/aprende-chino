@@ -11,6 +11,7 @@ import GameResults from './GameResults.jsx';
 const ROUNDS = 10;
 const HANZI_MODE = 'meaning-to-hanzi';
 const MEANING_MODE = 'hanzi-to-meaning';
+const HAN_CHARACTER = /\p{Script=Han}/u;
 
 function normalizeMeaning(value) {
   return String(value || '')
@@ -25,7 +26,13 @@ function normalizeMeaning(value) {
 }
 
 function meaningAnswers(value) {
-  return String(value || '').split(/[;；]|\s+\/\s+/).map(normalizeMeaning).filter(Boolean);
+  return String(value || '').split(/[;；]|\s+\/\s+/).flatMap(option => {
+    const base = option.replace(/\([^()]*\)|（[^（）]*）/g, ' ').trim();
+    // A compact list like «es/soy/son» gives alternative answers. A slash
+    // within a longer definition (such as «partícula de sí/no») does not.
+    const alternatives = /^[\p{L}\p{M}-]+(?:\/[\p{L}\p{M}-]+)+$/u.test(base) ? base.split('/') : [];
+    return [option, base, ...alternatives];
+  }).map(normalizeMeaning).filter(Boolean);
 }
 
 function StrokeWriter({ character, onComplete }) {
@@ -58,6 +65,9 @@ function StrokeWriter({ character, onComplete }) {
           height: 220,
           padding: 16,
           strokeColor: resolveColor(J.ink),
+          // Color del trazo que dibuja el usuario. Sin esto HanziWriter usa
+          // su gris por defecto (#333), invisible sobre el fondo oscuro.
+          drawingColor: resolveColor(J.ink),
           outlineColor: resolveColor(J.hair),
           highlightColor: resolveColor(J.red),
           strokeAnimationSpeed: 1.6,
@@ -159,15 +169,16 @@ export default function VocabularyWriting({
     return allCharacters.filter(word => {
       if (!word?.char || !word.meaning || (!showSupplementary && word.isSupplementary)) return false;
       if (lessonFilter !== null && word.lesson !== lessonFilter) return false;
+      if (mode === HANZI_MODE && !HAN_CHARACTER.test(word.char)) return false;
       const key = `${word.char}|${normalizeMeaning(word.meaning)}`;
       if (seen.has(key)) return false;
       seen.add(key);
       return true;
     });
-  }, [allCharacters, lessonFilter, showSupplementary]);
+  }, [allCharacters, lessonFilter, mode, showSupplementary]);
 
   const current = rounds[roundIndex];
-  const wordCharacters = useMemo(() => current ? Array.from(current.char) : [], [current]);
+  const wordCharacters = useMemo(() => current ? Array.from(current.char).filter(character => HAN_CHARACTER.test(character)) : [], [current]);
 
   const startGame = () => {
     if (wordPool.length === 0) return;
