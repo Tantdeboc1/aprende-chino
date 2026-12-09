@@ -1,3 +1,4 @@
+import { trackLessonComplete } from '@/lib/usageAnalytics.js';
 import { PracticeOption } from '@/components/ui/PracticeControls.jsx';
 import { useSkillSession } from '@/hooks/useSkillSession.js';
 import MistakeReview from '@/components/ui/MistakeReview.jsx';
@@ -253,6 +254,7 @@ export default function ExamMode({
           wrongChars: newWrong.map(c => c.char),
         });
         onProgressChange(updated);
+        trackLessonComplete(lessonNum);
         // XP por examen: perfecto +20, aprobado (≥70%, nota 良/优) +10.
         const pct = Math.round((newScore / total) * 100);
         if (newScore === total) {

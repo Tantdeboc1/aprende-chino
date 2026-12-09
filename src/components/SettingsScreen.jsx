@@ -1,3 +1,4 @@
+import UsageAnalyticsSetting from './UsageAnalyticsSetting.jsx';
 import { getLearningPrefs, setLearningPrefs, getMotionPref, setMotionPref } from '@/utils/learningPrefs.js';
 import { getSyncStatus } from '@/utils/syncStatus.js';
 import { speakChineseEnhanced, cancelSpeak } from '@/utils/tts-enhanced.js';
@@ -1192,6 +1193,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
             </>}
           </JCard>
         </section>
+        <UsageAnalyticsSetting />
         <p style={{
           marginTop: 18, textAlign: 'center', fontSize: '0.71875rem',
           color: J.mute, fontWeight: 500, letterSpacing: '0.02em',

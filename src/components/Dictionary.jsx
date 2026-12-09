@@ -1,3 +1,4 @@
+import { trackDictionaryEntry, trackDictionarySearch } from '@/lib/usageAnalytics.js';
 import WordExamples from '@/components/ui/WordExamples.jsx';
 // src/components/Dictionary.jsx
 import { useCallback, useEffect, useMemo, useRef, useState, memo } from "react";
@@ -177,6 +178,7 @@ export default function Dictionary({
 
   const openCharacter = useCallback((char, trigger) => {
     characterTriggerRef.current = trigger;
+    trackDictionaryEntry();
     setSelectedChar(char);
   }, []);
 
@@ -364,7 +366,11 @@ export default function Dictionary({
               type="text"
               placeholder={t('dictionary_search_placeholder')}
               value={rawQuery}
-              onChange={(e) => setRawQuery(e.target.value)}
+              onChange={event => {
+                const query = event.target.value;
+                if (query.trim()) trackDictionarySearch();
+                setRawQuery(query);
+              }}
               className="w-full pl-10 pr-4 py-3 rounded-lg text-lg placeholder-[var(--mute-strong)]"
               style={{
                 border: `2px solid ${J.border}`, background: J.paperHi, color: J.ink,

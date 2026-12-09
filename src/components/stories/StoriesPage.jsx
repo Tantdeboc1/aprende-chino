@@ -1,3 +1,4 @@
+import { trackStoryOpen } from '@/lib/usageAnalytics.js';
 // src/components/stories/StoriesPage.jsx
 // Listado de historias con estado bloqueada/disponible/completada.
 // Guarda el resultado al terminar una historia.
@@ -73,6 +74,10 @@ export default function StoriesPage({
   const [lastResultMeta, setLastResultMeta] = useState(null);
   const statuses = getAllStatuses(storyProgress);
   const activeStory = activeStoryId ? getStoryById(activeStoryId) : null;
+
+  useEffect(() => {
+    if (activeStory) trackStoryOpen(activeStory.id);
+  }, [activeStory]);
 
   // Recargar progreso si cambia (e.g. al volver al mapa tras completar)
   useEffect(() => {

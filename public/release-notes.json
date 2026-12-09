@@ -1,41 +1,29 @@
 {
-  "version": "v0.9.8.1",
+  "version": "v0.9.8.2",
   "notes": {
     "es": [
-      "Corregimos varios errores en los ejercicios y en el diccionario.",
-      "Las fichas de escritura admiten las variantes de traducción del temario y permiten completar el trazado cuando la palabra incluye anotaciones. Los trazos se ven mejor en modo oscuro.",
-      "El Quiz rápido y Conexión Pinyin evitan opciones ambiguas o repetidas. Ajustamos la reproducción de Dictado y Tonos al oído al cambiar de ronda o salir.",
-      "Las fichas del diccionario se abren con el teclado y devuelven el foco a la palabra al cerrar."
+      "Añadimos estadísticas de uso opcionales para entender qué actividades se utilizan. Puedes activarlas o desactivarlas en Ajustes.",
+      "Corregimos un error al repetir la animación de trazos en el diccionario."
     ],
     "en": [
-      "We fixed several issues in the exercises and dictionary.",
-      "Writing flashcards accept alternative translations from the course and let you finish tracing words with annotations. Strokes are easier to see in dark mode.",
-      "Quick Quiz and Pinyin Connection avoid ambiguous or duplicate options. We adjusted audio playback when switching rounds or leaving Dictation and Tone Listening.",
-      "Dictionary entries can be opened with the keyboard and return focus to the word when closed."
+      "Optional usage statistics help us understand which activities are used. You can turn them on or off in Settings.",
+      "Fixed an error when replaying the stroke animation in the dictionary."
     ],
     "fr": [
-      "Nous avons corrigé plusieurs erreurs dans les exercices et le dictionnaire.",
-      "Les cartes d’écriture acceptent les variantes de traduction du cours et permettent de terminer le tracé des mots avec des annotations. Les traits sont plus visibles en mode sombre.",
-      "Le quiz rapide et l’exercice de pinyin évitent les choix ambigus ou en double. La lecture audio du dicté et de l’exercice des tons a été ajustée lors du passage à la manche suivante ou de la sortie.",
-      "Les fiches du dictionnaire s’ouvrent au clavier et rendent le focus au mot à la fermeture."
+      "Les statistiques d’utilisation facultatives nous aident à comprendre quelles activités sont utilisées. Activez-les ou désactivez-les dans les paramètres.",
+      "Correction d’une erreur lors de la répétition de l’animation des traits dans le dictionnaire."
     ],
     "de": [
-      "Wir haben mehrere Fehler in den Übungen und im Wörterbuch behoben.",
-      "Die Schreibkarten akzeptieren alternative Übersetzungen aus dem Kurs. Wörter mit Anmerkungen lassen sich vollständig nachzeichnen. Im Dunkelmodus sind die Striche besser sichtbar.",
-      "Das Schnellquiz und die Pinyin-Übung vermeiden mehrdeutige oder doppelte Antworten. Die Audiowiedergabe beim Rundenwechsel oder Verlassen der Diktat- und Tonübungen wurde angepasst.",
-      "Wörterbucheinträge lassen sich per Tastatur öffnen. Beim Schließen kehrt der Fokus zum Wort zurück."
+      "Optionale Nutzungsstatistiken zeigen, welche Aktivitäten genutzt werden. Sie lassen sich in den Einstellungen ein- und ausschalten.",
+      "Ein Fehler beim Wiederholen der Strichanimation im Wörterbuch wurde behoben."
     ],
     "it": [
-      "Abbiamo corretto diversi errori negli esercizi e nel dizionario.",
-      "Le schede di scrittura accettano le varianti di traduzione del corso e permettono di completare i tratti delle parole con annotazioni. I tratti si vedono meglio in modalità scura.",
-      "Il quiz rapido e l’esercizio di pinyin evitano risposte ambigue o duplicate. La riproduzione audio del dettato e dell’esercizio sui toni è stata corretta al cambio di turno o all’uscita.",
-      "Le schede del dizionario si aprono da tastiera e, alla chiusura, il focus torna alla parola."
+      "Le statistiche di utilizzo facoltative aiutano a capire quali attività vengono usate. Puoi attivarle o disattivarle nelle impostazioni.",
+      "Corretto un errore durante la ripetizione dell’animazione dei tratti nel dizionario."
     ],
     "pt": [
-      "Corrigimos vários erros nos exercícios e no dicionário.",
-      "Os cartões de escrita aceitam as variantes de tradução do curso e permitem concluir os traços das palavras com anotações. Os traços ficam mais visíveis no modo escuro.",
-      "O quiz rápido e o exercício de pinyin evitam opções ambíguas ou repetidas. Ajustámos o áudio do ditado e do exercício de tons ao mudar de ronda ou sair.",
-      "As fichas do dicionário abrem com o teclado e devolvem o foco à palavra quando são fechadas."
+      "As estatísticas de utilização opcionais ajudam a perceber que atividades são usadas. Podes ativá-las ou desativá-las nas definições.",
+      "Corrigido um erro ao repetir a animação dos traços no dicionário."
     ]
   }
 }

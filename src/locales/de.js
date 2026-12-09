@@ -1,5 +1,9 @@
 // src/locales/de.js
 export default {
+  usage_analytics_accept: "Akzeptieren und teilen",
+  usage_analytics_skip: "Ohne Teilen fortfahren",
+  usage_analytics_label: "Nutzungsstatistiken teilen",
+  usage_analytics_description: "Erlaube das Zählen von begonnenen und abgeschlossenen Aktivitäten, Wörterbuchaktionen und Klicks in der Bibliothek. Die Summen werden in Cloudflare gespeichert. Du kannst dies in den Einstellungen deaktivieren.",
   connectors_category_choice: "Auswahl",
   connectors_usage: "Verwendung",
   voice_free_title: "Hören und nachsprechen",

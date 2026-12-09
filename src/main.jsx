@@ -1,3 +1,4 @@
+import { startUsageAnalytics } from './lib/usageAnalytics.js';
 // src/main.jsx
 import { StrictMode, Suspense } from 'react';
 import { createRoot } from 'react-dom/client';
@@ -26,6 +27,7 @@ initFontScale();
 // Aplica el modo de alto contraste guardado (accesibilidad) antes del render.
 initHighContrast();
 initMotion();
+if (window.self === window.top) startUsageAnalytics();
 
 // Service worker PWA — solo existe en builds de producción (en dev el
 // plugin está desactivado y registerSW es un no-op). En modo 'prompt'

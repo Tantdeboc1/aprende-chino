@@ -73,13 +73,8 @@ function HanziWriterCanvas({ char }) {
   }, [char]);
 
   const handleAnimate = () => {
+    // HanziWriter starts from the first stroke and replaces the running animation.
     writerRef.current?.animateCharacter();
-  };
-
-  const handleReset = () => {
-    writerRef.current?.cancelAnimation();
-    writerRef.current?.hideCharacter();
-    setTimeout(() => writerRef.current?.animateCharacter(), 100);
   };
 
   return (
@@ -115,7 +110,7 @@ function HanziWriterCanvas({ char }) {
             <span className="font-cn">播</span> {t('charsheet_animate', 'Animar')}
           </button>
           <button
-            onClick={handleReset}
+            onClick={handleAnimate}
             className="flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold transition"
             style={{ background: J.paperHi, color: J.inkSoft, border: `1px solid ${J.hair}`, cursor: 'pointer' }}
           >

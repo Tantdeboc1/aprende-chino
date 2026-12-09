@@ -21,37 +21,37 @@ const wordSearch = [
 export const libraryBooks = {
   es: [
     {
-      title: 'Mapas visuales para aprender chino', level: 'HSK 1–3', cover: mapsEs, description: maps,
+      id: 'maps-es', title: 'Mapas visuales para aprender chino', level: 'HSK 1–3', cover: mapsEs, description: maps,
       links: { paperback: 'https://amzn.eu/d/0c5RpoaS', kindle: 'https://amzn.eu/d/04OvXBjn' },
     },
     {
-      title: 'Colorea y escribe 100 caracteres chinos · Volumen 1', level: 'HSK 1', cover: hanziEs1, description: hanzi,
+      id: 'hanzi-1-es', title: 'Colorea y escribe 100 caracteres chinos · Volumen 1', level: 'HSK 1', cover: hanziEs1, description: hanzi,
       links: { paperback: 'https://amzn.eu/d/01p1jA1w' },
     },
     {
-      title: 'Colorea y escribe otros 100 caracteres chinos · Volumen 2', level: 'HSK 1', cover: hanziEs2, description: hanzi,
+      id: 'hanzi-2-es', title: 'Colorea y escribe otros 100 caracteres chinos · Volumen 2', level: 'HSK 1', cover: hanziEs2, description: hanzi,
       links: { paperback: 'https://amzn.eu/d/02Vit8VS' },
     },
     {
-      title: 'Colorea y escribe 100 caracteres chinos · Volumen 3', level: 'HSK 2', cover: hanziEs3, description: hanzi,
+      id: 'hanzi-3-es', title: 'Colorea y escribe 100 caracteres chinos · Volumen 3', level: 'HSK 2', cover: hanziEs3, description: hanzi,
       links: { paperback: 'https://amzn.eu/d/05tLUpFL' },
     },
     {
-      title: 'Sopas de letras en chino · Tomo 1', level: 'HSK 1–3', cover: wordSearchEs1, description: wordSearch[0],
+      id: 'word-search-1-es', title: 'Sopas de letras en chino · Tomo 1', level: 'HSK 1–3', cover: wordSearchEs1, description: wordSearch[0],
       links: { paperback: 'https://amzn.eu/d/0bcxgoq1' },
     },
     {
-      title: 'Sopas de letras en chino · Tomo 2', level: 'HSK 4–6', cover: wordSearchEs2, description: wordSearch[1],
+      id: 'word-search-2-es', title: 'Sopas de letras en chino · Tomo 2', level: 'HSK 4–6', cover: wordSearchEs2, description: wordSearch[1],
       links: { paperback: 'https://www.amazon.es/dp/B0HQ49BRWL' },
     },
   ],
   en: [
     {
-      title: 'Visual Maps for Learning Chinese', level: 'HSK 1–3', cover: mapsEn, description: maps,
+      id: 'maps-en', title: 'Visual Maps for Learning Chinese', level: 'HSK 1–3', cover: mapsEn, description: maps,
       links: { paperback: 'https://www.amazon.com/dp/B0HRVDJ1VD?th=1', kindle: 'https://a.co/d/0iAudPyJ' },
     },
     {
-      title: 'Color and Write 100 Chinese Characters · Volume 1', level: 'HSK 1', cover: hanziEn1, description: hanzi,
+      id: 'hanzi-1-en', title: 'Color and Write 100 Chinese Characters · Volume 1', level: 'HSK 1', cover: hanziEn1, description: hanzi,
       links: { paperback: 'https://a.co/d/0aFoUdvD' },
     },
   ],

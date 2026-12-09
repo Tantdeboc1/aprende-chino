@@ -1,0 +1,22 @@
+name = "hanyupath-usage"
+main = "worker.js"
+compatibility_date = "2026-12-08"
+workers_dev = true
+preview_urls = false
+
+[observability]
+enabled = false
+
+[vars]
+APP_ORIGINS = "https://tantdeboc1.github.io"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "hanyupath-usage"
+jurisdiction = "eu"
+database_id = "38c10cce-a18e-4742-b8a3-183fc87e15d4"
+
+[[ratelimits]]
+name = "EVENT_LIMIT"
+namespace_id = "1001"
+simple = { limit = 60, period = 60 }

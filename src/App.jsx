@@ -1,3 +1,4 @@
+import { trackDictionaryOpen, trackExerciseOpen, trackLessonStart } from '@/lib/usageAnalytics.js';
 import PracticeBreadcrumb from './components/ui/PracticeBreadcrumb.jsx';
 import { exerciseReturnScreen } from '@/utils/exerciseReturn.js';
 import { defaultLessonTab } from '@/data/lessonTabs.js';
@@ -354,6 +355,11 @@ export default function App() {
   const [selectedLesson, setSelectedLesson] = useState(initialNav?.lesson ?? 1);
   const selectedLessonRef = useRef(selectedLesson);
   useEffect(() => { selectedLessonRef.current = selectedLesson; }, [selectedLesson]);
+  useEffect(() => {
+    if (screen === 'lesson-detail' && lessonsData.some(lesson => lesson.lesson === selectedLesson)) {
+      trackLessonStart(selectedLesson);
+    }
+  }, [screen, selectedLesson, lessonsData]);
   // Pestaña activa en LessonDetail (para restaurarla al volver)
   const [lessonDetailTab, setLessonDetailTab] = useState(() => defaultLessonTab(initialNav?.lesson ?? 1));
   const classifierViewRef = useRef(null);
@@ -797,6 +803,28 @@ export default function App() {
       progress, getProgress, onProgressChange: handleProgressChange,
     }
   );
+
+  useEffect(() => {
+    if (!splashDone || mode === 'loading' || !mode) return;
+    if (screen === 'dictionary') trackDictionaryOpen();
+
+    if (MINIGAME_IDS.has(screen)) {
+      trackExerciseOpen(screen);
+    } else if (['exam', 'global-exam', 'level-exam', 'review'].includes(screen)) {
+      trackExerciseOpen(screen === 'exam' ? 'lesson-exam' : screen);
+    } else if (screen === 'daily') {
+      trackExerciseOpen('daily-' + (dailySection || 'characters'));
+    } else if (screen === 'exercise') {
+      const exerciseId = {
+        characters: { quiz: 'character-quiz', matching: 'characters-matching' }[characterSection],
+        tones: { quizTone: 'tones-quiz', quizPronunciation: 'pronunciation-quiz' }[toneSection],
+        radicals: { quiz1: 'radicals-quiz-1', quiz2: 'radicals-quiz-2' }[radicalSection],
+        writing: { hanzi: 'writing-hanzi', radicals: 'writing-radicals' }[writingSection],
+        connectors: 'connectors',
+      }[learnSection];
+      if (exerciseId) trackExerciseOpen(exerciseId);
+    }
+  }, [screen, splashDone, mode, dailySection, learnSection, characterSection, toneSection, radicalSection, writingSection]);
 
   // ── SPLASH ───────────────────────────────────────────────────────────────────
   if (!splashDone) {

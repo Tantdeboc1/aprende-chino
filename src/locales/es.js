@@ -1,5 +1,9 @@
 // src/locales/es.js
 export default {
+  usage_analytics_accept: "Aceptar y compartir",
+  usage_analytics_skip: "Continuar sin compartir",
+  usage_analytics_label: "Compartir estadísticas de uso",
+  usage_analytics_description: "Permite contar aperturas y finales de actividades, interacciones con el diccionario y clics en la Biblioteca. Los totales se guardan en Cloudflare. Puedes desactivarlo en Ajustes en cualquier momento.",
   connectors_category_choice: "Elección",
   connectors_usage: "Uso",
   voice_free_title: "Escuchar y repetir",

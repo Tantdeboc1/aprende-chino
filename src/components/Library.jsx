@@ -1,3 +1,4 @@
+import { trackAmazonClick } from '@/lib/usageAnalytics.js';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { libraryBooks } from '@/data/libraryBooks.js';
@@ -42,6 +43,7 @@ export default function Library() {
                     <a
                       key={format}
                       href={url}
+                      onClick={() => trackAmazonClick(book.id)}
                       target="_blank"
                       rel="noopener noreferrer"
                       aria-label={`${t(`library_${format}`)} · ${book.title} · ${market}`}

@@ -5,8 +5,10 @@ import { J } from '@/styles/tokens';
 import { STORAGE_KEYS } from '@/utils/storageKeys.js';
 import { loadReleaseNotes } from '@/utils/releaseNotes.js';
 import { APP_VERSION } from '@/utils/version.js';
+import { getUsageConsent, setUsageConsent } from '@/lib/usageAnalytics.js';
 
 const LAST_VERSION_KEY = 'hanyupath:last-seen-app-version';
+const ANALYTICS_NOTICE_KEY = 'hanyupath:analytics-update-notice-seen-v2';
 const LAST_NOTES_KEY = 'hanyupath:last-seen-release-notes';
 const RETURNING_USER_KEYS = [
   STORAGE_KEYS.USERNAME,
@@ -33,14 +35,16 @@ export default function UpdateNoticeModal() {
   const [notes, setNotes] = useState(null);
   const [notesStatus, setNotesStatus] = useState('idle');
   const [notesChanged, setNotesChanged] = useState(true);
+  const [showAnalyticsChoice, setShowAnalyticsChoice] = useState(false);
 
   const dismiss = useCallback(() => {
     try {
       localStorage.setItem(LAST_VERSION_KEY, APP_VERSION);
+      if (showAnalyticsChoice) localStorage.setItem(ANALYTICS_NOTICE_KEY, '1');
       if (notes) localStorage.setItem(LAST_NOTES_KEY, JSON.stringify(notes.notes));
     } catch { /* notice state is best-effort when storage is unavailable */ }
     setVisible(false);
-  }, [notes]);
+  }, [notes, showAnalyticsChoice]);
 
   useEffect(() => {
     let previousVersion = null;
@@ -54,6 +58,9 @@ export default function UpdateNoticeModal() {
 
     const isReturningUser = previousVersion !== null || hasPreviousInstallation();
     if (isReturningUser) {
+      try {
+        setShowAnalyticsChoice(!getUsageConsent() && localStorage.getItem(ANALYTICS_NOTICE_KEY) !== '1');
+      } catch { /* Optional notice. */ }
       setVisible(true);
     } else {
       try { localStorage.setItem(LAST_VERSION_KEY, APP_VERSION); } catch { /* notice is optional */ }
@@ -143,14 +150,31 @@ export default function UpdateNoticeModal() {
           </p>}
         </div>
 
+        {showAnalyticsChoice && (
+          <div className="mt-5 border-t pt-2" style={{ borderColor: J.hair }}>
+            <h3 className="mt-2 font-semibold">{t('usage_analytics_label')}</h3>
+            <p className="mt-1 text-sm" style={{ color: J.inkSoft }}>
+              {t('usage_analytics_description')}
+            </p>
+            <button
+              type="button"
+              onClick={() => { setUsageConsent(true); dismiss(); }}
+              className="mt-4 w-full rounded-xl px-4 py-3 font-bold"
+              style={{ background: J.jade, color: J.onAccent, border: 0, cursor: 'pointer' }}
+            >
+              {t('usage_analytics_accept')}
+            </button>
+          </div>
+        )}
+
         <button
           type="button"
           onClick={dismiss}
           autoFocus
           className="mt-6 w-full rounded-xl px-4 py-3 font-bold"
-          style={{ background: J.jade, color: J.onAccent, border: 0, cursor: 'pointer' }}
+          style={{ background: showAnalyticsChoice ? J.paper : J.jade, color: showAnalyticsChoice ? J.ink : J.onAccent, border: 0, cursor: 'pointer' }}
         >
-          {t('common_close', 'Cerrar')}
+          {showAnalyticsChoice ? t('usage_analytics_skip') : t('common_close', 'Cerrar')}
         </button>
       </section>
     </div>

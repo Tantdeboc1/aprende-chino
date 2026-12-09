@@ -1,3 +1,4 @@
+import { trackStoryHalfway, trackStoryRead } from '@/lib/usageAnalytics.js';
 // src/components/stories/StoryPlayer.jsx
 // Motor principal del diálogo: avanza escenas, muestra el personaje hablante
 // y la caja de diálogo. Al terminar llama a onFinish (los ejercicios y la
@@ -125,6 +126,10 @@ export default function StoryPlayer({ story, userName, speak, onExit, onFinish, 
 
   const handleAdvance = () => {
     setChoiceResult(null);
+    if (!reviewing) {
+      if (total > 1 && idx + 1 === Math.ceil(total / 2)) trackStoryHalfway(story.id);
+      if (total > 0 && idx === total - 1) trackStoryRead(story.id);
+    }
     if (idx < total - 1) {
       setIdx(idx + 1);
     } else {

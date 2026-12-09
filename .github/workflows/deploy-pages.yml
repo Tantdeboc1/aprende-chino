@@ -74,6 +74,7 @@ jobs:
 
       - name: Build
         env:
+          VITE_USAGE_ENDPOINT: https://hanyupath-usage.hanyupath.workers.dev/events
           VITE_APP_VERSION: ${{ steps.release_version.outputs.app_version }}
         run: npx vite build --base=/aprende-chino/
 

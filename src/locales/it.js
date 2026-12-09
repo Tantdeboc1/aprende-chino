@@ -1,5 +1,9 @@
 // src/locales/it.js — Italiano
 export default {
+  usage_analytics_accept: "Accetta e condividi",
+  usage_analytics_skip: "Continua senza condividere",
+  usage_analytics_label: "Condividi le statistiche di utilizzo",
+  usage_analytics_description: "Consenti il conteggio di avvii e completamenti, interazioni con il dizionario e clic nella biblioteca. I totali sono salvati in Cloudflare. Puoi disattivare questa opzione nelle impostazioni.",
   connectors_category_choice: "Scelta",
   connectors_usage: "Uso",
   voice_free_title: "Ascolta e ripeti",

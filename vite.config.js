@@ -1,5 +1,5 @@
 // vite.config.js
-import { defineConfig } from 'vite'
+import { defineConfig, loadEnv } from 'vite'
 import react from '@vitejs/plugin-react'
 import { VitePWA } from 'vite-plugin-pwa'
 import { sentryVitePlugin } from '@sentry/vite-plugin'
@@ -49,6 +49,17 @@ export default defineConfig(({ mode }) => ({
     'import.meta.env.VITE_APP_VERSION': JSON.stringify(APP_VERSION),
   },
   plugins: [
+    {
+      name: 'usage-analytics-csp',
+      transformIndexHtml(html) {
+        const endpoint = loadEnv(mode, process.cwd(), 'VITE_').VITE_USAGE_ENDPOINT;
+        const url = endpoint ? new URL(endpoint) : null;
+        if (url && url.protocol !== 'https:' && !(mode === 'development' && ['127.0.0.1', 'localhost'].includes(url.hostname))) {
+          throw new Error('VITE_USAGE_ENDPOINT must use HTTPS');
+        }
+        return html.replace('%USAGE_CSP_ORIGIN%', url?.origin || '');
+      },
+    },
     stripWoffFallback,
     react(),
     VitePWA({
