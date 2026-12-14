@@ -1,3 +1,6 @@
+import assert from 'node:assert/strict';
+import * as firestore from 'firebase/firestore';
+import { deleteFirestoreData } from '../src/lib/deleteFirestoreData.js';
 import { test, before, beforeEach, after } from 'node:test';
 import fs from 'node:fs/promises';
 import { initializeTestEnvironment, assertFails, assertSucceeds } from '@firebase/rules-unit-testing';
@@ -120,4 +123,32 @@ test('only the receiver may accept a real invitation; outsiders cannot create or
   await assertSucceeds(b.commit());
   await assertFails(deleteDoc(doc(db('bob'),'friendships/alice_stranger')));
   await assertSucceeds(getDoc(doc(db('stranger'),'publicProfiles/alice')));
+});
+
+test('account cleanup removes linked records, tolerates retries and preserves other profiles', async () => {
+  const store = db('alice');
+  await invitation(store, 'alice', 'stranger').commit();
+  await invitation(db('stranger'), 'stranger', 'alice').commit();
+  await assertSucceeds(deleteFirestoreData(firestore, store, 'alice'));
+  await assertSucceeds(deleteFirestoreData(firestore, store, 'alice'));
+  await env.withSecurityRulesDisabled(async c => {
+    const admin = c.firestore();
+    for (const path of ['users/alice', 'publicProfiles/alice', 'friendCodes/ABCDEF',
+      'socialIdentities/alice', 'friendRequests/alice_stranger', 'friendRequests/stranger_alice',
+      'friendships/alice_bob']) {
+      assert.equal((await getDoc(doc(admin, path))).exists(), false, path);
+    }
+    assert.equal((await getDoc(doc(admin, 'publicProfiles/bob'))).exists(), true);
+  });
+});
+
+test('failed code removal leaves the profile and private data available for a retry', async () => {
+  const store = db('alice');
+  // Simulate inconsistent legacy data. The owner cannot delete another user’s code.
+  await env.withSecurityRulesDisabled(c =>
+    setDoc(doc(c.firestore(), 'friendCodes/ABCDEF'), { uid: 'bob', createdAt: serverTimestamp() }));
+  await assertFails(deleteFirestoreData(firestore, store, 'alice'));
+  for (const path of ['publicProfiles/alice', 'socialIdentities/alice', 'users/alice']) {
+    assert.equal((await getDoc(doc(store, path))).exists(), true, path);
+  }
 });

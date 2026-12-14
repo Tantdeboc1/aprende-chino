@@ -42,5 +42,11 @@ jobs:
         run: npm test
       - name: Firebase security rules tests
         run: npm run test:security
-      - name: Build
-        run: npm run build
+      - name: Build for GitHub Pages
+        run: npm run build -- --base=/aprende-chino/
+      - name: Install Chromium
+        run: npx playwright install --with-deps chromium
+      - name: Guest and lesson navigation
+        run: npm run test:e2e -- critical-flow lessons-9-10 progress-v1 --workers=1 --timeout=100000
+      - name: Test production build including first offline reload
+        run: npm run test:pages

@@ -59,6 +59,8 @@ export const VIDEO_CATALOG = {
 };
 
 export const LESSON_VIDEOS = {
+  9: ["long-11", "long-09"],
+  10: ["long-07", "long-05", "long-10"],
   1: ["long-03", "long-01", "short-04", "short-03", "short-30", "short-32", "short-17", "short-29", "short-08", "short-09", "short-10", "short-01", "short-02", "short-05", "short-06", "short-07", "short-11", "short-12", "short-13", "short-14", "short-19", "short-20", "short-21", "short-25", "short-26", "short-35", "short-40"],
   2: ["long-03", "long-04", "short-31", "short-23", "short-22", "short-17", "short-29", "short-34"],
   3: ["long-07", "long-02", "short-24", "short-37", "short-28", "short-27", "short-15", "short-16", "short-38"],

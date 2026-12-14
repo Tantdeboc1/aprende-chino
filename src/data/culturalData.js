@@ -1,3 +1,4 @@
+import { culture } from './lessons9-10.js';
 // src/data/culturalData.js
 // Notas culturales por lección — tarjetas expandibles en CulturalTab.
 // Cada campo de texto está en 6 idiomas: { es, en, fr, de, it, pt }.
@@ -8,6 +9,7 @@
 const T = (es, en, fr, de, it, pt) => ({ es, en, fr, de, it, pt });
 
 const culturalData = {
+  ...culture,
   1: [
     {
       id: 'l1_c1', emoji: '礼',

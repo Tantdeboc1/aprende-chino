@@ -193,11 +193,46 @@ describe('subscribeRemoteUser', () => {
 describe('clearLocalUserData', () => {
   it('borra TODAS las claves de usuario (la siguiente cuenta empieza limpia)', () => {
     seedLocalGuest();
+    localStorage.setItem(STORAGE_KEYS.TEST_DRAFT,'private');
+    expect(JSON.stringify(snapshotLocal())).not.toContain('private');
     clearLocalUserData();
+    expect(localStorage.getItem(STORAGE_KEYS.TEST_DRAFT)).toBeNull();
     expect(localStorage.getItem(STORAGE_KEYS.USERNAME)).toBeNull();
     expect(localStorage.getItem(STORAGE_KEYS.PROFILE)).toBeNull();
     expect(localStorage.getItem(STORAGE_KEYS.PROGRESS)).toBeNull();
     expect(localStorage.getItem(STORAGE_KEYS.STREAK)).toBeNull();
     expect(localStorage.getItem(STORAGE_KEYS.FAVORITES)).toBeNull();
   });
+});
+
+it('profiles a ten-minute model with one sync per minute and restores mixed-test history', async () => {
+  seedLocalGuest();
+  const path = 'users/bench';
+  const progress = { lesson_9: {} };
+  const snapshots = [];
+  for (let minute=0; minute<10; minute++) {
+    progress.lesson_9['词'+minute] = {seen:true,correct:1,incorrect:0,mastered:false};
+    localStorage.setItem(STORAGE_KEYS.PROGRESS,JSON.stringify(progress));
+    localStorage.setItem(STORAGE_KEYS.SKILL_PROGRESS,JSON.stringify([{
+      activity:'progress-test',id:'trial',total:1,correct:1,at:1,
+      answers:[{lesson:9,skill:'reading',index:0,ok:true}],
+    }]));
+    snapshots.push(snapshotLocal());
+  }
+  expect(fake.docs.size).toBe(0);
+  expect(await fetchRemoteUser('bench')).toBeFalsy();
+  const stop = await subscribeRemoteUser('bench',vi.fn());
+  let bytes = 0;
+  for (const snapshot of snapshots) {
+    await pushRemoteUser('bench',snapshot);
+    bytes += new TextEncoder().encode(JSON.stringify(fake.docs.get(path))).length;
+  }
+  stop();
+  expect(fake.listeners.get(path)?.size || 0).toBe(0);
+  clearLocalUserData();
+  expect(localStorage.getItem(STORAGE_KEYS.SKILL_PROGRESS)).toBeNull();
+  hydrateLocalFromRemote(fake.docs.get(path));
+  expect(snapshotLocal()).toEqual(snapshots.at(-1));
+  expect(bytes).toBeGreaterThan(0);
+  console.info('Sync model: 10 snapshots, JSON bytes:',bytes);
 });

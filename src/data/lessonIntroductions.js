@@ -1,9 +1,11 @@
+import { introductions, introExamples, introStories, activities, introWorkshops } from './lessons9-10.js';
 const languages = ['es', 'en', 'fr', 'de', 'it', 'pt'];
 const text = (line) => Object.fromEntries(line.split('|').map((value, i) => [languages[i], value]));
 
 // The examples and explanatory rules live in topicWorkshop so the introduction
 // and grammar tab teach the same patterns.
 export const lessonIntroductions = {
+  ...introductions,
   1: {
     overview: text('Este tema te prepara para una conversación breve: saludar, preguntar cómo está alguien y responder. Verás cómo cambia una frase al añadir 吗 al final y qué pregunta usar para que la otra persona te cuente cómo le va.|This unit prepares you for a short conversation: say hello, ask how someone is, and reply. You’ll see what changes when you add 吗 at the end and how to ask an open question about how someone is doing.|Cette unité te prépare à un échange bref : saluer, demander comment quelqu’un va et répondre. Tu verras ce qui change quand on ajoute 吗 à la fin et comment poser une question ouverte.|In dieser Lektion lernst du, jemanden zu begrüßen, nach dem Befinden zu fragen und zu antworten. Du siehst, was 吗 am Satzende ändert und wie du offen nach dem Befinden fragst.|Questa unità ti prepara a una breve conversazione: salutare, chiedere come sta qualcuno e rispondere. Vedrai che cosa cambia aggiungendo 吗 alla fine e come fare una domanda aperta.|Nesta unidade, aprendes a cumprimentar, perguntar como alguém está e responder. Vais ver o que muda quando acrescentas 吗 no fim e como fazer uma pergunta aberta.'),
     goals: [
@@ -63,6 +65,7 @@ export const lessonIntroductions = {
 };
 
 export const introductionExamples = {
+  ...introExamples,
   1: ['你最近怎么样？我很好。', 'Nǐ zuìjìn zěnmeyàng? Wǒ hěn hǎo.', text('¿Qué tal últimamente? Estoy bien.|How have you been lately? I’m well.|Comment vas-tu ces derniers temps ? Je vais bien.|Wie geht es dir in letzter Zeit? Mir geht es gut.|Come stai ultimamente? Sto bene.|Como tens estado ultimamente? Estou bem.')],
   2: ['我叫安娜。我是西班牙人。', 'Wǒ jiào Ānnà. Wǒ shì Xībānyárén.', text('Me llamo Ana. Soy de España.|My name is Ana. I’m from Spain.|Je m’appelle Ana. Je viens d’Espagne.|Ich heiße Ana. Ich komme aus Spanien.|Mi chiamo Ana. Vengo dalla Spagna.|Chamo-me Ana. Sou de Espanha.')],
   3: ['你家有几口人？我家有两口人。', 'Nǐ jiā yǒu jǐ kǒu rén? Wǒ jiā yǒu liǎng kǒu rén.', text('¿Cuántas personas hay en tu familia? Somos dos.|How many people are in your family? There are two of us.|Combien êtes-vous dans ta famille ? Nous sommes deux.|Wie viele Personen seid ihr in deiner Familie? Wir sind zu zweit.|Quante persone ci sono nella tua famiglia? Siamo in due.|Quantas pessoas há na tua família? Somos duas.')],
@@ -73,6 +76,7 @@ export const introductionExamples = {
 };
 
 export const introductionStories = {
+  ...introStories,
   1: {
     storyId: 't1-h2', sceneId: 's2',
     question: text('¿A quién saluda el personaje? ¿Qué palabra usa para decir «hola»?|Who is the character greeting? Which word means “hello”?|Qui le personnage salue-t-il ? Quel mot veut dire « bonjour » ?|Wen begrüßt die Figur? Welches Wort bedeutet „Hallo“?|Chi saluta il personaggio? Quale parola significa «ciao»?|Quem é que a personagem cumprimenta? Que palavra significa «olá»?'),
@@ -118,6 +122,7 @@ export const introductionStories = {
 const worked = (hanzi, pinyin, meaning) => [hanzi, pinyin, text(meaning)];
 
 export const lessonActivities = {
+  ...activities,
   1: {
     title: text('Un encuentro después de clase|Running into a classmate|Une rencontre après le cours|Eine Begegnung nach dem Unterricht|Un incontro dopo lezione|Um encontro depois da aula'),
     intro: text('Saluda, pregunta cómo le va a tu compañero y prepara tu respuesta.|Say hello, ask how your classmate is doing, and prepare your reply.|Salue ton camarade, demande-lui comment il va et prépare ta réponse.|Grüße jemanden aus dem Kurs, frage nach dem Befinden und formuliere deine Antwort.|Saluta chi incontri a lezione, chiedi come sta e prepara la tua risposta.|Cumprimenta alguém da turma, pergunta como está e prepara a tua resposta.'),
@@ -160,6 +165,7 @@ export const lessonActivities = {
 };
 
 export const introductionWorkshops = {
+  ...introWorkshops,
   1: {
     examples: [
       worked('你好吗？', 'Nǐ hǎo ma?', '¿Estás bien?|Are you well?|Tu vas bien ?|Geht es dir gut?|Stai bene?|Estás bem?'),

@@ -1,4 +1,5 @@
-import { trackStoryOpen } from '@/lib/usageAnalytics.js';
+import { LESSON_NUMBERS } from '@/styles/lessonColors.js';
+import { setStudyScreen, trackStoryOpen } from '@/lib/usageAnalytics.js';
 // src/components/stories/StoriesPage.jsx
 // Listado de historias con estado bloqueada/disponible/completada.
 // Guarda el resultado al terminar una historia.
@@ -16,7 +17,7 @@ import {
   recordStoryResult,
   getAllStatuses,
 } from '@/utils/storyProgress.js';
-import { markWordSeen } from '@/utils/progress.js';
+import { markStoryVocabInLessons } from '@/utils/storyVocabulary.js';
 import { backgroundByStoryId } from './storyBackgroundUrls.js';
 import firstStoryCover from '@/assets/fondos/story/manga-t1h1-2.webp';
 import { mangaCoverFor } from './mangaPanels.js';
@@ -25,28 +26,6 @@ import { mangaCoverFor } from './mangaPanels.js';
 // se necesita al reproducir una historia concreta — el listado no lo usa.
 // Lazy lo saca del chunk de StoriesPage (que pasa de 85 kB a ~15 kB).
 const StoryPlayer = lazyWithRetry(() => import('./StoryPlayer.jsx'));
-
-// Al terminar una historia, marca los caracteres del vocabularioObjetivo
-// como "vistos" en la lección a la que pertenecen — así el progreso de
-// historias también empuja el progreso de lecciones (antes eran sistemas
-// totalmente independientes).
-function markStoryVocabInLessons(story, lessonProgress, allCharacters) {
-  if (!story?.vocabularioObjetivo?.length || !allCharacters?.length) {
-    return lessonProgress;
-  }
-  let updated = lessonProgress;
-  for (const char of story.vocabularioObjetivo) {
-    // Buscar en qué lección está la palabra. Si no se encuentra, usar
-    // story.tema como fallback (las historias suelen alinearse 1:1 con
-    // un tema/lección concreta).
-    const found = allCharacters.find(c => c.char === char);
-    const lessonNum = found?.lesson || story.tema;
-    if (lessonNum) {
-      updated = markWordSeen(updated, lessonNum, char);
-    }
-  }
-  return updated;
-}
 
 const ACCENTS = [
   { border: J.red,  bar: J.red,  text: J.redDeep,  icon: J.redBg  },
@@ -76,7 +55,10 @@ export default function StoriesPage({
   const activeStory = activeStoryId ? getStoryById(activeStoryId) : null;
 
   useEffect(() => {
-    if (activeStory) trackStoryOpen(activeStory.id);
+    if (!activeStory) return;
+    setStudyScreen(true);
+    trackStoryOpen(activeStory.id);
+    return () => setStudyScreen(false);
   }, [activeStory]);
 
   // Recargar progreso si cambia (e.g. al volver al mapa tras completar)
@@ -187,7 +169,7 @@ export default function StoriesPage({
           </p>
 
           <div className="space-y-6 j-rise">
-            {[1, 2, 3, 4, 5, 6, 7, 8].map(lesson => {
+            {LESSON_NUMBERS.map(lesson => {
               const stories = STORIES.filter(s => s.tema === lesson);
               const lessonDone = stories.filter(s => statuses[s.id] === 'completada').length;
               return <section key={lesson} aria-label={t('exam_lesson_label', { num: lesson })}>

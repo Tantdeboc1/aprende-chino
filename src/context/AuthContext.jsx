@@ -1,3 +1,4 @@
+import { beginDeletion, deletionPending, finishDeletion } from '@/lib/accountDeletion.js';
 import { recordSyncStatus } from '@/utils/syncStatus.js';
 // src/context/AuthContext.jsx
 // Contexto global de autenticación. Tres estados posibles para `mode`:
@@ -33,6 +34,7 @@ function loadFirebaseAuth() {
       signInWithRedirect: fbAuth.signInWithRedirect,
       signOut: fbAuth.signOut,
       deleteUser: fbAuth.deleteUser,
+      reauthenticate: fbAuth.reauthenticateWithPopup,
       auth: fb.auth,
       googleProvider: fb.googleProvider,
     }));
@@ -58,6 +60,8 @@ export function AuthProvider({ children }) {
   // se llama a bumpLocalDataRev(): los componentes suscritos con
   // useLocalSnapshot/useLocalDataRev releen su estado (ver useLocalSnapshot.js).
 
+  const deleting = useRef(false);
+  const [deletionState, setDeletionState] = useState(null);
   // Flag activado por migrateGuestToGoogle() para que el handler de auth
   // sepa que viene de modo invitado y aplique merge/confirm en vez de
   // dejar ganar al remoto automáticamente.
@@ -78,6 +82,13 @@ export function AuthProvider({ children }) {
       if (fbUser) {
         const isMigrating = pendingMigrationRef.current;
         pendingMigrationRef.current = false;
+        if (deletionPending(fbUser.uid)) {
+          setUser(fbUser);
+          setMode('google');
+          setDeletionState('retry');
+          return;
+        }
+        setDeletionState(null);
         recordSyncStatus(fbUser.uid, 'syncing');
         try {
           const remote = await fetchRemoteUser(fbUser.uid);
@@ -117,6 +128,7 @@ export function AuthProvider({ children }) {
         bumpLocalDataRev();
       } else {
         setUser(null);
+        if (!deleting.current) setDeletionState(null);
         let stored = null;
         try { stored = localStorage.getItem(LS_MODE); } catch {}
         setMode(stored === 'guest' ? 'guest' : null);
@@ -150,12 +162,13 @@ export function AuthProvider({ children }) {
   // escribe (clientId distinto), hidratamos localStorage y avisamos vía
   // bumpLocalDataRev para que los componentes suscritos vuelvan a leer estado.
   useEffect(() => {
-    if (mode !== 'google' || !user) return;
+    if (mode !== 'google' || !user || deletionState) return;
     // subscribeRemoteUser es async (import dinámico de Firestore): si el
     // efecto se limpia antes de que resuelva, desuscribimos al llegar.
     let unsub = null;
     let cancelled = false;
     subscribeRemoteUser(user.uid, (data) => {
+      if (deletionPending(user.uid)) return;
       hydrateLocalFromRemote(data);
       bumpLocalDataRev();
     }).then((u) => {
@@ -166,7 +179,7 @@ export function AuthProvider({ children }) {
       cancelled = true;
       if (unsub) unsub();
     };
-  }, [mode, user]);
+  }, [mode, user, deletionState]);
 
   const signInWithGoogle = useCallback(async () => {
     setError(null);
@@ -226,33 +239,40 @@ export function AuthProvider({ children }) {
     setMode(null);
   }, []);
 
-  // Borrado de cuenta (requisito de Google Play y derecho de supresión):
-  // 1) borra todos los datos en Firestore, 2) intenta borrar la cuenta de
-  // Firebase Auth (puede requerir login reciente — si falla, los DATOS ya no
-  // existen, que es lo importante), 3) cierra sesión y limpia lo local.
   const deleteAccount = useCallback(async () => {
-    if (mode !== 'google' || !user) return { ok: false };
-    let dataOk = false;
+    if (mode !== 'google' || !user || deleting.current) return { ok: false };
+    deleting.current = true;
+    const uid = user.uid;
     try {
-      const s = await import('@/lib/socialStore.js');
-      dataOk = await s.deleteAccountData(user.uid);
-    } catch (e) {
-      console.warn('Borrado de datos falló:', e);
-    }
-    try {
+      if (deletionPending(uid)) setDeletionState('busy');
       const fb = await loadFirebaseAuth();
-      if (fb.auth.currentUser) await fb.deleteUser(fb.auth.currentUser);
-    } catch (e) {
-      // p. ej. auth/requires-recent-login: la cuenta de Auth queda, pero sin
-      // ningún dato asociado. El usuario puede reintentar tras re-loguear.
-      console.warn('Borrado de cuenta Auth falló (los datos sí se borraron):', e);
+      const current = fb.auth.currentUser;
+      if (current?.uid !== uid || !navigator.onLine) throw new Error('Session unavailable');
+      // Confirmar la misma cuenta antes de tocar Firestore.
+      await fb.reauthenticate(current, fb.googleProvider);
+      if (fb.auth.currentUser !== current) throw new Error('Session changed');
+      const store = await import('@/lib/socialStore.js');
+      setDeletionState('busy');
+      await beginDeletion(uid);
+      if (fb.auth.currentUser !== current || !(await store.deleteAccountData(uid))) {
+        throw new Error('Incomplete cleanup');
+      }
+      if (fb.auth.currentUser !== current) throw new Error('Session changed');
+      await fb.deleteUser(current);
+      await signOut();
+      finishDeletion(uid);
+      setDeletionState(null);
+      return { ok: true };
+    } catch {
+      setDeletionState(deletionPending(uid) ? 'retry' : null);
+      return { ok: false };
+    } finally {
+      deleting.current = false;
     }
-    await signOut();
-    return { ok: dataOk };
   }, [mode, user, signOut]);
 
   const pushSnapshot = useCallback(async () => {
-    if (mode !== 'google' || !user) return false;
+    if (mode !== 'google' || !user || deletionPending(user.uid)) return false;
     recordSyncStatus(user.uid, 'syncing');
     let synced = false;
     try {
@@ -284,7 +304,22 @@ export function AuthProvider({ children }) {
 
   return (
     <AuthContext.Provider value={value}>
-      {children}
+      {deletionState ? (
+        <main className="min-h-screen flex flex-col items-center justify-center gap-5 p-6 text-center">
+          {deletionState === 'busy' ? <p role="status">{i18n.t('settings_delete_account_busy')}</p> : (
+            <>
+              <p role="alert">{i18n.t('settings_delete_pending')}</p>
+              <button className="rounded-full bg-red-700 text-white px-6 py-3" onClick={deleteAccount}>
+                {i18n.t('settings_delete_account_do')}
+              </button>
+              <button className="underline p-3" onClick={async () => {
+                await signOut();
+                setDeletionState(null);
+              }}>{i18n.t('settings_sign_out')}</button>
+            </>
+          )}
+        </main>
+      ) : children}
     </AuthContext.Provider>
   );
 }

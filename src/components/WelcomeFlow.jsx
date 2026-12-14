@@ -1,3 +1,5 @@
+import UsageAnalyticsSetting from './UsageAnalyticsSetting.jsx';
+import FirstPhrase from './FirstPhrase.jsx';
 import StartingGuide from '@/components/StartingGuide.jsx';
 // src/components/WelcomeFlow.jsx
 import { useState, useMemo } from 'react';
@@ -12,7 +14,7 @@ import { getNameModerationKey } from '@/utils/nameModeration.js';
 
 const STEPS = 5;
 
-export default function WelcomeFlow({ onComplete, characters }) {
+export default function WelcomeFlow({ onComplete, characters, guest }) {
   const { t } = useTranslation();
   const [step, setStep] = useState(0);
   const [name, setName] = useState('');
@@ -54,7 +56,7 @@ export default function WelcomeFlow({ onComplete, characters }) {
       // interruptor de Ajustes. Mismo criterio que al elegir avatar en Ajustes.
       updateUserProfile({ gender, avatarId: avatarId || DEFAULT_AVATAR_ID, useGooglePhoto: false, startingRecommendation: recommendation });
       setDailyGoal(goalXp);
-      onComplete(trimmedName, recommendation, startLesson);
+      onComplete((nameError ? '' : trimmedName) || '小明', recommendation, startLesson);
   };
 
   const goBack = () => setStep(s => Math.max(0, s - 1));
@@ -91,12 +93,13 @@ export default function WelcomeFlow({ onComplete, characters }) {
         {/* ── Paso 0: Nombre ── */}
         {step === 0 && (
           <div className="space-y-4">
+            <FirstPhrase onStudy={guest ? () => finish({ source: 'beginner', lesson: 1, at: Date.now() }, true) : null} />
             <h2 style={{ fontSize: '1.25rem', fontWeight: 700, color: J.ink, textAlign: 'center', margin: 0 }}>
               {t('welcome_name_placeholder')}
             </h2>
             <input
               type="text"
-              autoFocus
+              autoFocus={!guest}
               placeholder={t('welcome_name_placeholder')}
               value={name}
               onChange={e => setName(e.target.value)}
@@ -233,6 +236,8 @@ export default function WelcomeFlow({ onComplete, characters }) {
             </div>
           </div>
         )}
+
+        {step === 3 && <UsageAnalyticsSetting />}
 
         {/* Navegación */}
         <div className="flex gap-3" style={{ marginTop: 24 }}>

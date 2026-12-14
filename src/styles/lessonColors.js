@@ -19,6 +19,8 @@ export const LESSON_COLORS = {
   6: SAND,
   7: SAND,
   8: JADE,
+  9: RED,
+  10: SAND,
 };
 
 // Color por defecto cuando la lección no está mapeada

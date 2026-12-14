@@ -1,3 +1,4 @@
+import { intruders } from './lessons9-10.js';
 // src/data/intruderData.js
 // Datos para "Encuentra el intruso" — 4 caracteres, uno no pertenece al grupo
 // category: razón por la que los 3 van juntos
@@ -228,6 +229,7 @@ const intruderData = [
     category: { es: 'Rutinas de descanso', en: 'Rest routines', fr: 'Routines de repos', de: 'Erholungsroutinen', it: 'Routine di riposo', pt: 'Rotinas de descanso' },
     hint: { es: 'Tres tienen que ver con descansar', en: 'Three are about resting', fr: 'Trois concernent le repos', de: 'Drei haben mit Ausruhen zu tun', it: 'Tre riguardano il riposo', pt: 'Três têm a ver com descansar' },
   },
+  ...intruders,
 ];
 
 export default intruderData;

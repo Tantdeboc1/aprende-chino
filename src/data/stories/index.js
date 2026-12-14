@@ -1,3 +1,4 @@
+import { stories9to10 } from './stories-themes9-10.js';
 // src/data/stories/index.js
 // Índice de historias. El orden define su presentación en el mapa.
 
@@ -21,6 +22,7 @@ export const STORIES = [
   storyT4H1,
   storyT4H2,
   ...newStories,
+  ...stories9to10,
 ];
 
 export const STORIES_BY_ID = Object.fromEntries(STORIES.map(s => [s.id, s]));

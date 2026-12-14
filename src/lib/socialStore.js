@@ -1,3 +1,5 @@
+import { deleteFirestoreData } from './deleteFirestoreData.js';
+import { accountWrite } from './accountDeletion.js';
 // src/lib/socialStore.js
 // Capa de datos "social": perfil público, código de amigo, invitaciones y
 // amistades. Vive aparte de userStore.js (que gestiona el doc PRIVADO
@@ -154,7 +156,11 @@ function identityData(uid, photoURL = null) {
     photoURL: p?.useGooglePhoto !== false ? photoURL : null };
 }
 
-export async function syncPublicProfile({ uid, photoURL }) {
+export function syncPublicProfile(profile) {
+  return accountWrite(profile.uid, () => writePublicProfile(profile));
+}
+
+async function writePublicProfile({ uid, photoURL }) {
   if (!uid) return;
   const { fs, db } = await loadFirestore();
   const code = await ensureFriendCode(uid);
@@ -196,7 +202,11 @@ export async function resolveFriendCode(code) {
 // Los campos from* también se guardan, pero el RECEPTOR ya no se fía de ellos:
 // los escribe el emisor y podría poner el nombre y la foto de otra persona.
 // useSocial resuelve la identidad de quien invita desde publicProfiles/{from}.
-export async function sendFriendRequest({ fromUid, toUid, fromPublic, toPublic }) {
+export function sendFriendRequest(request) {
+  return accountWrite(request.fromUid, () => writeInvitation(request));
+}
+
+async function writeInvitation({ fromUid, toUid, fromPublic, toPublic }) {
   if (!fromUid || !toUid) throw new Error('uid faltante');
   if (fromUid === toUid) { const e = new Error('self'); e.code = 'self'; throw e; }
   const { fs, db } = await loadFirestore();
@@ -241,7 +251,11 @@ export async function sendFriendRequest({ fromUid, toUid, fromPublic, toPublic }
 
 // El receptor acepta: crea la amistad y borra la invitación en un batch.
 // La regla de creación de friendships comprueba que existe esta invitación.
-export async function acceptFriendRequest({ fromUid, toUid }) {
+export function acceptFriendRequest(request) {
+  return accountWrite(request.toUid, () => writeFriendship(request));
+}
+
+async function writeFriendship({ fromUid, toUid }) {
   const { fs, db } = await loadFirestore();
   const batch = fs.writeBatch(db);
   batch.set(fs.doc(db, 'friendships', pairId(fromUid, toUid)), {
@@ -265,49 +279,10 @@ export async function removeFriend({ myUid, otherUid }) {
 }
 
 // ─── Borrado de cuenta (derecho de supresión / requisito de Google Play) ────
-// Borra TODOS los datos del usuario en Firestore: código de amigo, invitaciones
-// (enviadas y recibidas), amistades, perfil público y el doc privado users/{uid}.
-// Best-effort por documento: un fallo puntual no impide borrar el resto.
-// Requiere las reglas con `allow delete` en users/ y publicProfiles/ (ver
-// firestore.rules — hay que desplegarlas a mano).
 export async function deleteAccountData(uid) {
   const { fs, db } = await loadFirestore();
-  let failures = 0;
-  const attempt = async (fn) => {
-    try { await fn(); } catch (e) { failures++; console.warn('[deleteAccount]', e); }
-  };
-
-  // 1. Código de amigo (el code está en el perfil público).
-  await attempt(async () => {
-    const snap = await fs.getDoc(fs.doc(db, 'publicProfiles', uid));
-    const code = snap.exists() ? snap.data().friendCode : null;
-    if (code) await fs.deleteDoc(fs.doc(db, 'friendCodes', code));
-  });
-
-  // 2. Invitaciones enviadas y recibidas.
-  await attempt(async () => {
-    const sent = await fs.getDocs(fs.query(fs.collection(db, 'friendRequests'), fs.where('from', '==', uid)));
-    await Promise.all(sent.docs.map(d => fs.deleteDoc(d.ref)));
-  });
-  await attempt(async () => {
-    const received = await fs.getDocs(fs.query(fs.collection(db, 'friendRequests'), fs.where('to', '==', uid)));
-    await Promise.all(received.docs.map(d => fs.deleteDoc(d.ref)));
-  });
-
-  // 3. Amistades.
-  await attempt(async () => {
-    const friendships = await fs.getDocs(fs.query(fs.collection(db, 'friendships'), fs.where('members', 'array-contains', uid)));
-    await Promise.all(friendships.docs.map(d => fs.deleteDoc(d.ref)));
-  });
-
-  // 4. Perfil público y doc privado (al final: si algo de arriba falla,
-  //    reintentar el borrado completo sigue siendo posible con la sesión viva).
-  await attempt(() => fs.deleteDoc(fs.doc(db, 'publicProfiles', uid)));
-  await attempt(() => fs.deleteDoc(fs.doc(db, 'socialIdentities', uid)));
-  await attempt(() => fs.deleteDoc(fs.doc(db, 'users', uid)));
-
-  clearSocialCache();
-  return failures === 0;
+  try { return await deleteFirestoreData(fs, db, uid); }
+  finally { clearSocialCache(); }
 }
 
 // ─── Suscripciones en tiempo real ───────────────────────────────────────────

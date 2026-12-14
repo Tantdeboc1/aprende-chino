@@ -1,6 +1,10 @@
 // Each entry maps dialogue scenes to the corresponding illustrated panel.
 const files = import.meta.glob('/src/assets/fondos/story/manga-t*-h*-*.webp', { eager: true, query: '?url', import: 'default' });
 const sequence = {
+  't9-h1': [1, 2, 2, 3, 4],
+  't9-h2': [1, 2, 2, 3, 4],
+  't10-h1': [1, 2, 2, 3, 4],
+  't10-h2': [1, 2, 2, 3, 4],
   't1-h2': [1, 1, 1, 2, 3, 3, 3, 4, 4, 5],
   't2-h1': [1, 2, 3, 3, 3, 4, 4, 5, 6],
   't2-h2': [1, 3, 2, 4, 4, 5, 5, 6],

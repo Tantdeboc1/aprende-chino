@@ -146,7 +146,27 @@ describe('recognize', () => {
 
   it('si start() lanza (reconocimiento ya en curso), rechaza con UNKNOWN sin colgar', async () => {
     await importWithSupport();
-    FakeRecognition.prototype.start = () => { throw new Error('already started'); };
+    vi.spyOn(FakeRecognition.prototype, 'start').mockImplementationOnce(() => { throw new Error('already started'); });
     await expect(recognize()).rejects.toMatchObject({ code: SpeechErrorCode.UNKNOWN });
   });
+});
+
+it('combines Android result segments, removes duplicates and keeps alternatives', async () => {
+  await importWithSupport();
+  const promise = recognize();
+  FakeRecognition.instances[0].onresult({ results: [
+    [{transcript: '你'}, {transcript:'泥'}], [{transcript:' 好 '}],
+  ] });
+  expect(await promise).toMatchObject({transcript:'你好', alternatives:['你好','泥好']});
+});
+it('settles cancellation even when the device never emits onend', async () => {
+  await importWithSupport();
+  let controls;
+  const task = recognize({onControls: c => {controls=c;}});
+  controls.abort();
+  await expect(task).rejects.toMatchObject({code:SpeechErrorCode.ABORTED});
+});
+it('uses a matching alternate hypothesis when Mandarin transcription is ambiguous', async () => {
+  const {matchVoice} = await import('./voiceMatch.js');
+  expect(matchVoice('你好', {transcript:'泥好', alternatives:['你好。']}).score).toBe(100);
 });

@@ -9,7 +9,7 @@ export const SKILL_ACTIVITIES = {
   speaking: ['pronunciation-practice', 'echo-speaking'],
 };
 const skillFor = activity => Object.keys(SKILL_ACTIVITIES).find(key => SKILL_ACTIVITIES[key].includes(activity));
-const valid = s => s && typeof s.id === 'string' && skillFor(s.activity)
+const valid = s => s && typeof s.id === 'string' && (skillFor(s.activity) || s.activity === 'progress-test')
   && Number.isFinite(s.at) && Number.isFinite(s.correct) && Number.isFinite(s.total)
   && s.total > 0 && s.correct >= 0 && s.correct <= s.total;
 
@@ -22,13 +22,18 @@ export function loadSkillSessions() {
 
 // A stable attempt id makes effect replay safe. Only bounded, plain error labels
 // are retained; audio, recognized speech and entire content objects are omitted.
-export function recordSkillSession({ id, activity, correct, total, score, mistakes = [], at = Date.now() }) {
+export function recordSkillSession({ id, activity, correct, total, score, mistakes = [], answers, parentId, focused = false, at = Date.now() }) {
   if (skillFor(activity) === 'speaking') {
     if (!Number.isFinite(score) || score < 0 || score > 100) return;
     correct = score; total = 100;
   }
   const session = { id, activity, correct, total, at };
   if (!valid(session)) return;
+  if (activity === 'progress-test' && Array.isArray(answers)) {
+    session.focused = focused;
+    if (focused && typeof parentId === 'string') session.parentId = parentId;
+    session.answers = answers.slice(0, 60).map(({ lesson, skill, index, ok }) => ({ lesson, skill, index, ok }));
+  }
   session.errors = (Array.isArray(mistakes) ? mistakes : []).filter(Boolean).slice(0, 20).map(m => {
     if (Number.isInteger(m.tone) && Number.isInteger(m.chosenTone)) return `${m.chosenTone} → ${m.tone}`;
     return m.word?.char || m.sentenceItem?.sentence || '';
@@ -44,7 +49,11 @@ export function recordSkillSession({ id, activity, correct, total, score, mistak
 }
 
 export function summarizeSkill(skill, sessions, now = Date.now()) {
-  const recent = sessions.filter(s => valid(s) && skillFor(s.activity) === skill && s.at <= now && s.at >= now - 30 * 86400000)
+  const recent = sessions.filter(valid).map(s => {
+    if (s.activity !== 'progress-test' || !Array.isArray(s.answers)) return s;
+    const items = s.answers.filter(a => a?.skill === skill && typeof a.ok === 'boolean');
+    return { ...s, total: items.length, correct: items.filter(a => a.ok).length };
+  }).filter(s => s.total && (s.activity === 'progress-test' || skillFor(s.activity) === skill) && s.at <= now && s.at >= now - 30 * 86400000)
     .sort((a, b) => b.at - a.at);
   const total = recent.reduce((n, s) => n + s.total, 0);
   const correct = recent.reduce((n, s) => n + s.correct, 0);

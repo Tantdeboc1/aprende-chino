@@ -29,7 +29,7 @@ const blanks = {
   807: ['嗓子', '学校', '生日', '苹果'], 808: ['休息', '苹果', '名字', '图书馆'],
 };
 
-function makeStory({ id, tema, historia, tituloTr, subtitulo, resumenTr, escenario, personajes, vocabularioObjetivo, lines, question, answer, distractors }) {
+export function makeStory({ blanks: choices = blanks,  id, tema, historia, tituloTr, subtitulo, resumenTr, escenario, personajes, vocabularioObjetivo, lines, question, answer, distractors }) {
   const escenas = lines.map(([speaker, phraseId], index) => {
     const phrase = byId[phraseId];
     return { id: `s${index + 1}`, personaje: speaker, expresion: 'normal', chino: phrase.hanzi, pinyin: phrase.pinyin, traduccion: phrase.translations.es, traduccionTr: tr(phrase.translations) };
@@ -42,9 +42,9 @@ function makeStory({ id, tema, historia, tituloTr, subtitulo, resumenTr, escenar
     if (alternatives.length < 4) alternatives.push(...translationPhrases.filter(p => p.lesson === tema && p.id !== id && !alternatives.includes(p)).slice(0, 4 - alternatives.length));
     return { chino: phrase.hanzi, pinyin: phrase.pinyin, opciones: alternatives.map(p => p.translations.es), opcionesTr: Object.fromEntries(langs.map(lang => [lang, alternatives.map(p => p.translations[lang])])), correcta: 0 };
   });
-  const completar = uniqueIds.filter(id => blanks[id]).slice(0, 2).map(id => {
+  const completar = uniqueIds.filter(id => choices[id]).slice(0, 2).map(id => {
     const phrase = byId[id];
-    const opciones = blanks[id];
+    const opciones = choices[id];
     return { frase: phrase.hanzi.replace(opciones[0], '___'), pinyin: '', traduccion: phrase.translations.es, traduccionTr: tr(phrase.translations), opciones, correcta: 0 };
   });
   return {

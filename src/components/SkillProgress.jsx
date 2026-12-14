@@ -12,7 +12,7 @@ const titles = {
   'dialogue-order': 'minigames_dialogue_title', 'reading-comprehension': 'minigames_reading_title',
   'dictation-game': 'minigames_dictation_title', 'tones-ear': 'tones_ear_title',
   'pronunciation-practice': 'minigames_pronunciation_title', 'echo-speaking': 'echo_title',
-  'global-exam': 'minigames_global_exam_title', 'level-exam': 'level_exam_title',
+  'progress-test': 'minigames_global_exam_title', 'global-exam': 'minigames_global_exam_title', 'level-exam': 'level_exam_title',
   'lesson-exam': 'exam_title', 'character-quiz': 'quiz_mode_char_to_meaning',
   'cefr-listening': 'cefr_title', 'cefr-reading': 'cefr_title', 'cefr-grammar': 'cefr_title',
 };

@@ -12,6 +12,7 @@ import { STORAGE_KEYS } from '@/utils/storageKeys.js';
 
 // ─── Estado compartido de los mocks (izado por encima de los imports) ────────
 const fake = vi.hoisted(() => ({
+  reauth: vi.fn(), cleanup: vi.fn(), remove: vi.fn(),
   docs: new Map(),   // Firestore falso: path → data
   authCb: null,      // callback registrado en onAuthStateChanged
 }));
@@ -40,13 +41,14 @@ vi.mock('firebase/auth', () => ({
   signInWithPopup: async () => ({}),
   signInWithRedirect: async () => ({}),
   signOut: async () => {},
-  deleteUser: async () => {},
+  deleteUser: fake.remove,
+  reauthenticateWithPopup: fake.reauth,
 }));
 
 // '@/lib/firebase.js' resuelve al mismo módulo que './firebase.js' en
 // userStore → un solo mock cubre ambos imports.
 vi.mock('@/lib/firebase.js', () => ({
-  firebaseApp: {}, auth: {}, googleProvider: {},
+  firebaseApp: {}, auth: { currentUser: { uid: 'u1' } }, googleProvider: {},
   // loadFirestore (userStore/socialStore) lo espera antes de la 1ª petición.
   appCheckReady: Promise.resolve(null),
 }));
@@ -55,6 +57,7 @@ vi.mock('@/lib/firebase.js', () => ({
 vi.mock('@/lib/socialStore.js', () => ({
   syncPublicProfile: vi.fn(async () => {}),
   clearSocialCache: vi.fn(),
+  deleteAccountData: fake.cleanup,
 }));
 
 import { AuthProvider, useAuth } from './AuthContext.jsx';
@@ -186,5 +189,44 @@ describe('cerrar sesión', () => {
     expect(localStorage.getItem(STORAGE_KEYS.AUTH_MODE)).toBeNull();
     // La nube conserva la copia del usuario (solo se limpia el dispositivo).
     expect(fake.docs.get('users/u1').progress).toEqual({ lesson_3: { done: 9 } });
+  });
+});
+
+describe('borrado de cuenta', () => {
+  async function login() {
+    localStorage.setItem(STORAGE_KEYS.AUTH_MODE, 'google');
+    const { result } = renderHook(() => useAuth(), { wrapper });
+    await fireLogin();
+    return result.current;
+  }
+
+  it('no borra datos si Google cancela la confirmación', async () => {
+    const session = await login();
+    fake.reauth.mockRejectedValueOnce(new Error('cancelled'));
+    await act(async () => expect(await session.deleteAccount()).toEqual({ ok: false }));
+    expect(fake.cleanup).not.toHaveBeenCalled();
+    expect(fake.remove).not.toHaveBeenCalled();
+    expect(localStorage.getItem(STORAGE_KEYS.AUTH_MODE)).toBe('google');
+  });
+
+  it('mantiene la identidad si Firestore falla y permite reintentar', async () => {
+    const session = await login();
+    fake.cleanup.mockRejectedValueOnce(new Error('network')).mockResolvedValueOnce(true);
+    await act(async () => expect(await session.deleteAccount()).toEqual({ ok: false }));
+    expect(fake.remove).not.toHaveBeenCalled();
+    expect(await session.pushSnapshot()).toBe(false);
+    await act(async () => expect(await session.deleteAccount()).toEqual({ ok: true }));
+    expect(fake.remove).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem(STORAGE_KEYS.AUTH_MODE)).toBeNull();
+  });
+
+  it('no comunica éxito si falla la eliminación de Auth', async () => {
+    const session = await login();
+    fake.cleanup.mockResolvedValueOnce(true);
+    fake.remove.mockRejectedValueOnce(new Error('requires-recent-login'));
+    await act(async () => expect(await session.deleteAccount()).toEqual({ ok: false }));
+    expect(fake.remove).toHaveBeenCalledTimes(1);
+    expect(localStorage.getItem(STORAGE_KEYS.AUTH_MODE)).toBe('google');
+    expect(await session.pushSnapshot()).toBe(false);
   });
 });

@@ -9,7 +9,7 @@ export function buildStartingQuestions(characters) {
   [1, 3, 6].forEach((lesson, i) => {
     const word = pool.find(c => c.lesson === lesson);
     if (word) {
-      const alternatives = [...new Set(pool.filter(c => c.meaning !== word.meaning).map(c => c.meaning))].slice(0, 3);
+      const alternatives = shuffle([...new Set(pool.filter(c => c.char !== word.char && c.meaning !== word.meaning).map(c => c.meaning))]).slice(0, 3);
       if (alternatives.length === 3) questions.push({ id: `word-${lesson}`, lesson, skill: 'vocabulary', prompt: word.char, answer: word.meaning, options: shuffle([word.meaning, ...alternatives]) });
     }
     const sentence = completeSentenceData.find(s => s.sentence === sentences[i]);
@@ -28,5 +28,6 @@ export function startingRecommendation(questions, answers) {
     const items = questions.filter(q => q.skill === skill);
     return [skill, { correct: items.filter(q => answers[q.id] === q.answer).length, total: items.length }];
   }));
-  return { source: 'sample', lesson, perSkill, at: Date.now() };
+  const reinforce = questions.filter(q => q.lesson === lesson && answers[q.id] !== q.answer).map(q => q.prompt);
+  return { source: 'sample', lesson, perSkill, reinforce, at: Date.now() };
 }

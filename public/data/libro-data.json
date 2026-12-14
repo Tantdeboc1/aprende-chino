@@ -3912,7 +3912,7 @@
           "pinyin": "xing1qi1ri4",
           "meaning": "domingo",
           "type": "S.",
-          "examples": [],
+          "examples": ["星期日我休息"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4081,7 +4081,7 @@
           "pinyin": "ge1",
           "meaning": "canción",
           "type": "S.",
-          "examples": [],
+          "examples": ["我喜欢这首歌"],
           "isSupplementary": false,
           "radical": "欠",
           "meaningTr": {
@@ -4116,7 +4116,7 @@
           "pinyin": "tiao4",
           "meaning": "saltar",
           "type": "V.",
-          "examples": [],
+          "examples": ["他跳得很高"],
           "isSupplementary": false,
           "radical": "足",
           "meaningTr": {
@@ -4132,7 +4132,7 @@
           "pinyin": "wu3",
           "meaning": "danza",
           "type": "S.",
-          "examples": [],
+          "examples": ["她喜欢跳舞"],
           "isSupplementary": false,
           "radical": "舛",
           "meaningTr": {
@@ -4209,7 +4209,7 @@
           "pinyin": "bu4 hao3yi4si",
           "meaning": "lo siento; sentirse avergonzado",
           "type": "EI",
-          "examples": [],
+          "examples": ["不好意思，我来晚了"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4455,7 +4455,7 @@
           "pinyin": "ying1guo2",
           "meaning": "Reino Unido; Inglaterra",
           "type": "NP",
-          "examples": [],
+          "examples": ["她在英国学习"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4471,7 +4471,7 @@
           "pinyin": "lin2qiang2",
           "meaning": "Lin Qiang (estudiante británico, hermano mayor de Lin Na)",
           "type": "NP",
-          "examples": [],
+          "examples": ["林强是林娜的哥哥"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4525,7 +4525,7 @@
           "pinyin": "bu2 ke4qi",
           "meaning": "de nada",
           "type": "EI",
-          "examples": [],
+          "examples": ["不客气"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4634,7 +4634,7 @@
           "pinyin": "chang2",
           "meaning": "a menudo",
           "type": "Adv.",
-          "examples": [],
+          "examples": ["他常来我家"],
           "isSupplementary": false,
           "radical": "巾",
           "meaningTr": {
@@ -4727,7 +4727,7 @@
           "pinyin": "yi1hui4r",
           "meaning": "un momento; dentro de un rato",
           "type": "Num.-Clas.",
-          "examples": [],
+          "examples": ["请等一会儿"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4743,7 +4743,7 @@
           "pinyin": "zan2men",
           "meaning": "nosotros (inclusivo)",
           "type": "Pron.",
-          "examples": [],
+          "examples": ["咱们一起走吧"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -4849,7 +4849,7 @@
           "pinyin": "shang4 ge4 yue4",
           "meaning": "el mes pasado",
           "type": "—",
-          "examples": [],
+          "examples": ["上个月我去了北京"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -4865,7 +4865,7 @@
           "pinyin": "xia4 ge4 yue4",
           "meaning": "el próximo mes",
           "type": "—",
-          "examples": [],
+          "examples": ["下个月是我的生日"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -4899,7 +4899,7 @@
           "pinyin": "lao3shu3",
           "meaning": "rata; ratón",
           "type": "S.",
-          "examples": [],
+          "examples": ["一只小老鼠"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -4915,7 +4915,7 @@
           "pinyin": "niu2",
           "meaning": "vaca; buey",
           "type": "S.",
-          "examples": [],
+          "examples": ["这头牛很大"],
           "isSupplementary": true,
           "radical": "牛",
           "meaningTr": {
@@ -4931,7 +4931,7 @@
           "pinyin": "lao3hu3",
           "meaning": "tigre",
           "type": "S.",
-          "examples": [],
+          "examples": ["老虎在山上"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -4947,7 +4947,7 @@
           "pinyin": "she2",
           "meaning": "serpiente",
           "type": "S.",
-          "examples": [],
+          "examples": ["我怕蛇"],
           "isSupplementary": true,
           "radical": "虫",
           "meaningTr": {
@@ -4963,7 +4963,7 @@
           "pinyin": "ma3",
           "meaning": "caballo",
           "type": "S.",
-          "examples": [],
+          "examples": ["他会骑马"],
           "isSupplementary": true,
           "radical": "马",
           "meaningTr": {
@@ -4979,7 +4979,7 @@
           "pinyin": "yang2",
           "meaning": "oveja; cabra",
           "type": "S.",
-          "examples": [],
+          "examples": ["山上有羊"],
           "isSupplementary": true,
           "radical": "羊",
           "meaningTr": {
@@ -4995,7 +4995,7 @@
           "pinyin": "hou2",
           "meaning": "mono",
           "type": "S.",
-          "examples": [],
+          "examples": ["树上有一只猴子"],
           "isSupplementary": true,
           "radical": "犭",
           "meaningTr": {
@@ -5011,7 +5011,7 @@
           "pinyin": "ji1",
           "meaning": "gallo",
           "type": "S.",
-          "examples": [],
+          "examples": ["这只鸡很小"],
           "isSupplementary": true,
           "radical": "鸟",
           "meaningTr": {
@@ -5117,7 +5117,7 @@
           "pinyin": "xiao4men2",
           "meaning": "puerta de la escuela; entrada del campus",
           "type": "S.",
-          "examples": [],
+          "examples": ["我在校门口等你"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -5170,7 +5170,7 @@
           "pinyin": "you4",
           "meaning": "derecha",
           "type": "S.",
-          "examples": [],
+          "examples": ["请向右走"],
           "isSupplementary": false,
           "radical": "口",
           "meaningTr": {
@@ -5186,7 +5186,7 @@
           "pinyin": "bian1",
           "meaning": "lado",
           "type": "Suf.",
-          "examples": [],
+          "examples": ["学校在河边"],
           "isSupplementary": false,
           "radical": "辶",
           "meaningTr": {
@@ -5867,7 +5867,7 @@
           "pinyin": "guo4",
           "meaning": "cruzar; pasar",
           "type": "V.",
-          "examples": [],
+          "examples": ["过马路要小心"],
           "isSupplementary": false,
           "radical": "辶",
           "meaningTr": {
@@ -6845,7 +6845,7 @@
           "pinyin": "yuan2",
           "meaning": "(sufijo) persona vinculada a una actividad",
           "type": "Suf.",
-          "examples": [],
+          "examples": ["她是售货员"],
           "isSupplementary": false,
           "radical": "口",
           "meaningTr": {
@@ -6940,7 +6940,7 @@
           "pinyin": "zuo3",
           "meaning": "izquierda",
           "type": "S.",
-          "examples": [],
+          "examples": ["请向左走"],
           "isSupplementary": false,
           "radical": "工",
           "meaningTr": {
@@ -7108,7 +7108,7 @@
           "pinyin": "cuo4",
           "meaning": "mal",
           "type": "Adj.",
-          "examples": [],
+          "examples": ["你写错了"],
           "isSupplementary": false,
           "radical": "钅",
           "meaningTr": {
@@ -7258,7 +7258,7 @@
           "pinyin": "mei2 wen4ti2",
           "meaning": "no hay problema",
           "type": "EI",
-          "examples": [],
+          "examples": ["没问题，我来帮你"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -7383,7 +7383,7 @@
           "pinyin": "xiang1jiao1",
           "meaning": "plátano",
           "type": "S.",
-          "examples": [],
+          "examples": ["香蕉多少钱一斤"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -7399,7 +7399,7 @@
           "pinyin": "ying1tao2",
           "meaning": "cereza",
           "type": "S.",
-          "examples": [],
+          "examples": ["我想买樱桃"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -7415,7 +7415,7 @@
           "pinyin": "shui3guo3",
           "meaning": "fruta",
           "type": "S.",
-          "examples": [],
+          "examples": ["我每天吃水果"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -7467,7 +7467,7 @@
           "pinyin": "bai2se4",
           "meaning": "blanco",
           "type": "S.",
-          "examples": [],
+          "examples": ["我喜欢白色的衣服"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -7483,7 +7483,7 @@
           "pinyin": "hong2se4",
           "meaning": "rojo",
           "type": "S.",
-          "examples": [],
+          "examples": ["她的包是红色的"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -7705,7 +7705,7 @@
           "pinyin": "ke3shi4",
           "meaning": "pero",
           "type": "Conj.",
-          "examples": [],
+          "examples": ["我想去，可是没有时间"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -7721,7 +7721,7 @@
           "pinyin": "tou2",
           "meaning": "cabeza",
           "type": "S.",
-          "examples": [],
+          "examples": ["我头疼"],
           "isSupplementary": false,
           "radical": "大",
           "meaningTr": {
@@ -7756,7 +7756,7 @@
           "pinyin": "dui4buqi3",
           "meaning": "lo siento",
           "type": "V.",
-          "examples": [],
+          "examples": ["对不起，我迟到了"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -7791,7 +7791,7 @@
           "pinyin": "mei2 guan1xi",
           "meaning": "no importa; no pasa nada",
           "type": "EI",
-          "examples": [],
+          "examples": ["没关系，请坐"],
           "isSupplementary": false,
           "radical": "—",
           "meaningTr": {
@@ -8370,7 +8370,7 @@
           "pinyin": "xie3",
           "meaning": "sangre",
           "type": "S.",
-          "examples": [],
+          "examples": ["他流血了"],
           "isSupplementary": false,
           "radical": "血",
           "meaningTr": {
@@ -8577,7 +8577,7 @@
           "pinyin": "bo2zi",
           "meaning": "cuello",
           "type": "S.",
-          "examples": [],
+          "examples": ["我的脖子有点儿疼"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -8593,7 +8593,7 @@
           "pinyin": "ge1bo",
           "meaning": "brazo",
           "type": "S.",
-          "examples": [],
+          "examples": ["请抬起胳膊"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -8609,7 +8609,7 @@
           "pinyin": "yao1",
           "meaning": "cintura",
           "type": "S.",
-          "examples": [],
+          "examples": ["我的腰疼"],
           "isSupplementary": true,
           "radical": "月",
           "meaningTr": {
@@ -8625,7 +8625,7 @@
           "pinyin": "tui3",
           "meaning": "pierna",
           "type": "S.",
-          "examples": [],
+          "examples": ["他左腿疼"],
           "isSupplementary": true,
           "radical": "月",
           "meaningTr": {
@@ -8714,7 +8714,7 @@
           "pinyin": "wai4ke1",
           "meaning": "departamento de cirugía",
           "type": "S.",
-          "examples": [],
+          "examples": ["外科在二楼"],
           "isSupplementary": true,
           "radical": "—",
           "meaningTr": {
@@ -8823,6 +8823,2666 @@
         "de": "Ich fühle mich nicht wohl",
         "it": "Non mi sento bene",
         "pt": "Não me sinto bem"
+      }
+    },
+    {
+      "lesson": 9,
+      "titleZh": "天气凉快了",
+      "titleEs": "El tiempo ha refrescado",
+      "words": [
+        {
+          "char": "秋天",
+          "pinyin": "qiu1tian1",
+          "meaning": "otoño",
+          "type": "S",
+          "examples": [
+            "北京的秋天"
+          ],
+          "isSupplementary": false,
+          "radical": "禾",
+          "meaningTr": {
+            "en": "autumn",
+            "fr": "automne",
+            "de": "Herbst",
+            "it": "autunno",
+            "pt": "outono"
+          }
+        },
+        {
+          "char": "了",
+          "pinyin": "le",
+          "meaning": "partícula de aspecto o cambio de estado",
+          "type": "Pt.aux.",
+          "examples": [
+            "大了",
+            "小了",
+            "秋天了"
+          ],
+          "isSupplementary": false,
+          "radical": "亅",
+          "meaningTr": {
+            "en": "aspect or change of state particle",
+            "fr": "particule d’aspect ou de changement d’état",
+            "de": "Aspekt- oder Zustandswechselpartikel",
+            "it": "particella di aspetto o cambiamento",
+            "pt": "partícula de aspeto ou mudança"
+          }
+        },
+        {
+          "char": "凉快",
+          "pinyin": "liang2kuai",
+          "meaning": "fresco",
+          "type": "Adj.",
+          "examples": [
+            "凉快的天气",
+            "很凉快"
+          ],
+          "isSupplementary": false,
+          "radical": "冫",
+          "meaningTr": {
+            "en": "cool",
+            "fr": "frais",
+            "de": "kühl",
+            "it": "fresco",
+            "pt": "fresco"
+          }
+        },
+        {
+          "char": "空气",
+          "pinyin": "kong1qi4",
+          "meaning": "aire",
+          "type": "S",
+          "examples": [
+            "空气很好",
+            "空气不好"
+          ],
+          "isSupplementary": false,
+          "radical": "穴",
+          "meaningTr": {
+            "en": "air",
+            "fr": "air",
+            "de": "Luft",
+            "it": "aria",
+            "pt": "ar"
+          }
+        },
+        {
+          "char": "最",
+          "pinyin": "zui4",
+          "meaning": "lo más; en grado máximo",
+          "type": "Adv.",
+          "examples": [
+            "最好",
+            "最坏",
+            "最漂亮",
+            "最喜欢"
+          ],
+          "isSupplementary": false,
+          "radical": "曰",
+          "meaningTr": {
+            "en": "most",
+            "fr": "le plus",
+            "de": "am meisten",
+            "it": "il più",
+            "pt": "o mais"
+          }
+        },
+        {
+          "char": "季节",
+          "pinyin": "ji4jie2",
+          "meaning": "estación del año",
+          "type": "S",
+          "examples": [
+            "四个季节",
+            "哪个季节"
+          ],
+          "isSupplementary": false,
+          "radical": "子",
+          "meaningTr": {
+            "en": "season",
+            "fr": "saison",
+            "de": "Jahreszeit",
+            "it": "stagione",
+            "pt": "estação do ano"
+          }
+        },
+        {
+          "char": "热",
+          "pinyin": "re4",
+          "meaning": "caluroso; caliente",
+          "type": "Adj.",
+          "examples": [
+            "天气很热",
+            "有点儿热",
+            "我很热"
+          ],
+          "isSupplementary": false,
+          "radical": "灬",
+          "meaningTr": {
+            "en": "hot",
+            "fr": "chaud",
+            "de": "heiß",
+            "it": "caldo",
+            "pt": "quente"
+          }
+        },
+        {
+          "char": "春天",
+          "pinyin": "chun1tian1",
+          "meaning": "primavera",
+          "type": "S",
+          "examples": [
+            "喜欢春天",
+            "春天了"
+          ],
+          "isSupplementary": false,
+          "radical": "日",
+          "meaningTr": {
+            "en": "spring",
+            "fr": "printemps",
+            "de": "Frühling",
+            "it": "primavera",
+            "pt": "primavera"
+          }
+        },
+        {
+          "char": "暖和",
+          "pinyin": "nuan3huo",
+          "meaning": "cálido; templado",
+          "type": "Adj.",
+          "examples": [
+            "暖和的天气",
+            "很暖和"
+          ],
+          "isSupplementary": false,
+          "radical": "日",
+          "meaningTr": {
+            "en": "warm",
+            "fr": "doux; chaud",
+            "de": "warm",
+            "it": "mite; caldo",
+            "pt": "ameno; quente"
+          }
+        },
+        {
+          "char": "刮风",
+          "pinyin": "gua1feng1",
+          "meaning": "hacer viento",
+          "type": "VO",
+          "examples": [
+            "今天刮风"
+          ],
+          "isSupplementary": false,
+          "radical": "刂",
+          "meaningTr": {
+            "en": "to be windy",
+            "fr": "faire du vent",
+            "de": "windig sein",
+            "it": "tirare vento",
+            "pt": "estar vento"
+          }
+        },
+        {
+          "char": "风",
+          "pinyin": "feng1",
+          "meaning": "viento",
+          "type": "S",
+          "examples": [
+            "大风"
+          ],
+          "isSupplementary": false,
+          "radical": "风",
+          "meaningTr": {
+            "en": "wind",
+            "fr": "vent",
+            "de": "Wind",
+            "it": "vento",
+            "pt": "vento"
+          }
+        },
+        {
+          "char": "家乡",
+          "pinyin": "jia1xiang1",
+          "meaning": "tierra natal",
+          "type": "S",
+          "examples": [
+            "我的家乡"
+          ],
+          "isSupplementary": false,
+          "radical": "宀",
+          "meaningTr": {
+            "en": "hometown",
+            "fr": "ville natale",
+            "de": "Heimatort",
+            "it": "luogo natale",
+            "pt": "terra natal"
+          }
+        },
+        {
+          "char": "树",
+          "pinyin": "shu4",
+          "meaning": "árbol",
+          "type": "S",
+          "examples": [
+            "大树",
+            "树林",
+            "树绿了"
+          ],
+          "isSupplementary": false,
+          "radical": "木",
+          "meaningTr": {
+            "en": "tree",
+            "fr": "arbre",
+            "de": "Baum",
+            "it": "albero",
+            "pt": "árvore"
+          }
+        },
+        {
+          "char": "夏天",
+          "pinyin": "xia4tian1",
+          "meaning": "verano",
+          "type": "S",
+          "examples": [
+            "很热的夏天",
+            "喜欢夏天"
+          ],
+          "isSupplementary": false,
+          "radical": "夂",
+          "meaningTr": {
+            "en": "summer",
+            "fr": "été",
+            "de": "Sommer",
+            "it": "estate",
+            "pt": "verão"
+          }
+        },
+        {
+          "char": "冬天",
+          "pinyin": "dong1tian1",
+          "meaning": "invierno",
+          "type": "S",
+          "examples": [
+            "很冷的冬天",
+            "喜欢冬天"
+          ],
+          "isSupplementary": false,
+          "radical": "夂",
+          "meaningTr": {
+            "en": "winter",
+            "fr": "hiver",
+            "de": "Winter",
+            "it": "inverno",
+            "pt": "inverno"
+          }
+        },
+        {
+          "char": "下雨",
+          "pinyin": "xia4yu3",
+          "meaning": "llover",
+          "type": "VO",
+          "examples": [
+            "下雨了"
+          ],
+          "isSupplementary": false,
+          "radical": "一",
+          "meaningTr": {
+            "en": "to rain",
+            "fr": "pleuvoir",
+            "de": "regnen",
+            "it": "piovere",
+            "pt": "chover"
+          }
+        },
+        {
+          "char": "雨",
+          "pinyin": "yu3",
+          "meaning": "lluvia",
+          "type": "S",
+          "examples": [
+            "大雨",
+            "小雨"
+          ],
+          "isSupplementary": false,
+          "radical": "雨",
+          "meaningTr": {
+            "en": "rain",
+            "fr": "pluie",
+            "de": "Regen",
+            "it": "pioggia",
+            "pt": "chuva"
+          }
+        },
+        {
+          "char": "下雪",
+          "pinyin": "xia4xue3",
+          "meaning": "nevar",
+          "type": "VO",
+          "examples": [
+            "北京下雪了"
+          ],
+          "isSupplementary": false,
+          "radical": "一",
+          "meaningTr": {
+            "en": "to snow",
+            "fr": "neiger",
+            "de": "schneien",
+            "it": "nevicare",
+            "pt": "nevar"
+          }
+        },
+        {
+          "char": "雪",
+          "pinyin": "xue3",
+          "meaning": "nieve",
+          "type": "S",
+          "examples": [
+            "下雪",
+            "大雪"
+          ],
+          "isSupplementary": false,
+          "radical": "雨",
+          "meaningTr": {
+            "en": "snow",
+            "fr": "neige",
+            "de": "Schnee",
+            "it": "neve",
+            "pt": "neve"
+          }
+        },
+        {
+          "char": "游泳",
+          "pinyin": "you2yong3",
+          "meaning": "nadar",
+          "type": "VO",
+          "examples": [
+            "喜欢游泳",
+            "去游泳"
+          ],
+          "isSupplementary": false,
+          "radical": "氵",
+          "meaningTr": {
+            "en": "to swim",
+            "fr": "nager",
+            "de": "schwimmen",
+            "it": "nuotare",
+            "pt": "nadar"
+          }
+        },
+        {
+          "char": "滑雪",
+          "pinyin": "hua2xue3",
+          "meaning": "esquiar",
+          "type": "VO",
+          "examples": [
+            "去滑雪",
+            "喜欢滑雪"
+          ],
+          "isSupplementary": false,
+          "radical": "氵",
+          "meaningTr": {
+            "en": "to ski",
+            "fr": "skier",
+            "de": "Ski fahren",
+            "it": "sciare",
+            "pt": "esquiar"
+          }
+        },
+        {
+          "char": "会",
+          "pinyin": "hui4",
+          "meaning": "saber hacer algo; poder",
+          "type": "V.aux.",
+          "examples": [
+            "会说汉语",
+            "会一点儿"
+          ],
+          "isSupplementary": false,
+          "radical": "人",
+          "meaningTr": {
+            "en": "to know how to",
+            "fr": "savoir faire",
+            "de": "können",
+            "it": "saper fare",
+            "pt": "saber fazer"
+          }
+        },
+        {
+          "char": "以前",
+          "pinyin": "yi3qian2",
+          "meaning": "antes; anteriormente",
+          "type": "S",
+          "examples": [
+            "以前不会",
+            "以前学英语"
+          ],
+          "isSupplementary": false,
+          "radical": "人",
+          "meaningTr": {
+            "en": "before",
+            "fr": "avant",
+            "de": "früher",
+            "it": "prima",
+            "pt": "antes"
+          }
+        },
+        {
+          "char": "(飞机)票",
+          "pinyin": "(fei1ji1)piao4",
+          "meaning": "billete de avión",
+          "type": "S",
+          "examples": [
+            "买飞机票"
+          ],
+          "isSupplementary": false,
+          "radical": "示",
+          "meaningTr": {
+            "en": "plane ticket",
+            "fr": "billet d’avion",
+            "de": "Flugticket",
+            "it": "biglietto aereo",
+            "pt": "bilhete de avião"
+          }
+        },
+        {
+          "char": "飞机",
+          "pinyin": "fei1ji1",
+          "meaning": "avión",
+          "type": "S",
+          "examples": [
+            "坐飞机"
+          ],
+          "isSupplementary": false,
+          "radical": "飞",
+          "meaningTr": {
+            "en": "airplane",
+            "fr": "avion",
+            "de": "Flugzeug",
+            "it": "aereo",
+            "pt": "avião"
+          }
+        },
+        {
+          "char": "票",
+          "pinyin": "piao4",
+          "meaning": "billete; entrada",
+          "type": "S",
+          "examples": [
+            "买票",
+            "电影票",
+            "一张票"
+          ],
+          "isSupplementary": false,
+          "radical": "示",
+          "meaningTr": {
+            "en": "ticket",
+            "fr": "billet",
+            "de": "Fahrkarte; Eintrittskarte",
+            "it": "biglietto",
+            "pt": "bilhete"
+          }
+        },
+        {
+          "char": "坐",
+          "pinyin": "zuo4",
+          "meaning": "sentarse; viajar en un transporte",
+          "type": "V",
+          "examples": [
+            "坐公共汽车",
+            "坐飞机"
+          ],
+          "isSupplementary": false,
+          "radical": "土",
+          "meaningTr": {
+            "en": "to sit; to take transport",
+            "fr": "s’asseoir; prendre un transport",
+            "de": "sitzen; mitfahren",
+            "it": "sedersi; prendere un mezzo",
+            "pt": "sentar-se; ir de transporte"
+          }
+        },
+        {
+          "char": "博物馆",
+          "pinyin": "bo2wu4guan3",
+          "meaning": "museo",
+          "type": "S",
+          "examples": [
+            "去博物馆"
+          ],
+          "isSupplementary": false,
+          "radical": "十",
+          "meaningTr": {
+            "en": "museum",
+            "fr": "musée",
+            "de": "Museum",
+            "it": "museo",
+            "pt": "museu"
+          }
+        },
+        {
+          "char": "展览",
+          "pinyin": "zhan3lan3",
+          "meaning": "exhibir; exposición",
+          "type": "V",
+          "examples": [
+            "在博物馆展览",
+            "看展览"
+          ],
+          "isSupplementary": false,
+          "radical": "尸",
+          "meaningTr": {
+            "en": "to exhibit; exhibition",
+            "fr": "exposer; exposition",
+            "de": "ausstellen; Ausstellung",
+            "it": "esporre; mostra",
+            "pt": "expor; exposição"
+          }
+        },
+        {
+          "char": "时候",
+          "pinyin": "shi2hou",
+          "meaning": "momento; cuando",
+          "type": "S",
+          "examples": [
+            "什么时候",
+            "买票的时候"
+          ],
+          "isSupplementary": false,
+          "radical": "日",
+          "meaningTr": {
+            "en": "time; moment",
+            "fr": "moment",
+            "de": "Zeitpunkt",
+            "it": "momento",
+            "pt": "momento"
+          }
+        },
+        {
+          "char": "车",
+          "pinyin": "che1",
+          "meaning": "vehículo; coche",
+          "type": "S",
+          "examples": [
+            "坐车",
+            "有车",
+            "买车",
+            "卖车"
+          ],
+          "isSupplementary": false,
+          "radical": "车",
+          "meaningTr": {
+            "en": "vehicle; car",
+            "fr": "véhicule; voiture",
+            "de": "Fahrzeug; Auto",
+            "it": "veicolo; auto",
+            "pt": "veículo; carro"
+          }
+        },
+        {
+          "char": "开车",
+          "pinyin": "kai1che1",
+          "meaning": "conducir",
+          "type": "VO",
+          "examples": [
+            "开车去"
+          ],
+          "isSupplementary": false,
+          "radical": "廾",
+          "meaningTr": {
+            "en": "to drive",
+            "fr": "conduire",
+            "de": "Auto fahren",
+            "it": "guidare",
+            "pt": "conduzir"
+          }
+        },
+        {
+          "char": "开",
+          "pinyin": "kai1",
+          "meaning": "conducir; abrir",
+          "type": "V",
+          "examples": [
+            "开车",
+            "开门"
+          ],
+          "isSupplementary": false,
+          "radical": "廾",
+          "meaningTr": {
+            "en": "to drive; to open",
+            "fr": "conduire; ouvrir",
+            "de": "fahren; öffnen",
+            "it": "guidare; aprire",
+            "pt": "conduzir; abrir"
+          }
+        },
+        {
+          "char": "驾照",
+          "pinyin": "jia4zhao4",
+          "meaning": "permiso de conducir",
+          "type": "S",
+          "examples": [
+            "有驾照",
+            "我的驾照"
+          ],
+          "isSupplementary": false,
+          "radical": "马",
+          "meaningTr": {
+            "en": "driving licence",
+            "fr": "permis de conduire",
+            "de": "Führerschein",
+            "it": "patente di guida",
+            "pt": "carta de condução"
+          }
+        },
+        {
+          "char": "打车",
+          "pinyin": "da3che1",
+          "meaning": "tomar un taxi",
+          "type": "VO",
+          "examples": [
+            "打车去"
+          ],
+          "isSupplementary": false,
+          "radical": "扌",
+          "meaningTr": {
+            "en": "to take a taxi",
+            "fr": "prendre un taxi",
+            "de": "Taxi fahren",
+            "it": "prendere un taxi",
+            "pt": "apanhar um táxi"
+          }
+        },
+        {
+          "char": "路上",
+          "pinyin": "lu4shang",
+          "meaning": "por el camino",
+          "type": "S",
+          "examples": [
+            "路上车多",
+            "路上小心"
+          ],
+          "isSupplementary": false,
+          "radical": "足",
+          "meaningTr": {
+            "en": "on the way",
+            "fr": "en chemin",
+            "de": "unterwegs",
+            "it": "per strada",
+            "pt": "a caminho"
+          }
+        },
+        {
+          "char": "可能",
+          "pinyin": "ke3neng2",
+          "meaning": "ser posible; quizás",
+          "type": "V.aux.",
+          "examples": [
+            "可能堵车",
+            "可能下雨"
+          ],
+          "isSupplementary": false,
+          "radical": "口",
+          "meaningTr": {
+            "en": "may; perhaps",
+            "fr": "être possible; peut-être",
+            "de": "möglich sein; vielleicht",
+            "it": "essere possibile; forse",
+            "pt": "ser possível; talvez"
+          }
+        },
+        {
+          "char": "堵车",
+          "pinyin": "du3che1",
+          "meaning": "haber un atasco",
+          "type": "VO",
+          "examples": [
+            "路上堵车",
+            "堵车了"
+          ],
+          "isSupplementary": false,
+          "radical": "土",
+          "meaningTr": {
+            "en": "to be stuck in traffic",
+            "fr": "avoir des embouteillages",
+            "de": "im Stau stehen",
+            "it": "essere bloccati nel traffico",
+            "pt": "haver trânsito"
+          }
+        },
+        {
+          "char": "堵",
+          "pinyin": "du3",
+          "meaning": "bloquear; atascar",
+          "type": "V",
+          "examples": [
+            "太堵了"
+          ],
+          "isSupplementary": false,
+          "radical": "土",
+          "meaningTr": {
+            "en": "to block",
+            "fr": "bloquer",
+            "de": "blockieren",
+            "it": "bloccare",
+            "pt": "bloquear"
+          }
+        },
+        {
+          "char": "慢",
+          "pinyin": "man4",
+          "meaning": "lento",
+          "type": "Adj.",
+          "examples": [
+            "很慢",
+            "有点儿慢"
+          ],
+          "isSupplementary": false,
+          "radical": "忄",
+          "meaningTr": {
+            "en": "slow",
+            "fr": "lent",
+            "de": "langsam",
+            "it": "lento",
+            "pt": "lento"
+          }
+        },
+        {
+          "char": "地铁",
+          "pinyin": "di4tie3",
+          "meaning": "metro",
+          "type": "S",
+          "examples": [
+            "坐地铁"
+          ],
+          "isSupplementary": false,
+          "radical": "土",
+          "meaningTr": {
+            "en": "subway",
+            "fr": "métro",
+            "de": "U-Bahn",
+            "it": "metropolitana",
+            "pt": "metro"
+          }
+        },
+        {
+          "char": "公共汽车",
+          "pinyin": "gong1gong4qi4che1",
+          "meaning": "autobús",
+          "type": "S",
+          "examples": [
+            "坐公共汽车"
+          ],
+          "isSupplementary": false,
+          "radical": "八",
+          "meaningTr": {
+            "en": "bus",
+            "fr": "bus",
+            "de": "Bus",
+            "it": "autobus",
+            "pt": "autocarro"
+          }
+        },
+        {
+          "char": "公共",
+          "pinyin": "gong1gong4",
+          "meaning": "público",
+          "type": "Adj.",
+          "examples": [
+            "公共汽车"
+          ],
+          "isSupplementary": false,
+          "radical": "八",
+          "meaningTr": {
+            "en": "public",
+            "fr": "public",
+            "de": "öffentlich",
+            "it": "pubblico",
+            "pt": "público"
+          }
+        },
+        {
+          "char": "汽车",
+          "pinyin": "qi4che1",
+          "meaning": "automóvil",
+          "type": "S",
+          "examples": [
+            "坐汽车",
+            "开汽车"
+          ],
+          "isSupplementary": false,
+          "radical": "氵",
+          "meaningTr": {
+            "en": "car",
+            "fr": "voiture",
+            "de": "Auto",
+            "it": "automobile",
+            "pt": "automóvel"
+          }
+        },
+        {
+          "char": "路",
+          "pinyin": "lu4",
+          "meaning": "ruta; línea de autobús",
+          "type": "S",
+          "examples": [
+            "111路公共汽车"
+          ],
+          "isSupplementary": false,
+          "radical": "足",
+          "meaningTr": {
+            "en": "route; bus line",
+            "fr": "ligne de bus",
+            "de": "Buslinie",
+            "it": "linea di autobus",
+            "pt": "linha de autocarro"
+          }
+        },
+        {
+          "char": "换",
+          "pinyin": "huan4",
+          "meaning": "cambiar; hacer transbordo",
+          "type": "V",
+          "examples": [
+            "换地铁",
+            "换56路公共汽车"
+          ],
+          "isSupplementary": false,
+          "radical": "扌",
+          "meaningTr": {
+            "en": "to change; transfer",
+            "fr": "changer de ligne",
+            "de": "umsteigen",
+            "it": "cambiare mezzo",
+            "pt": "mudar de transporte"
+          }
+        },
+        {
+          "char": "线",
+          "pinyin": "xian4",
+          "meaning": "línea; ruta",
+          "type": "S",
+          "examples": [
+            "地铁线",
+            "1号线"
+          ],
+          "isSupplementary": false,
+          "radical": "纟",
+          "meaningTr": {
+            "en": "line; route",
+            "fr": "ligne",
+            "de": "Linie",
+            "it": "linea",
+            "pt": "linha"
+          }
+        },
+        {
+          "char": "饿",
+          "pinyin": "e4",
+          "meaning": "tener hambre",
+          "type": "Adj.",
+          "examples": [
+            "肚子饿",
+            "有点儿饿",
+            "很饿",
+            "饿了"
+          ],
+          "isSupplementary": false,
+          "radical": "饣",
+          "meaningTr": {
+            "en": "hungry",
+            "fr": "avoir faim",
+            "de": "hungrig",
+            "it": "avere fame",
+            "pt": "ter fome"
+          }
+        },
+        {
+          "char": "天安门",
+          "pinyin": "tian1an1men2",
+          "meaning": "puerta de Tiananmén",
+          "type": "NP",
+          "examples": [
+            "去天安门"
+          ],
+          "isSupplementary": false,
+          "radical": "大",
+          "meaningTr": {
+            "en": "Tiananmen Gate",
+            "fr": "porte Tian’anmen",
+            "de": "Tian’anmen-Tor",
+            "it": "porta Tiananmen",
+            "pt": "Portão Tiananmen"
+          }
+        },
+        {
+          "char": "苹果园",
+          "pinyin": "ping2guo3yuan2",
+          "meaning": "Pingguoyuan, estación del metro de Pekín",
+          "type": "NP",
+          "examples": [
+            "苹果园站"
+          ],
+          "isSupplementary": false,
+          "radical": "艹",
+          "meaningTr": {
+            "en": "Pingguoyuan station in Beijing",
+            "fr": "station Pingguoyuan à Pékin",
+            "de": "Station Pingguoyuan in Peking",
+            "it": "stazione Pingguoyuan a Pechino",
+            "pt": "estação Pingguoyuan em Pequim"
+          }
+        },
+        {
+          "char": "火车",
+          "pinyin": "huo3che1",
+          "meaning": "tren",
+          "type": "S",
+          "examples": [
+            "坐火车"
+          ],
+          "isSupplementary": true,
+          "radical": "火",
+          "meaningTr": {
+            "en": "train",
+            "fr": "train",
+            "de": "Zug",
+            "it": "treno",
+            "pt": "comboio"
+          }
+        },
+        {
+          "char": "火车站",
+          "pinyin": "huo3che1zhan4",
+          "meaning": "estación de tren",
+          "type": "S",
+          "examples": [
+            "去火车站"
+          ],
+          "isSupplementary": true,
+          "radical": "火",
+          "meaningTr": {
+            "en": "train station",
+            "fr": "gare",
+            "de": "Bahnhof",
+            "it": "stazione ferroviaria",
+            "pt": "estação de comboios"
+          }
+        },
+        {
+          "char": "船",
+          "pinyin": "chuan2",
+          "meaning": "barco",
+          "type": "S",
+          "examples": [
+            "坐船"
+          ],
+          "isSupplementary": true,
+          "radical": "舟",
+          "meaningTr": {
+            "en": "boat",
+            "fr": "bateau",
+            "de": "Schiff",
+            "it": "barca",
+            "pt": "barco"
+          }
+        },
+        {
+          "char": "机场",
+          "pinyin": "ji1chang3",
+          "meaning": "aeropuerto",
+          "type": "S",
+          "examples": [
+            "去机场"
+          ],
+          "isSupplementary": true,
+          "radical": "木",
+          "meaningTr": {
+            "en": "airport",
+            "fr": "aéroport",
+            "de": "Flughafen",
+            "it": "aeroporto",
+            "pt": "aeroporto"
+          }
+        },
+        {
+          "char": "骑",
+          "pinyin": "qi2",
+          "meaning": "montar en bici o a caballo",
+          "type": "V",
+          "examples": [
+            "骑自行车"
+          ],
+          "isSupplementary": true,
+          "radical": "马",
+          "meaningTr": {
+            "en": "to ride",
+            "fr": "monter à vélo ou à cheval",
+            "de": "reiten; Rad fahren",
+            "it": "andare in bici o a cavallo",
+            "pt": "andar de bicicleta ou a cavalo"
+          }
+        },
+        {
+          "char": "自行车",
+          "pinyin": "zi4xing2che1",
+          "meaning": "bicicleta",
+          "type": "S",
+          "examples": [
+            "骑自行车"
+          ],
+          "isSupplementary": true,
+          "radical": "自",
+          "meaningTr": {
+            "en": "bicycle",
+            "fr": "vélo",
+            "de": "Fahrrad",
+            "it": "bicicletta",
+            "pt": "bicicleta"
+          }
+        },
+        {
+          "char": "走路",
+          "pinyin": "zou3lu4",
+          "meaning": "caminar",
+          "type": "VO",
+          "examples": [
+            "走路去"
+          ],
+          "isSupplementary": true,
+          "radical": "走",
+          "meaningTr": {
+            "en": "to walk",
+            "fr": "marcher",
+            "de": "zu Fuß gehen",
+            "it": "camminare",
+            "pt": "andar a pé"
+          }
+        },
+        {
+          "char": "滑冰",
+          "pinyin": "hua2bing1",
+          "meaning": "patinar sobre hielo",
+          "type": "VO",
+          "examples": [
+            "会滑冰"
+          ],
+          "isSupplementary": true,
+          "radical": "氵",
+          "meaningTr": {
+            "en": "to ice-skate",
+            "fr": "patiner sur glace",
+            "de": "Schlittschuh laufen",
+            "it": "pattinare sul ghiaccio",
+            "pt": "patinar no gelo"
+          }
+        },
+        {
+          "char": "篮球",
+          "pinyin": "lan2qiu2",
+          "meaning": "baloncesto",
+          "type": "S",
+          "examples": [
+            "打篮球"
+          ],
+          "isSupplementary": true,
+          "radical": "竹",
+          "meaningTr": {
+            "en": "basketball",
+            "fr": "basket-ball",
+            "de": "Basketball",
+            "it": "pallacanestro",
+            "pt": "basquetebol"
+          }
+        },
+        {
+          "char": "排球",
+          "pinyin": "pai2qiu2",
+          "meaning": "voleibol",
+          "type": "S",
+          "examples": [
+            "打排球"
+          ],
+          "isSupplementary": true,
+          "radical": "扌",
+          "meaningTr": {
+            "en": "volleyball",
+            "fr": "volley-ball",
+            "de": "Volleyball",
+            "it": "pallavolo",
+            "pt": "voleibol"
+          }
+        },
+        {
+          "char": "踢",
+          "pinyin": "ti1",
+          "meaning": "dar una patada; jugar al fútbol",
+          "type": "V",
+          "examples": [
+            "踢足球"
+          ],
+          "isSupplementary": true,
+          "radical": "足",
+          "meaningTr": {
+            "en": "to kick",
+            "fr": "donner un coup de pied",
+            "de": "treten",
+            "it": "calciare",
+            "pt": "dar um pontapé"
+          }
+        },
+        {
+          "char": "足球",
+          "pinyin": "zu2qiu2",
+          "meaning": "fútbol",
+          "type": "S",
+          "examples": [
+            "踢足球"
+          ],
+          "isSupplementary": true,
+          "radical": "足",
+          "meaningTr": {
+            "en": "football",
+            "fr": "football",
+            "de": "Fußball",
+            "it": "calcio",
+            "pt": "futebol"
+          }
+        },
+        {
+          "char": "城里",
+          "pinyin": "cheng2li3",
+          "meaning": "en la ciudad",
+          "type": "S",
+          "examples": [
+            "去城里"
+          ],
+          "isSupplementary": true,
+          "radical": "土",
+          "meaningTr": {
+            "en": "in town",
+            "fr": "en ville",
+            "de": "in der Stadt",
+            "it": "in città",
+            "pt": "na cidade"
+          }
+        },
+        {
+          "char": "美术馆",
+          "pinyin": "mei3shu4guan3",
+          "meaning": "galería de arte",
+          "type": "S",
+          "examples": [
+            "去美术馆"
+          ],
+          "isSupplementary": true,
+          "radical": "羊",
+          "meaningTr": {
+            "en": "art gallery",
+            "fr": "galerie d’art",
+            "de": "Kunstmuseum",
+            "it": "galleria d’arte",
+            "pt": "galeria de arte"
+          }
+        },
+        {
+          "char": "参观",
+          "pinyin": "can1guan1",
+          "meaning": "visitar un lugar",
+          "type": "V",
+          "examples": [
+            "参观画展",
+            "参观博物馆"
+          ],
+          "isSupplementary": true,
+          "radical": "厶",
+          "meaningTr": {
+            "en": "to visit a place",
+            "fr": "visiter",
+            "de": "besichtigen",
+            "it": "visitare",
+            "pt": "visitar"
+          }
+        },
+        {
+          "char": "公园",
+          "pinyin": "gong1yuan2",
+          "meaning": "parque",
+          "type": "S",
+          "examples": [
+            "去公园"
+          ],
+          "isSupplementary": true,
+          "radical": "八",
+          "meaningTr": {
+            "en": "park",
+            "fr": "parc",
+            "de": "Park",
+            "it": "parco",
+            "pt": "parque"
+          }
+        },
+        {
+          "char": "售票员",
+          "pinyin": "shou4piao4yuan2",
+          "meaning": "taquillero; vendedor de billetes",
+          "type": "S",
+          "examples": [
+            "问售票员"
+          ],
+          "isSupplementary": true,
+          "radical": "口",
+          "meaningTr": {
+            "en": "ticket clerk",
+            "fr": "guichetier",
+            "de": "Fahrkartenverkäufer",
+            "it": "bigliettaio",
+            "pt": "bilheteiro"
+          }
+        },
+        {
+          "char": "师傅",
+          "pinyin": "shi1fu",
+          "meaning": "maestro; trato cortés a un conductor o artesano",
+          "type": "S",
+          "examples": [
+            "师傅您好"
+          ],
+          "isSupplementary": true,
+          "radical": "巾",
+          "meaningTr": {
+            "en": "master; respectful address to a driver",
+            "fr": "maître; formule de politesse",
+            "de": "Meister; höfliche Anrede",
+            "it": "maestro; appellativo cortese",
+            "pt": "mestre; tratamento respeitoso"
+          }
+        }
+      ],
+      "titleTr": {
+        "en": "The weather has cooled down",
+        "fr": "Le temps s’est rafraîchi",
+        "de": "Es ist kühler geworden",
+        "it": "Il tempo si è rinfrescato",
+        "pt": "O tempo arrefeceu"
+      }
+    },
+    {
+      "lesson": 10,
+      "titleZh": "祝你圣诞快乐",
+      "titleEs": "¡Feliz Navidad!",
+      "words": [
+        {
+          "char": "好久不见",
+          "pinyin": "hao3jiu3bu2jian4",
+          "meaning": "¡Cuánto tiempo sin verte!",
+          "type": "EI",
+          "examples": [
+            "好久不见！"
+          ],
+          "isSupplementary": false,
+          "radical": "女",
+          "meaningTr": {
+            "en": "Long time no see!",
+            "fr": "Ça fait longtemps !",
+            "de": "Lange nicht gesehen!",
+            "it": "Da quanto tempo!",
+            "pt": "Há quanto tempo!"
+          }
+        },
+        {
+          "char": "好久",
+          "pinyin": "hao3jiu3",
+          "meaning": "mucho tiempo",
+          "type": "Adj.",
+          "examples": [
+            "等好久了"
+          ],
+          "isSupplementary": false,
+          "radical": "女",
+          "meaningTr": {
+            "en": "a long time",
+            "fr": "longtemps",
+            "de": "lange Zeit",
+            "it": "molto tempo",
+            "pt": "muito tempo"
+          }
+        },
+        {
+          "char": "学院",
+          "pinyin": "xue2yuan4",
+          "meaning": "instituto; facultad; academia",
+          "type": "S",
+          "examples": [
+            "电影学院",
+            "在汉语学院学习"
+          ],
+          "isSupplementary": false,
+          "radical": "子",
+          "meaningTr": {
+            "en": "college; institute",
+            "fr": "institut; faculté",
+            "de": "Institut; Hochschule",
+            "it": "istituto; facoltà",
+            "pt": "instituto; faculdade"
+          }
+        },
+        {
+          "char": "报告",
+          "pinyin": "bao4gao4",
+          "meaning": "conferencia; informe",
+          "type": "S",
+          "examples": [
+            "做报告",
+            "听报告"
+          ],
+          "isSupplementary": false,
+          "radical": "扌",
+          "meaningTr": {
+            "en": "talk; report",
+            "fr": "conférence; rapport",
+            "de": "Vortrag; Bericht",
+            "it": "conferenza; relazione",
+            "pt": "palestra; relatório"
+          }
+        },
+        {
+          "char": "语言",
+          "pinyin": "yu3yan2",
+          "meaning": "idioma; lengua",
+          "type": "S",
+          "examples": [
+            "语言专业",
+            "在语言学院学习"
+          ],
+          "isSupplementary": false,
+          "radical": "讠",
+          "meaningTr": {
+            "en": "language",
+            "fr": "langue",
+            "de": "Sprache",
+            "it": "lingua",
+            "pt": "língua"
+          }
+        },
+        {
+          "char": "文学",
+          "pinyin": "wen2xue2",
+          "meaning": "literatura",
+          "type": "S",
+          "examples": [
+            "中国文学",
+            "英国文学",
+            "文学专业"
+          ],
+          "isSupplementary": false,
+          "radical": "文",
+          "meaningTr": {
+            "en": "literature",
+            "fr": "littérature",
+            "de": "Literatur",
+            "it": "letteratura",
+            "pt": "literatura"
+          }
+        },
+        {
+          "char": "教授",
+          "pinyin": "jiao4shou4",
+          "meaning": "catedrático; profesor universitario",
+          "type": "S",
+          "examples": [
+            "中文教授",
+            "丁教授"
+          ],
+          "isSupplementary": false,
+          "radical": "攵",
+          "meaningTr": {
+            "en": "professor",
+            "fr": "professeur d’université",
+            "de": "Professor",
+            "it": "professore universitario",
+            "pt": "professor universitário"
+          }
+        },
+        {
+          "char": "过节",
+          "pinyin": "guo4jie2",
+          "meaning": "celebrar una fiesta",
+          "type": "VO",
+          "examples": [
+            "一起过节"
+          ],
+          "isSupplementary": false,
+          "radical": "辶",
+          "meaningTr": {
+            "en": "to celebrate a festival",
+            "fr": "célébrer une fête",
+            "de": "ein Fest feiern",
+            "it": "festeggiare una ricorrenza",
+            "pt": "celebrar uma festa"
+          }
+        },
+        {
+          "char": "过",
+          "pinyin": "guo4",
+          "meaning": "pasar el tiempo; celebrar",
+          "type": "V",
+          "examples": [
+            "过生日"
+          ],
+          "isSupplementary": false,
+          "radical": "辶",
+          "meaningTr": {
+            "en": "to spend time; celebrate",
+            "fr": "passer; célébrer",
+            "de": "verbringen; feiern",
+            "it": "trascorrere; festeggiare",
+            "pt": "passar; celebrar"
+          }
+        },
+        {
+          "char": "节",
+          "pinyin": "jie2",
+          "meaning": "fiesta; festival",
+          "type": "S",
+          "examples": [
+            "过节"
+          ],
+          "isSupplementary": false,
+          "radical": "艹",
+          "meaningTr": {
+            "en": "festival",
+            "fr": "fête",
+            "de": "Fest",
+            "it": "festa",
+            "pt": "festa"
+          }
+        },
+        {
+          "char": "外婆",
+          "pinyin": "wai4po2",
+          "meaning": "abuela materna",
+          "type": "S",
+          "examples": [
+            "我外婆"
+          ],
+          "isSupplementary": false,
+          "radical": "夕",
+          "meaningTr": {
+            "en": "maternal grandmother",
+            "fr": "grand-mère maternelle",
+            "de": "Großmutter mütterlicherseits",
+            "it": "nonna materna",
+            "pt": "avó materna"
+          }
+        },
+        {
+          "char": "住",
+          "pinyin": "zhu4",
+          "meaning": "vivir; residir",
+          "type": "V",
+          "examples": [
+            "住学生宿舍",
+            "跟外婆一起住"
+          ],
+          "isSupplementary": false,
+          "radical": "亻",
+          "meaningTr": {
+            "en": "to live",
+            "fr": "habiter",
+            "de": "wohnen",
+            "it": "abitare",
+            "pt": "morar"
+          }
+        },
+        {
+          "char": "旅行",
+          "pinyin": "lv3xing2",
+          "meaning": "viajar",
+          "type": "V",
+          "examples": [
+            "去旅行",
+            "喜欢旅行",
+            "常常旅行"
+          ],
+          "isSupplementary": false,
+          "radical": "方",
+          "meaningTr": {
+            "en": "to travel",
+            "fr": "voyager",
+            "de": "reisen",
+            "it": "viaggiare",
+            "pt": "viajar"
+          }
+        },
+        {
+          "char": "看",
+          "pinyin": "kan4",
+          "meaning": "visitar a alguien",
+          "type": "V",
+          "examples": [
+            "看外婆",
+            "看朋友"
+          ],
+          "isSupplementary": false,
+          "radical": "目",
+          "meaningTr": {
+            "en": "to visit someone",
+            "fr": "rendre visite",
+            "de": "besuchen",
+            "it": "andare a trovare",
+            "pt": "visitar alguém"
+          }
+        },
+        {
+          "char": "决定",
+          "pinyin": "jue2ding4",
+          "meaning": "decidir",
+          "type": "V",
+          "examples": [
+            "决定去",
+            "决定参加",
+            "还没有决定"
+          ],
+          "isSupplementary": false,
+          "radical": "冫",
+          "meaningTr": {
+            "en": "to decide",
+            "fr": "décider",
+            "de": "entscheiden",
+            "it": "decidere",
+            "pt": "decidir"
+          }
+        },
+        {
+          "char": "重要",
+          "pinyin": "zhong4yao4",
+          "meaning": "importante",
+          "type": "Adj.",
+          "examples": [
+            "重要的决定",
+            "重要的活动",
+            "重要的报告"
+          ],
+          "isSupplementary": false,
+          "radical": "里",
+          "meaningTr": {
+            "en": "important",
+            "fr": "important",
+            "de": "wichtig",
+            "it": "importante",
+            "pt": "importante"
+          }
+        },
+        {
+          "char": "节日",
+          "pinyin": "jie2ri4",
+          "meaning": "festividad",
+          "type": "S",
+          "examples": [
+            "重要的节日",
+            "节日快乐"
+          ],
+          "isSupplementary": false,
+          "radical": "艹",
+          "meaningTr": {
+            "en": "holiday; festival",
+            "fr": "jour de fête",
+            "de": "Feiertag",
+            "it": "festività",
+            "pt": "festividade"
+          }
+        },
+        {
+          "char": "年轻",
+          "pinyin": "nian2qing1",
+          "meaning": "joven",
+          "type": "Adj.",
+          "examples": [
+            "很年轻",
+            "年轻人",
+            "年轻的医生"
+          ],
+          "isSupplementary": false,
+          "radical": "干",
+          "meaningTr": {
+            "en": "young",
+            "fr": "jeune",
+            "de": "jung",
+            "it": "giovane",
+            "pt": "jovem"
+          }
+        },
+        {
+          "char": "西方",
+          "pinyin": "xi1fang1",
+          "meaning": "Occidente",
+          "type": "S",
+          "examples": [
+            "西方国家",
+            "西方人",
+            "西方文学"
+          ],
+          "isSupplementary": false,
+          "radical": "西",
+          "meaningTr": {
+            "en": "the West",
+            "fr": "Occident",
+            "de": "Westen",
+            "it": "Occidente",
+            "pt": "Ocidente"
+          }
+        },
+        {
+          "char": "爱人",
+          "pinyin": "ai4ren",
+          "meaning": "esposo o esposa",
+          "type": "S",
+          "examples": [
+            "我爱人",
+            "我朋友的爱人"
+          ],
+          "isSupplementary": false,
+          "radical": "爫",
+          "meaningTr": {
+            "en": "spouse",
+            "fr": "conjoint",
+            "de": "Ehepartner",
+            "it": "coniuge",
+            "pt": "cônjuge"
+          }
+        },
+        {
+          "char": "爱",
+          "pinyin": "ai4",
+          "meaning": "amar",
+          "type": "V",
+          "examples": [
+            "爱妈妈",
+            "爱家乡",
+            "爱国",
+            "我爱你"
+          ],
+          "isSupplementary": false,
+          "radical": "爫",
+          "meaningTr": {
+            "en": "to love",
+            "fr": "aimer",
+            "de": "lieben",
+            "it": "amare",
+            "pt": "amar"
+          }
+        },
+        {
+          "char": "儿子",
+          "pinyin": "er2zi",
+          "meaning": "hijo",
+          "type": "S",
+          "examples": [
+            "他儿子",
+            "老师的儿子",
+            "小儿子"
+          ],
+          "isSupplementary": false,
+          "radical": "儿",
+          "meaningTr": {
+            "en": "son",
+            "fr": "fils",
+            "de": "Sohn",
+            "it": "figlio",
+            "pt": "filho"
+          }
+        },
+        {
+          "char": "王府井",
+          "pinyin": "wang2fu3jing3",
+          "meaning": "Wangfujing, zona comercial de Pekín",
+          "type": "NP",
+          "examples": [
+            "去王府井"
+          ],
+          "isSupplementary": false,
+          "radical": "王",
+          "meaningTr": {
+            "en": "Wangfujing shopping district",
+            "fr": "quartier commerçant de Wangfujing",
+            "de": "Einkaufsviertel Wangfujing",
+            "it": "zona commerciale di Wangfujing",
+            "pt": "zona comercial de Wangfujing"
+          }
+        },
+        {
+          "char": "圣诞节",
+          "pinyin": "sheng4dan4jie2",
+          "meaning": "Navidad",
+          "type": "NP",
+          "examples": [
+            "圣诞节礼物"
+          ],
+          "isSupplementary": false,
+          "radical": "土",
+          "meaningTr": {
+            "en": "Christmas",
+            "fr": "Noël",
+            "de": "Weihnachten",
+            "it": "Natale",
+            "pt": "Natal"
+          }
+        },
+        {
+          "char": "加拿大",
+          "pinyin": "jia1na2da4",
+          "meaning": "Canadá",
+          "type": "NP",
+          "examples": [
+            "去加拿大"
+          ],
+          "isSupplementary": false,
+          "radical": "力",
+          "meaningTr": {
+            "en": "Canada",
+            "fr": "Canada",
+            "de": "Kanada",
+            "it": "Canada",
+            "pt": "Canadá"
+          }
+        },
+        {
+          "char": "古波",
+          "pinyin": "gu3bo1",
+          "meaning": "Gu Bo, padre de Ding Libo",
+          "type": "NP",
+          "examples": [
+            "古波是丁力波的爸爸"
+          ],
+          "isSupplementary": false,
+          "radical": "口",
+          "meaningTr": {
+            "en": "Gu Bo, Ding Libo’s father",
+            "fr": "Gu Bo, père de Ding Libo",
+            "de": "Gu Bo, Vater von Ding Libo",
+            "it": "Gu Bo, padre di Ding Libo",
+            "pt": "Gu Bo, pai de Ding Libo"
+          }
+        },
+        {
+          "char": "丁云",
+          "pinyin": "ding1yun2",
+          "meaning": "Ding Yun, madre de Ding Libo",
+          "type": "NP",
+          "examples": [
+            "丁云是丁力波的妈妈"
+          ],
+          "isSupplementary": false,
+          "radical": "一",
+          "meaningTr": {
+            "en": "Ding Yun, Ding Libo’s mother",
+            "fr": "Ding Yun, mère de Ding Libo",
+            "de": "Ding Yun, Mutter von Ding Libo",
+            "it": "Ding Yun, madre di Ding Libo",
+            "pt": "Ding Yun, mãe de Ding Libo"
+          }
+        },
+        {
+          "char": "春节",
+          "pinyin": "chun1jie2",
+          "meaning": "Fiesta de la Primavera; Año Nuevo chino",
+          "type": "NP",
+          "examples": [
+            "过春节",
+            "春节快乐"
+          ],
+          "isSupplementary": false,
+          "radical": "日",
+          "meaningTr": {
+            "en": "Chinese New Year",
+            "fr": "Nouvel An chinois",
+            "de": "Chinesisches Neujahr",
+            "it": "Capodanno cinese",
+            "pt": "Ano Novo Chinês"
+          }
+        },
+        {
+          "char": "刚才",
+          "pinyin": "gang1cai2",
+          "meaning": "hace un momento",
+          "type": "S",
+          "examples": [
+            "刚才你不在",
+            "刚才我有事儿"
+          ],
+          "isSupplementary": false,
+          "radical": "刂",
+          "meaningTr": {
+            "en": "just now",
+            "fr": "à l’instant",
+            "de": "gerade eben",
+            "it": "poco fa",
+            "pt": "agora mesmo"
+          }
+        },
+        {
+          "char": "手机",
+          "pinyin": "shou3ji1",
+          "meaning": "teléfono móvil",
+          "type": "S",
+          "examples": [
+            "手机号",
+            "买手机"
+          ],
+          "isSupplementary": false,
+          "radical": "手",
+          "meaningTr": {
+            "en": "mobile phone",
+            "fr": "téléphone portable",
+            "de": "Handy",
+            "it": "cellulare",
+            "pt": "telemóvel"
+          }
+        },
+        {
+          "char": "手",
+          "pinyin": "shou3",
+          "meaning": "mano",
+          "type": "S",
+          "examples": [
+            "我的手"
+          ],
+          "isSupplementary": false,
+          "radical": "手",
+          "meaningTr": {
+            "en": "hand",
+            "fr": "main",
+            "de": "Hand",
+            "it": "mano",
+            "pt": "mão"
+          }
+        },
+        {
+          "char": "响",
+          "pinyin": "xiang3",
+          "meaning": "sonar",
+          "type": "V",
+          "examples": [
+            "手机响了"
+          ],
+          "isSupplementary": false,
+          "radical": "口",
+          "meaningTr": {
+            "en": "to ring",
+            "fr": "sonner",
+            "de": "klingeln",
+            "it": "squillare",
+            "pt": "tocar"
+          }
+        },
+        {
+          "char": "商店",
+          "pinyin": "shang1dian4",
+          "meaning": "tienda",
+          "type": "S",
+          "examples": [
+            "去商店"
+          ],
+          "isSupplementary": false,
+          "radical": "口",
+          "meaningTr": {
+            "en": "shop",
+            "fr": "magasin",
+            "de": "Geschäft",
+            "it": "negozio",
+            "pt": "loja"
+          }
+        },
+        {
+          "char": "店",
+          "pinyin": "dian4",
+          "meaning": "tienda; establecimiento",
+          "type": "S",
+          "examples": [
+            "药店",
+            "饭店",
+            "面包店"
+          ],
+          "isSupplementary": false,
+          "radical": "广",
+          "meaningTr": {
+            "en": "store",
+            "fr": "boutique",
+            "de": "Laden",
+            "it": "negozio",
+            "pt": "loja"
+          }
+        },
+        {
+          "char": "短信",
+          "pinyin": "duan3xin4",
+          "meaning": "mensaje de texto",
+          "type": "S",
+          "examples": [
+            "手机短信",
+            "一条短信"
+          ],
+          "isSupplementary": false,
+          "radical": "矢",
+          "meaningTr": {
+            "en": "text message",
+            "fr": "SMS",
+            "de": "SMS",
+            "it": "messaggio di testo",
+            "pt": "mensagem de texto"
+          }
+        },
+        {
+          "char": "短",
+          "pinyin": "duan3",
+          "meaning": "corto",
+          "type": "Adj.",
+          "examples": [
+            "很短",
+            "有点儿短"
+          ],
+          "isSupplementary": false,
+          "radical": "矢",
+          "meaningTr": {
+            "en": "short",
+            "fr": "court",
+            "de": "kurz",
+            "it": "corto",
+            "pt": "curto"
+          }
+        },
+        {
+          "char": "让",
+          "pinyin": "rang4",
+          "meaning": "dejar; permitir; pedir que",
+          "type": "V",
+          "examples": [
+            "妈妈让我早点儿去"
+          ],
+          "isSupplementary": false,
+          "radical": "讠",
+          "meaningTr": {
+            "en": "to let; ask someone to",
+            "fr": "laisser; demander de",
+            "de": "lassen; bitten",
+            "it": "lasciare; chiedere di",
+            "pt": "deixar; pedir que"
+          }
+        },
+        {
+          "char": "打电话",
+          "pinyin": "da3dian4hua4",
+          "meaning": "llamar por teléfono",
+          "type": "VO",
+          "examples": [
+            "给妈妈打电话"
+          ],
+          "isSupplementary": false,
+          "radical": "扌",
+          "meaningTr": {
+            "en": "to call",
+            "fr": "téléphoner",
+            "de": "anrufen",
+            "it": "telefonare",
+            "pt": "telefonar"
+          }
+        },
+        {
+          "char": "电话",
+          "pinyin": "dian4hua4",
+          "meaning": "teléfono; llamada",
+          "type": "S",
+          "examples": [
+            "一个电话",
+            "电话响了"
+          ],
+          "isSupplementary": false,
+          "radical": "田",
+          "meaningTr": {
+            "en": "telephone; call",
+            "fr": "téléphone; appel",
+            "de": "Telefon; Anruf",
+            "it": "telefono; chiamata",
+            "pt": "telefone; chamada"
+          }
+        },
+        {
+          "char": "喂",
+          "pinyin": "wei2",
+          "meaning": "¿Diga?; hola al teléfono",
+          "type": "Interj.",
+          "examples": [
+            "喂，是我",
+            "喂，是大为吗"
+          ],
+          "isSupplementary": false,
+          "radical": "口",
+          "meaningTr": {
+            "en": "hello on the phone",
+            "fr": "allô",
+            "de": "hallo am Telefon",
+            "it": "pronto",
+            "pt": "estou?"
+          }
+        },
+        {
+          "char": "问好",
+          "pinyin": "wen4hao3",
+          "meaning": "saludar; dar recuerdos",
+          "type": "VO",
+          "examples": [
+            "向你问好",
+            "问他好"
+          ],
+          "isSupplementary": false,
+          "radical": "门",
+          "meaningTr": {
+            "en": "to send regards",
+            "fr": "saluer",
+            "de": "grüßen",
+            "it": "salutare",
+            "pt": "mandar cumprimentos"
+          }
+        },
+        {
+          "char": "帮",
+          "pinyin": "bang1",
+          "meaning": "ayudar",
+          "type": "V",
+          "examples": [
+            "请帮我一下"
+          ],
+          "isSupplementary": false,
+          "radical": "巾",
+          "meaningTr": {
+            "en": "to help",
+            "fr": "aider",
+            "de": "helfen",
+            "it": "aiutare",
+            "pt": "ajudar"
+          }
+        },
+        {
+          "char": "想",
+          "pinyin": "xiang3",
+          "meaning": "echar de menos",
+          "type": "V",
+          "examples": [
+            "想家",
+            "想妈妈",
+            "我想你"
+          ],
+          "isSupplementary": false,
+          "radical": "心",
+          "meaningTr": {
+            "en": "to miss",
+            "fr": "ressentir le manque de",
+            "de": "vermissen",
+            "it": "sentire la mancanza di",
+            "pt": "ter saudades de"
+          }
+        },
+        {
+          "char": "复习",
+          "pinyin": "fu4xi2",
+          "meaning": "repasar",
+          "type": "V",
+          "examples": [
+            "复习语法",
+            "复习汉字"
+          ],
+          "isSupplementary": false,
+          "radical": "夂",
+          "meaningTr": {
+            "en": "to review",
+            "fr": "réviser",
+            "de": "wiederholen",
+            "it": "ripassare",
+            "pt": "rever"
+          }
+        },
+        {
+          "char": "课文",
+          "pinyin": "ke4wen2",
+          "meaning": "texto de la lección",
+          "type": "S",
+          "examples": [
+            "复习课文",
+            "学习课文",
+            "这课的课文"
+          ],
+          "isSupplementary": false,
+          "radical": "讠",
+          "meaningTr": {
+            "en": "lesson text",
+            "fr": "texte de la leçon",
+            "de": "Lektionstext",
+            "it": "testo della lezione",
+            "pt": "texto da lição"
+          }
+        },
+        {
+          "char": "用",
+          "pinyin": "yong4",
+          "meaning": "usar",
+          "type": "V",
+          "examples": [
+            "用手机",
+            "用一下电话"
+          ],
+          "isSupplementary": false,
+          "radical": "用",
+          "meaningTr": {
+            "en": "to use",
+            "fr": "utiliser",
+            "de": "benutzen",
+            "it": "usare",
+            "pt": "usar"
+          }
+        },
+        {
+          "char": "词典",
+          "pinyin": "ci2dian3",
+          "meaning": "diccionario",
+          "type": "S",
+          "examples": [
+            "汉语词典",
+            "会用汉语词典"
+          ],
+          "isSupplementary": false,
+          "radical": "讠",
+          "meaningTr": {
+            "en": "dictionary",
+            "fr": "dictionnaire",
+            "de": "Wörterbuch",
+            "it": "dizionario",
+            "pt": "dicionário"
+          }
+        },
+        {
+          "char": "上网",
+          "pinyin": "shang4wang3",
+          "meaning": "conectarse a internet",
+          "type": "VO",
+          "examples": [
+            "会上网",
+            "能上网",
+            "上网学习"
+          ],
+          "isSupplementary": false,
+          "radical": "一",
+          "meaningTr": {
+            "en": "to go online",
+            "fr": "se connecter à Internet",
+            "de": "ins Internet gehen",
+            "it": "andare online",
+            "pt": "aceder à internet"
+          }
+        },
+        {
+          "char": "网",
+          "pinyin": "wang3",
+          "meaning": "red; internet",
+          "type": "S",
+          "examples": [
+            "中文网"
+          ],
+          "isSupplementary": false,
+          "radical": "网",
+          "meaningTr": {
+            "en": "network; internet",
+            "fr": "réseau; Internet",
+            "de": "Netz; Internet",
+            "it": "rete; internet",
+            "pt": "rede; internet"
+          }
+        },
+        {
+          "char": "寄",
+          "pinyin": "ji4",
+          "meaning": "enviar por correo",
+          "type": "V",
+          "examples": [
+            "寄礼物",
+            "寄书",
+            "寄东西",
+            "寄衣服",
+            "寄钱"
+          ],
+          "isSupplementary": false,
+          "radical": "宀",
+          "meaningTr": {
+            "en": "to mail",
+            "fr": "envoyer par la poste",
+            "de": "verschicken",
+            "it": "spedire",
+            "pt": "enviar pelo correio"
+          }
+        },
+        {
+          "char": "新年",
+          "pinyin": "xin1nian2",
+          "meaning": "Año Nuevo",
+          "type": "S",
+          "examples": [
+            "过新年"
+          ],
+          "isSupplementary": true,
+          "radical": "斤",
+          "meaningTr": {
+            "en": "New Year",
+            "fr": "Nouvel An",
+            "de": "Neujahr",
+            "it": "Anno nuovo",
+            "pt": "Ano Novo"
+          }
+        },
+        {
+          "char": "国庆节",
+          "pinyin": "guo2qing4jie2",
+          "meaning": "Día Nacional",
+          "type": "NP",
+          "examples": [
+            "国庆节快乐"
+          ],
+          "isSupplementary": true,
+          "radical": "囗",
+          "meaningTr": {
+            "en": "National Day",
+            "fr": "fête nationale",
+            "de": "Nationalfeiertag",
+            "it": "festa nazionale",
+            "pt": "Dia Nacional"
+          }
+        },
+        {
+          "char": "清明节",
+          "pinyin": "qing1ming2jie2",
+          "meaning": "Qingming, Día de Limpieza de Tumbas",
+          "type": "NP",
+          "examples": [
+            "清明节扫墓"
+          ],
+          "isSupplementary": true,
+          "radical": "氵",
+          "meaningTr": {
+            "en": "Tomb Sweeping Day",
+            "fr": "fête de Qingming",
+            "de": "Qingming-Fest",
+            "it": "festa di Qingming",
+            "pt": "festival Qingming"
+          }
+        },
+        {
+          "char": "劳动节",
+          "pinyin": "lao2dong4jie2",
+          "meaning": "Día del Trabajo",
+          "type": "NP",
+          "examples": [
+            "五一劳动节"
+          ],
+          "isSupplementary": true,
+          "radical": "艹",
+          "meaningTr": {
+            "en": "Labour Day",
+            "fr": "fête du Travail",
+            "de": "Tag der Arbeit",
+            "it": "festa del lavoro",
+            "pt": "Dia do Trabalhador"
+          }
+        },
+        {
+          "char": "端午节",
+          "pinyin": "duan1wu3jie2",
+          "meaning": "Festival del Barco del Dragón",
+          "type": "NP",
+          "examples": [
+            "端午节吃粽子"
+          ],
+          "isSupplementary": true,
+          "radical": "立",
+          "meaningTr": {
+            "en": "Dragon Boat Festival",
+            "fr": "fête des bateaux-dragons",
+            "de": "Drachenbootfest",
+            "it": "festa delle barche drago",
+            "pt": "Festival do Barco-Dragão"
+          }
+        },
+        {
+          "char": "儿童节",
+          "pinyin": "er2tong2jie2",
+          "meaning": "Día del Niño",
+          "type": "NP",
+          "examples": [
+            "六一儿童节"
+          ],
+          "isSupplementary": true,
+          "radical": "儿",
+          "meaningTr": {
+            "en": "Children’s Day",
+            "fr": "journée de l’enfance",
+            "de": "Kindertag",
+            "it": "festa dei bambini",
+            "pt": "Dia da Criança"
+          }
+        },
+        {
+          "char": "情人节",
+          "pinyin": "qing2ren2jie2",
+          "meaning": "San Valentín",
+          "type": "NP",
+          "examples": [
+            "情人节礼物"
+          ],
+          "isSupplementary": true,
+          "radical": "忄",
+          "meaningTr": {
+            "en": "Valentine’s Day",
+            "fr": "Saint-Valentin",
+            "de": "Valentinstag",
+            "it": "San Valentino",
+            "pt": "Dia dos Namorados"
+          }
+        },
+        {
+          "char": "中秋节",
+          "pinyin": "zhong1qiu1jie2",
+          "meaning": "Festival de Medio Otoño; Fiesta de la Luna",
+          "type": "NP",
+          "examples": [
+            "中秋节吃月饼"
+          ],
+          "isSupplementary": true,
+          "radical": "丨",
+          "meaningTr": {
+            "en": "Mid-Autumn Festival",
+            "fr": "fête de la mi-automne",
+            "de": "Mondfest",
+            "it": "festa di metà autunno",
+            "pt": "Festival do Meio Outono"
+          }
+        },
+        {
+          "char": "复活节",
+          "pinyin": "fu4huo2jie2",
+          "meaning": "Pascua",
+          "type": "NP",
+          "examples": [
+            "过复活节"
+          ],
+          "isSupplementary": true,
+          "radical": "夂",
+          "meaningTr": {
+            "en": "Easter",
+            "fr": "Pâques",
+            "de": "Ostern",
+            "it": "Pasqua",
+            "pt": "Páscoa"
+          }
+        },
+        {
+          "char": "电脑",
+          "pinyin": "dian4nao3",
+          "meaning": "ordenador",
+          "type": "S",
+          "examples": [
+            "用电脑",
+            "买电脑"
+          ],
+          "isSupplementary": true,
+          "radical": "田",
+          "meaningTr": {
+            "en": "computer",
+            "fr": "ordinateur",
+            "de": "Computer",
+            "it": "computer",
+            "pt": "computador"
+          }
+        },
+        {
+          "char": "发",
+          "pinyin": "fa1",
+          "meaning": "enviar",
+          "type": "V",
+          "examples": [
+            "发短信"
+          ],
+          "isSupplementary": true,
+          "radical": "又",
+          "meaningTr": {
+            "en": "to send",
+            "fr": "envoyer",
+            "de": "senden",
+            "it": "inviare",
+            "pt": "enviar"
+          }
+        },
+        {
+          "char": "电子邮件",
+          "pinyin": "dian4zi3you2jian4",
+          "meaning": "correo electrónico",
+          "type": "S",
+          "examples": [
+            "发电子邮件"
+          ],
+          "isSupplementary": true,
+          "radical": "田",
+          "meaningTr": {
+            "en": "email",
+            "fr": "courriel",
+            "de": "E-Mail",
+            "it": "posta elettronica",
+            "pt": "correio eletrónico"
+          }
+        },
+        {
+          "char": "作业",
+          "pinyin": "zuo4ye4",
+          "meaning": "deberes; tarea",
+          "type": "S",
+          "examples": [
+            "做作业"
+          ],
+          "isSupplementary": true,
+          "radical": "亻",
+          "meaningTr": {
+            "en": "homework",
+            "fr": "devoirs",
+            "de": "Hausaufgaben",
+            "it": "compiti",
+            "pt": "trabalho de casa"
+          }
+        },
+        {
+          "char": "录音",
+          "pinyin": "lu4yin1",
+          "meaning": "grabación",
+          "type": "S",
+          "examples": [
+            "听录音"
+          ],
+          "isSupplementary": true,
+          "radical": "彐",
+          "meaningTr": {
+            "en": "recording",
+            "fr": "enregistrement",
+            "de": "Aufnahme",
+            "it": "registrazione",
+            "pt": "gravação"
+          }
+        },
+        {
+          "char": "祝贺",
+          "pinyin": "zhu4he4",
+          "meaning": "felicitar",
+          "type": "V",
+          "examples": [
+            "祝贺你"
+          ],
+          "isSupplementary": true,
+          "radical": "礻",
+          "meaningTr": {
+            "en": "to congratulate",
+            "fr": "féliciter",
+            "de": "gratulieren",
+            "it": "congratularsi",
+            "pt": "felicitar"
+          }
+        },
+        {
+          "char": "轻松",
+          "pinyin": "qing1song1",
+          "meaning": "relajado",
+          "type": "Adj.",
+          "examples": [
+            "很轻松",
+            "太轻松了"
+          ],
+          "isSupplementary": true,
+          "radical": "车",
+          "meaningTr": {
+            "en": "relaxed",
+            "fr": "détendu",
+            "de": "entspannt",
+            "it": "rilassato",
+            "pt": "descontraído"
+          }
+        },
+        {
+          "char": "日记",
+          "pinyin": "ri4ji4",
+          "meaning": "diario",
+          "type": "S",
+          "examples": [
+            "写日记"
+          ],
+          "isSupplementary": true,
+          "radical": "日",
+          "meaningTr": {
+            "en": "diary",
+            "fr": "journal intime",
+            "de": "Tagebuch",
+            "it": "diario",
+            "pt": "diário"
+          }
+        },
+        {
+          "char": "晴",
+          "pinyin": "qing2",
+          "meaning": "soleado",
+          "type": "Adj.",
+          "examples": [
+            "天气晴"
+          ],
+          "isSupplementary": true,
+          "radical": "日",
+          "meaningTr": {
+            "en": "sunny",
+            "fr": "ensoleillé",
+            "de": "sonnig",
+            "it": "soleggiato",
+            "pt": "solarengo"
+          }
+        },
+        {
+          "char": "第一次",
+          "pinyin": "di4yi1ci4",
+          "meaning": "primera vez",
+          "type": "Exp.",
+          "examples": [
+            "第一次来中国"
+          ],
+          "isSupplementary": true,
+          "radical": "竹",
+          "meaningTr": {
+            "en": "first time",
+            "fr": "première fois",
+            "de": "erstes Mal",
+            "it": "prima volta",
+            "pt": "primeira vez"
+          }
+        },
+        {
+          "char": "惊喜",
+          "pinyin": "jing1xi3",
+          "meaning": "sorpresa agradable",
+          "type": "S",
+          "examples": [
+            "一个惊喜"
+          ],
+          "isSupplementary": true,
+          "radical": "忄",
+          "meaningTr": {
+            "en": "pleasant surprise",
+            "fr": "bonne surprise",
+            "de": "freudige Überraschung",
+            "it": "bella sorpresa",
+            "pt": "surpresa agradável"
+          }
+        },
+        {
+          "char": "通",
+          "pinyin": "tong1",
+          "meaning": "conectar; comunicar",
+          "type": "V",
+          "examples": [
+            "通电话"
+          ],
+          "isSupplementary": true,
+          "radical": "辶",
+          "meaningTr": {
+            "en": "to connect",
+            "fr": "communiquer",
+            "de": "verbinden",
+            "it": "collegare",
+            "pt": "comunicar"
+          }
+        },
+        {
+          "char": "京剧",
+          "pinyin": "jing1ju4",
+          "meaning": "ópera de Pekín",
+          "type": "S",
+          "examples": [
+            "喜欢京剧",
+            "唱京剧"
+          ],
+          "isSupplementary": true,
+          "radical": "亠",
+          "meaningTr": {
+            "en": "Peking opera",
+            "fr": "opéra de Pékin",
+            "de": "Pekingoper",
+            "it": "opera di Pechino",
+            "pt": "ópera de Pequim"
+          }
+        },
+        {
+          "char": "火锅",
+          "pinyin": "huo3guo1",
+          "meaning": "olla caliente china; hot pot",
+          "type": "S",
+          "examples": [
+            "吃火锅"
+          ],
+          "isSupplementary": true,
+          "radical": "火",
+          "meaningTr": {
+            "en": "hot pot",
+            "fr": "fondue chinoise",
+            "de": "chinesischer Feuertopf",
+            "it": "hot pot cinese",
+            "pt": "fondue chinês"
+          }
+        }
+      ],
+      "titleTr": {
+        "en": "Merry Christmas!",
+        "fr": "Joyeux Noël !",
+        "de": "Frohe Weihnachten!",
+        "it": "Buon Natale!",
+        "pt": "Feliz Natal!"
       }
     }
   ]

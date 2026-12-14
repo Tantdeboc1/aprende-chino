@@ -1,3 +1,4 @@
+import { grammar } from './lessons9-10.js';
 // src/data/grammarData.js
 // Contenido de teoría y gramática por lección.
 // Cada campo de texto está en 6 idiomas: { es, en, fr, de, it, pt }.
@@ -8,6 +9,7 @@
 const T = (es, en, fr, de, it, pt) => ({ es, en, fr, de, it, pt });
 
 const grammarData = {
+  ...grammar,
   1: {
     intro: T(
       'En esta lección aprendes a saludar, preguntar cómo está alguien y responder. El chino mandarín usa pocas palabras para expresar mucho — presta atención a los tonos.',

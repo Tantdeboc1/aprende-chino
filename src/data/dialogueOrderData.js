@@ -1,3 +1,4 @@
+import { dialogues } from './lessons9-10.js';
 // src/data/dialogueOrderData.js
 // Datos para "Ordena el diálogo" — mini-diálogos desordenados
 // Cada entrada: lines (array en orden correcto), lesson, translations
@@ -307,6 +308,7 @@ const dialogueOrderData = [
       pt: ['Onde te dói?', 'Doí-me um pouco a garganta.', 'Vou medir-te a temperatura.', 'É preciso uma injecção?'],
     },
   },
+  ...dialogues,
 ];
 
 export default dialogueOrderData;

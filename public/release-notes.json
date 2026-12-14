@@ -1,29 +1,11 @@
 {
-  "version": "v0.9.8.2",
+  "version": "v1.0.0",
   "notes": {
-    "es": [
-      "Añadimos estadísticas de uso opcionales para entender qué actividades se utilizan. Puedes activarlas o desactivarlas en Ajustes.",
-      "Corregimos un error al repetir la animación de trazos en el diccionario."
-    ],
-    "en": [
-      "Optional usage statistics help us understand which activities are used. You can turn them on or off in Settings.",
-      "Fixed an error when replaying the stroke animation in the dictionary."
-    ],
-    "fr": [
-      "Les statistiques d’utilisation facultatives nous aident à comprendre quelles activités sont utilisées. Activez-les ou désactivez-les dans les paramètres.",
-      "Correction d’une erreur lors de la répétition de l’animation des traits dans le dictionnaire."
-    ],
-    "de": [
-      "Optionale Nutzungsstatistiken zeigen, welche Aktivitäten genutzt werden. Sie lassen sich in den Einstellungen ein- und ausschalten.",
-      "Ein Fehler beim Wiederholen der Strichanimation im Wörterbuch wurde behoben."
-    ],
-    "it": [
-      "Le statistiche di utilizzo facoltative aiutano a capire quali attività vengono usate. Puoi attivarle o disattivarle nelle impostazioni.",
-      "Corretto un errore durante la ripetizione dell’animazione dei tratti nel dizionario."
-    ],
-    "pt": [
-      "As estatísticas de utilização opcionais ajudam a perceber que atividades são usadas. Podes ativá-las ou desativá-las nas definições.",
-      "Corrigido um erro ao repetir a animação dos traços no dicionário."
-    ]
+    "es": ["Estudia los temas 9 y 10 y descubre nuevos ejemplos en los anteriores.", "Elige temas en la Prueba de progreso y repasa los errores de vocabulario, gramática, lectura y escucha.", "Prueba tu primera frase antes de crear el perfil. Mejoramos el reconocimiento de voz y el uso sin conexión."],
+    "en": ["Study lessons 9 and 10 and explore new examples in earlier lessons.", "Choose topics in the Progress check and review mistakes in vocabulary, grammar, reading and listening.", "Try a phrase before setting up your profile. Voice recognition and offline access have improved."],
+    "fr": ["Découvre les leçons 9 et 10 et de nouveaux exemples dans les précédentes.", "Choisis tes thèmes dans le Test de progression et revois tes erreurs de vocabulaire, grammaire, lecture et écoute.", "Essaie une phrase avant de créer ton profil. Reconnaissance vocale et accès hors ligne améliorés."],
+    "de": ["Lerne mit Lektion 9 und 10 und neuen Beispielen in früheren Lektionen.", "Wähle Themen im Fortschrittstest und übe Fehler in Wortschatz, Grammatik, Lesen und Hören.", "Probiere vor der Profilerstellung einen Satz aus. Spracherkennung und Offlinezugriff wurden verbessert."],
+    "it": ["Studia le lezioni 9 e 10 e scopri nuovi esempi nelle precedenti.", "Scegli gli argomenti nella Prova di progresso e ripassa gli errori di lessico, grammatica, lettura e ascolto.", "Prova una frase prima di creare il profilo. Migliorati riconoscimento vocale e uso offline."],
+    "pt": ["Estuda as lições 9 e 10 e descobre novos exemplos nas anteriores.", "Escolhe os temas no Teste de progresso e revê os erros de vocabulário, gramática, leitura e escuta.", "Experimenta uma frase antes de criar o perfil. Melhorámos o reconhecimento de voz e o acesso offline."]
   }
 }

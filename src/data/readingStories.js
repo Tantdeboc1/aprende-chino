@@ -1,5 +1,6 @@
+import { readings } from './lessons9-10.js';
 // src/data/readingStories.js
-// Historias de comprensión lectora — 2 por tema (temas 1-8)
+// Historias de comprensión lectora — 2 por tema (temas 1-10)
 // Vocabulario: exclusivamente de vocabulario_chino_temas1-4.pdf y
 // vocabulario_chino_temas5-8.pdf. Solo se añade vocabulario HSK1 básico
 // de estructura (的, 了, 是, 在, 有, 也, 都, 很, 不, 和, 吗, 呢, 吧)
@@ -766,6 +767,7 @@ export const READING_STORIES = [
       { texto: '多喝水，多＿＿。', opciones: ['休息', '打针', '上课', '工作'], correcta: 0 },
     ],
   },
+  ...readings,
 ];
 
 // Helpers

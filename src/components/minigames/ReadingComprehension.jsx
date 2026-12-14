@@ -1,3 +1,4 @@
+import { LESSON_NUMBERS } from '@/styles/lessonColors.js';
 // src/components/minigames/ReadingComprehension.jsx
 // Minijuego: Comprensión lectora — lectura del texto (con audio TTS y
 // tap-to-define por palabra), elección de tipo de ejercicio y corrección.
@@ -17,7 +18,7 @@ import { useKeyAnswers } from '@/utils/useKeyAnswers.js';
 import TappableHanzi from './TappableHanzi.jsx';
 import GameResults from './GameResults.jsx';
 
-const TEMAS = [1, 2, 3, 4, 5, 6, 7, 8];
+const TEMAS = LESSON_NUMBERS;
 
 // Divide el texto en "eventos" (frases) por la puntuación de fin de oración.
 function splitEvents(hanzi) {

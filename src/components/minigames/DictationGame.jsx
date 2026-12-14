@@ -21,7 +21,13 @@ import GameResults from './GameResults.jsx';
 
 const TOTAL_ROUNDS = 10;
 
-export default function DictationGame({ goBack, characters = [], speak, onTrackResult }) {
+import WrittenDictation from './WrittenDictation.jsx';
+
+export default function DictationGame(props) {
+  return <WrittenDictation goBack={props.goBack}><ChoiceDictation {...props}/></WrittenDictation>;
+}
+
+function ChoiceDictation({ goBack, characters = [], speak, onTrackResult }) {
   const { t } = useTranslation();
   const { mistakes, recordMistake, clearMistakes } = useMistakeReview();
   // autoSkip:false → la intro se salta desde el efecto de abajo, que llama a

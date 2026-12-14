@@ -125,7 +125,7 @@ export default defineConfig(({ mode }) => ({
         // fuentes auto-alojadas (~500 slices por unicode-range) van por caché
         // runtime — se guardan al primer uso.
         globPatterns: ['**/*.{js,css,html,svg,png}'],
-        // Los chunks de datos por idioma (locale i18n, grammar, cultural,
+        // Los chunks de contenido por idioma (grammar, cultural,
         // reading, phrases, provinces → es-*.js, en-*.js…) suman ~600 kB × 6
         // idiomas; cada usuario usa uno. Fuera del precache: el idioma activo
         // se cachea al primer uso (regla runtime 'locale-chunks' más abajo).
@@ -232,6 +232,10 @@ export default defineConfig(({ mode }) => ({
         // Agrupa por carpeta de node_modules para que el caché del navegador
         // pueda reutilizar chunks vendor entre despliegues si esa dependencia no cambia.
         manualChunks(id) {
+          // La primera visita puede cargar la interfaz antes de que el SW
+          // controle la página. Incluir sus traducciones en la precaché.
+          const locale = id.match(/\/src\/locales\/(es|fr|de|it|pt)\.js$/);
+          if (locale) return 'ui-' + locale[1];
           if (!id.includes('node_modules')) return undefined;
           // El CSS de @fontsource debe quedarse con el chunk dinámico
           // fonts.js (cargado tras el primer render): si cayera en 'vendor'

@@ -10,7 +10,7 @@ import { getAuth, GoogleAuthProvider } from 'firebase/auth';
 // La config web de Firebase NO es secreta: viaja en el bundle del cliente
 // igualmente y la seguridad la dan las reglas de Firestore y los dominios
 // autorizados de OAuth. Los valores hardcodeados son el fallback para
-// builds sin .env (CI de GitHub Pages, Vercel); las variables de entorno,
+// builds sin .env (CI de GitHub Pages); las variables de entorno,
 // si existen, tienen prioridad.
 const firebaseConfig = {
   apiKey: import.meta.env.VITE_FIREBASE_API_KEY || 'AIzaSyDB3ppzDuW1eB1wemRCEE7pzQ0p7WsGAik',

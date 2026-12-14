@@ -1,3 +1,4 @@
+import ProgressTest from './ProgressTest.jsx';
 import { PracticeOption } from '@/components/ui/PracticeControls.jsx';
 import { useSkillSession } from '@/hooks/useSkillSession.js';
 import MistakeReview from '@/components/ui/MistakeReview.jsx';
@@ -129,6 +130,7 @@ export default function GlobalExam({ goBack, allCharacters }) {
             <p style={{ color: J.inkSoft }}>{t('global_exam_subtitle')}</p>
           </div>
 
+          <ProgressTest words={allCharacters}>
           <div className="rounded-xl p-5 mb-6 space-y-3" style={{ background: J.paperHi, border: `1px solid ${J.hair}` }}>
             {[
               t('global_exam_info_1', { questions: QUESTIONS_PER_ROUND, words: pool.length }),
@@ -153,6 +155,7 @@ export default function GlobalExam({ goBack, allCharacters }) {
           >
             {t('global_exam_start_button')}
           </button>
+          </ProgressTest>
         </div>
       </div>
     );

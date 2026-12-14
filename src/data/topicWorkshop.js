@@ -1,3 +1,4 @@
+import { workshops } from './lessons9-10.js';
 const localized = (line) => Object.fromEntries(
   line.split('|').map((value, i) => [['es', 'en', 'fr', 'de', 'it', 'pt'][i], value]),
 );
@@ -70,6 +71,7 @@ export const locationComparison = {
 };
 
 export const topicWorkshop = {
+  ...workshops,
   1: [
     contrast('你好 / 你好吗？',
       '你好 saluda. 吗 convierte una afirmación en pregunta de sí o no y va al final.|你好 is a greeting. 吗 goes at the end to turn a statement into a yes-or-no question.|你好 est une salutation. 吗 se place à la fin pour former une question fermée.|你好 ist ein Gruß. 吗 steht am Satzende und bildet eine Ja-Nein-Frage.|你好 è un saluto. 吗 va alla fine e forma una domanda a cui si risponde sì o no.|你好 é uma saudação. 吗 vai no fim e forma uma pergunta de resposta sim ou não.',

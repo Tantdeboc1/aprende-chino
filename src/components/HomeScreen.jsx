@@ -221,6 +221,22 @@ const LESSONS = [
     titleZh: '我全身都不舒服',
     subtitleKey: 'lesson_8_subtitle',
   },
+  {
+    key: 'lesson-9',
+    num: 9,
+    color: { border: J.red, bar: J.red, text: J.redDeep, icon: J.redBg },
+    titleKey: 'lesson_9_title',
+    titleZh: '天气凉快了',
+    subtitleKey: 'lesson_9_subtitle',
+  },
+  {
+    key: 'lesson-10',
+    num: 10,
+    color: { border: J.sand, bar: J.sand, text: J.sandDeep, icon: J.sandBg },
+    titleKey: 'lesson_10_title',
+    titleZh: '祝你圣诞快乐',
+    subtitleKey: 'lesson_10_subtitle',
+  },
 ];
 
 function LessonCard({ lesson, progress, allCharacters, onClick, t }) {

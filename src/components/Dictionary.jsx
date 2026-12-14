@@ -198,6 +198,7 @@ export default function Dictionary({
   }, []);
 
   // ── Búsqueda con debounce ─────────────────────────────────────────────────
+  const searchEdited = useRef(false);
   const [rawQuery, setRawQuery]         = useState(searchTerm || "");
   const [debouncedQuery, setDebounced]  = useState(rawQuery);
 
@@ -205,6 +206,8 @@ export default function Dictionary({
 
   useEffect(() => {
     const t = setTimeout(() => {
+      if (searchEdited.current && rawQuery.trim()) trackDictionarySearch();
+      searchEdited.current = false;
       setDebounced(rawQuery);
       if (typeof setSearchTerm === 'function') setSearchTerm(rawQuery);
     }, 300);
@@ -368,7 +371,7 @@ export default function Dictionary({
               value={rawQuery}
               onChange={event => {
                 const query = event.target.value;
-                if (query.trim()) trackDictionarySearch();
+                searchEdited.current = true;
                 setRawQuery(query);
               }}
               className="w-full pl-10 pr-4 py-3 rounded-lg text-lg placeholder-[var(--mute-strong)]"

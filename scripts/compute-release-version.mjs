@@ -36,6 +36,12 @@ if (releasedHeadTag) {
   process.exit(0);
 }
 
+// An explicit new release line starts at the package version.
+if (tags.every(entry => compareVersions(entry.version, packageVersion) < 0)) {
+  process.stdout.write('v' + packageJson.version);
+  process.exit(0);
+}
+
 const latest = tags.reduce(
   (best, entry) => compareVersions(entry.version, best) > 0 ? entry.version : best,
   packageVersion,

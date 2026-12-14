@@ -6,6 +6,9 @@ dist/
 .env.local
 .env.*.local
 
+# Proyectos y renders locales de HyperFrames; no forman parte de la app.
+videos/
+
 # Claude Code local preview config
 .claude/launch.json
 
@@ -23,6 +26,15 @@ public/hanzi-data/
 
 # Git worktrees creados por Claude Code (no deben commitearse)
 .claude/worktrees/
+
+# Directorios locales de validación y edición
+/tmp/
+/output/
+/video-work/
+/.review*/
+/.fix-short-*/
+/android-widget/build/
+/android-widget/.gradle/
 
 # Artefactos de Playwright (tests E2E)
 test-results/

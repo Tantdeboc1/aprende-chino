@@ -19,6 +19,7 @@ export const STORAGE_KEYS = {
   STORY_DIFFICULTY: 'aprende-chino-story-difficulty',
   CHALLENGES:       'aprende-chino-challenges-v1',
   READING_PROGRESS: 'aprende-chino-reading-progress',
+  TEST_DRAFT: 'aprende-chino-test-draft-v1',
   SKILL_PROGRESS: 'aprende-chino-skill-progress-v1',
   MINIGAME_SCORES:  'aprende-chino-minigame-scores',
   FAVORITES:        'aprende-chino-favorites',

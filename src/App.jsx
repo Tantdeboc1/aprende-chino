@@ -1,4 +1,5 @@
-import { trackDictionaryOpen, trackExerciseOpen, trackLessonStart } from '@/lib/usageAnalytics.js';
+import { LESSON_NUMBERS } from '@/styles/lessonColors.js';
+import { setStudyScreen, trackDictionaryOpen, trackExerciseOpen, trackLessonStart } from '@/lib/usageAnalytics.js';
 import PracticeBreadcrumb from './components/ui/PracticeBreadcrumb.jsx';
 import { exerciseReturnScreen } from '@/utils/exerciseReturn.js';
 import { defaultLessonTab } from '@/data/lessonTabs.js';
@@ -144,7 +145,7 @@ function parseHash(hash) {
   const path = m[1];
   const lesson = path.match(/^lesson\/(\d{1,2})$/);
   if (lesson) return { screen: 'lesson-detail', lesson: Number(lesson[1]) };
-  const story = path.match(/^stories\/(t[1-8]-h[12])$/);
+  const story = path.match(/^stories\/(t(?:[1-9]|10)-h[12])$/);
   if (story) return { screen: 'story-detail', storyId: story[1] };
   // Invitación de amistad compartida: #/friends/add/ABC-DEF. Abre Amigos con
   // el código ya resuelto, para no obligar a teclearlo a mano. No envía nada
@@ -209,7 +210,7 @@ export default function App() {
   const [userName, setUserName] = useState(loadUserName);
   const [lastLesson, setLastLesson] = useState(() => {
     const n = Number(localStorage.getItem(STORAGE_KEYS.LAST_LESSON));
-    return Number.isInteger(n) && n >= 1 && n <= 8 ? n : null;
+    return LESSON_NUMBERS.includes(n) ? n : null;
   });
 
   const handleSetUserName = (name) => {
@@ -311,7 +312,7 @@ export default function App() {
       return JSON.stringify(prev) === JSON.stringify(next) ? prev : next;
     });
     const recent = Number(localStorage.getItem(STORAGE_KEYS.LAST_LESSON));
-    setLastLesson(Number.isInteger(recent) && recent >= 1 && recent <= 8 ? recent : null);
+    setLastLesson(LESSON_NUMBERS.includes(recent) ? recent : null);
     // Solo forzamos 'welcome' si aún no se eligió pantalla; respetamos la
     // navegación actual cuando llega un sync remoto a media sesión.
     setScreen(s => (s === 'welcome' && remoteName) ? 'home' : s);
@@ -588,7 +589,7 @@ export default function App() {
         // evita que la primera visita espere una descarga después de la otra.
         // fetchJsonCached sirve las visitas posteriores desde Cache API.
         const [data, radicalsDataRaw] = await Promise.all([
-          fetchJsonCached('libro-data', assetUrl('data/libro-data.json')),
+          fetchJsonCached('libro-data', assetUrl('data/libro-data.json') + '?revision=10'),
           fetchJsonCached('radicals-data', assetUrl('data/radicals-data.json') + '?revision=3'),
         ]);
         setSplashProgress(55);
@@ -826,6 +827,15 @@ export default function App() {
     }
   }, [screen, splashDone, mode, dailySection, learnSection, characterSection, toneSection, radicalSection, writingSection]);
 
+  useEffect(() => {
+    // StoriesPage distingue el catálogo de la lectura activa.
+    if (screen === 'stories' || screen === 'story-detail') return;
+    const study = MINIGAME_IDS.has(screen) || ['lesson-detail', 'intro-detail', 'review', 'exam',
+      'global-exam', 'level-exam', 'exercise', 'daily', 'dictionary', 'classifiers'].includes(screen);
+    setStudyScreen(Boolean(study && splashDone && mode && mode !== 'loading'));
+    return () => setStudyScreen(false);
+  }, [screen, splashDone, mode]);
+
   // ── SPLASH ───────────────────────────────────────────────────────────────────
   if (!splashDone) {
     return <SplashScreen progress={splashProgress} onComplete={() => setSplashDone(true)} />;
@@ -845,6 +855,7 @@ export default function App() {
   if (screen === 'welcome') {
     return (
       <WelcomeFlow
+        guest={mode === 'guest'}
         characters={allCharacters}
         onComplete={(name, recommendation, startLesson) => {
           handleSetUserName(name);

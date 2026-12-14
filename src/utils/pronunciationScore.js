@@ -13,7 +13,7 @@
  */
 function normalize(s) {
   if (!s) return '';
-  return s
+  return s.normalize('NFKC')
     // Quita signos de puntuación CJK y ASCII
     .replace(/[。，！？、；：「」『』（）「」【】《》"'"".,!?;:()[\]{}…—–-]/g, '')
     // Quita espacios (Web Speech a veces mete espacios entre hanzi)

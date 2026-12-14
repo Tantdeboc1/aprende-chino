@@ -1,3 +1,4 @@
+import { accountWrite } from './accountDeletion.js';
 // src/lib/userStore.js
 // Capa de datos del usuario logueado: lectura/escritura del documento
 // `users/{uid}` en Firestore. El modo invitado NO pasa por aquí — sigue
@@ -86,7 +87,7 @@ function writeLocalSnapshot({ userName, profile, progress, extra }) {
 // sesión para que la siguiente cuenta (Google o invitado) empiece limpia
 // y no herede —ni suba a su doc— los datos del usuario anterior.
 export function clearLocalUserData() {
-  const all = [LS_USERNAME, LS_PROFILE, LS_PROGRESS, ...LS_EXTRA_KEYS];
+  const all = [STORAGE_KEYS.TEST_DRAFT, LS_USERNAME, LS_PROFILE, LS_PROGRESS, ...LS_EXTRA_KEYS];
   for (const key of all) {
     try { localStorage.removeItem(key); } catch {}
   }
@@ -109,7 +110,11 @@ export async function fetchRemoteUser(uid) {
 // (de versiones futuras) se conservan.
 // Incluye el clientId para dedupear en el listener (sin esto, cada push
 // dispararía nuestro propio onSnapshot y entraríamos en un loop de hidratación).
-export async function pushRemoteUser(uid, data) {
+export function pushRemoteUser(uid, data) {
+  return accountWrite(uid, () => writeRemoteUser(uid, data));
+}
+
+async function writeRemoteUser(uid, data) {
   const { fs, db } = await loadFirestore();
   await fs.setDoc(
     fs.doc(db, 'users', uid),

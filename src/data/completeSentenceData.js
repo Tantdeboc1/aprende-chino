@@ -1,3 +1,4 @@
+import { sentences } from './lessons9-10.js';
 // src/data/completeSentenceData.js
 // Datos para "Completa la frase" — frase con hueco, elige el carácter correcto
 // Cada entrada tiene: sentence (con ___ como hueco), answer, options, lesson, translations
@@ -332,6 +333,7 @@ const completeSentenceData = [
     translations: { es: '¿Tomas medicina china ___ occidental?', en: 'Chinese ___ Western medicine?', fr: 'Médicament chinois ___ occidental ?', de: 'Chinesische ___ westliche Medizin?', it: 'Medicina cinese ___ occidentale?', pt: 'Medicina chinesa ___ ocidental?' },
     hint: 'hái',
   },
+  ...sentences,
 ];
 
 export default completeSentenceData;

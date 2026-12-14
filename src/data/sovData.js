@@ -1,3 +1,4 @@
+import { ordering } from './lessons9-10.js';
 // src/data/sovData.js
 // Frases SOV (Sujeto-Objeto-Verbo) por lección para el minijuego de ordenar frases
 // Cada frase tiene: sentence (frase correcta), words (palabras mezcladas), translations, hints
@@ -1075,6 +1076,7 @@ const sovData = [
       pt: '有点儿 + adj. (negativo, antes)',
     },
   },
+  ...ordering,
 ];
 
 export default sovData;

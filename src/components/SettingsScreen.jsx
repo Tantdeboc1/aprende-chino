@@ -356,12 +356,17 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
 
   // ── Eliminar cuenta (modo Google): doble confirmación ───────────────
   const [showDeleteConfirm, setShowDeleteConfirm] = useState(false);
+  const [deleteFailed, setDeleteFailed] = useState(false);
   const [deleting, setDeleting] = useState(false);
   const handleDeleteAccount = async () => {
     if (deleting) return;
     setDeleting(true);
-    try { await deleteAccount(); } // al terminar, signOut → App vuelve a LoginScreen
-    finally { setDeleting(false); setShowDeleteConfirm(false); }
+    setDeleteFailed(false);
+    try {
+      const result = await deleteAccount();
+      if (!result?.ok) setDeleteFailed(true);
+    } catch { setDeleteFailed(true); }
+    finally { setDeleting(false); }
   };
 
   // ── Exportar / importar progreso (backup local en JSON) ─────────────
@@ -920,7 +925,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
                 </p>
               )}
               <button
-                onClick={signOut}
+                disabled={deleting} onClick={signOut}
                 style={{
                   width: '100%', padding: '12px 16px', borderRadius: 14,
                   border: `1px solid ${J.sandBg}`, background: 'transparent',
@@ -1147,7 +1152,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
                   Doble confirmación: primero desplegar, luego confirmar. */}
               {!showDeleteConfirm ? (
                 <button
-                  onClick={() => setShowDeleteConfirm(true)}
+                  onClick={() => { setDeleteFailed(false); setShowDeleteConfirm(true); }}
                   style={{
                     width: '100%', marginTop: 10, padding: '10px 16px', borderRadius: 14,
                     border: 0, background: 'transparent',
@@ -1158,6 +1163,7 @@ export default function SettingsScreen({ userName, onUserNameChange, onProgressC
                 </button>
               ) : (
                 <div className="space-y-3" style={{ marginTop: 12 }}>
+                  {deleteFailed && <p role="alert">{t('settings_delete_failed')}</p>}
                   <p style={{ fontSize: '0.8125rem', color: J.redDeep, textAlign: 'center', fontWeight: 600, lineHeight: 1.45 }}>
                     {t('settings_delete_account_confirm',
                       'Se borrará tu progreso de la nube, tus amistades y tu cuenta. Esto no se puede deshacer. ¿Seguro?')}

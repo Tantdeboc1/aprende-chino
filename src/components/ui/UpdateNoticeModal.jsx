@@ -8,7 +8,7 @@ import { APP_VERSION } from '@/utils/version.js';
 import { getUsageConsent, setUsageConsent } from '@/lib/usageAnalytics.js';
 
 const LAST_VERSION_KEY = 'hanyupath:last-seen-app-version';
-const ANALYTICS_NOTICE_KEY = 'hanyupath:analytics-update-notice-seen-v2';
+const ANALYTICS_NOTICE_KEY = 'hanyupath:analytics-update-notice-seen-v3';
 const LAST_NOTES_KEY = 'hanyupath:last-seen-release-notes';
 const RETURNING_USER_KEYS = [
   STORAGE_KEYS.USERNAME,
@@ -59,7 +59,10 @@ export default function UpdateNoticeModal() {
     const isReturningUser = previousVersion !== null || hasPreviousInstallation();
     if (isReturningUser) {
       try {
-        setShowAnalyticsChoice(!getUsageConsent() && localStorage.getItem(ANALYTICS_NOTICE_KEY) !== '1');
+        setShowAnalyticsChoice(!getUsageConsent() &&
+          localStorage.getItem('hanyupath.analytics-consent.v3') !== 'no' &&
+          localStorage.getItem('hanyupath.analytics-consent.v2') !== 'no' &&
+          localStorage.getItem(ANALYTICS_NOTICE_KEY) !== '1');
       } catch { /* Optional notice. */ }
       setVisible(true);
     } else {

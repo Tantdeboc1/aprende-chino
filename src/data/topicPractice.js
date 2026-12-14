@@ -1,3 +1,4 @@
+import { practice } from './lessons9-10.js';
 const languages = ['es', 'en', 'fr', 'de', 'it', 'pt'];
 const tr = (line) => Object.fromEntries(line.split('|').map((value, i) => [languages[i], value]));
 const choice = (prompt, options, answer, extra = {}) => ({ prompt: tr(prompt), options, answer, ...extra });
@@ -19,6 +20,7 @@ export const practiceLabels = {
 };
 
 export const topicPractice = {
+  ...practice,
   1: [
     choice('Escucha. ¿Qué quiere saber la persona?|Listen. What does the speaker want to know?|Écoute. Que veut savoir la personne ?|Hör zu. Was möchte die Person wissen?|Ascolta. Che cosa vuole sapere la persona?|Ouve. O que é que a pessoa quer saber?', [
       tr('Cómo estás|How you are|Comment tu vas|Wie es dir geht|Come stai|Como estás'),

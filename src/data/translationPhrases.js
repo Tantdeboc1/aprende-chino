@@ -1,11 +1,12 @@
+import { phrases } from './lessons9-10.js';
 // src/data/translationPhrases.js
 // Pool de frases para el minijuego "Traduce la Frase" — FUENTE multilingüe.
 // El cliente NO importa este archivo en runtime: scripts/split-i18n-data.mjs
 // genera src/data/phrases/{lang}.js (translations resuelto a string) y
 // loadTranslationPhrases() de loadContent.js carga solo el idioma activo.
 // El diccionario pinyin→hanzi del IME vive en src/data/pinyinDictionary.js.
-// Organizadas por lección (1-8), 10 frases por lección.
-// Fuente: vocabulario y patrones de los temas 1-8 del libro
+// Organizadas por lección (1-10), 10 frases por lección.
+// Fuente: vocabulario y patrones de los temas 1-10 del libro
 // "El Nuevo Libro de Chino Práctico (3ª Edición)" y ampliaciones.
 
 export const translationPhrases = [
@@ -914,4 +915,5 @@ export const translationPhrases = [
       pt: "Tens febre?",
     },
   },
+  ...phrases,
 ];

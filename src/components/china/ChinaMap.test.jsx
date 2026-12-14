@@ -53,3 +53,17 @@ describe('ChinaMap', () => {
     expect(screen.queryByRole('button', { name: /back|volver/i })).toBeNull();
   });
 });
+
+it('connects five provincial capitals along four distinct bearings',async()=>{
+  const {stops,direction}=await import('../../data/chinaStops.js');
+  expect(stops.slice(1).map((s,i)=>direction(stops[i],s))).toEqual(['西','南','东','北']);
+  setup();
+  fireEvent.click(screen.getByText(/Routes through China|Rutas por China/));
+  for (const [i,s] of stops.entries()) {
+    fireEvent.click(screen.getByText(i===0?'湖南':['湖北','四川','云南','广东','湖南'][i],{selector:'button'}));
+    const status=screen.getByRole('status');
+    expect(status.textContent).toContain(s[1]);
+    expect(document.querySelectorAll('svg g circle')).toHaveLength(i+1);
+    fireEvent.click(status.querySelector('button:last-child:not([title])'));
+  }
+});

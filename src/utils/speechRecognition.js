@@ -67,16 +67,17 @@ export function recognize({ lang = 'zh-CN', maxAlternatives = 3, timeoutMs = 800
       if (settled) return;
       settled = true;
       cleanup();
-      const result = event.results[0];
+      const segments = Array.from(event.results || []);
       const alternatives = [];
-      for (let i = 0; i < result.length; i++) {
-        alternatives.push(result[i].transcript);
+      for (let rank=0; rank<maxAlternatives; rank++) {
+        const text = segments.map(segment => (segment[rank] || segment[0])?.transcript?.trim() || '').join('');
+        if (text && !alternatives.includes(text)) alternatives.push(text);
       }
-      resolve({
-        transcript: alternatives[0] || '',
-        alternatives,
-        confidence: result[0]?.confidence ?? 0,
-      });
+      if (!alternatives.length) {
+        reject({code: SpeechErrorCode.NO_SPEECH, message: 'empty transcript'});
+        return;
+      }
+      resolve({ transcript: alternatives[0], alternatives, confidence: segments[0]?.[0]?.confidence ?? 0 });
     };
 
     rec.onerror = (event) => {
@@ -108,8 +109,8 @@ export function recognize({ lang = 'zh-CN', maxAlternatives = 3, timeoutMs = 800
     // Timeout de seguridad: algunas implementaciones se cuelgan
     timer = setTimeout(() => {
       if (settled) return;
-      try { rec.abort(); } catch (_) {}
       settled = true;
+      try { rec.abort(); } catch (_) {}
       reject({ code: SpeechErrorCode.NO_SPEECH, message: 'timeout' });
     }, timeoutMs);
 
@@ -121,14 +122,20 @@ export function recognize({ lang = 'zh-CN', maxAlternatives = 3, timeoutMs = 800
       if (typeof onControls === 'function') {
         onControls({
           stop:  () => { try { rec.stop();  } catch (_) {} },
-          abort: () => { try { rec.abort(); } catch (_) {} },
+          abort: () => {
+            if (settled) return;
+            settled = true;
+            cleanup();
+            try { rec.abort(); } catch (_) {}
+            reject({ code: SpeechErrorCode.ABORTED, message: 'aborted' });
+          },
         });
       }
     } catch (err) {
       // start() puede tirar si ya hay un reconocimiento en curso
       settled = true;
       cleanup();
-      reject({ code: SpeechErrorCode.UNKNOWN, message: err?.message || String(err) });
+      reject({ code: err?.name === 'NotAllowedError' ? SpeechErrorCode.NO_PERMISSION : SpeechErrorCode.UNKNOWN, message: err?.message || String(err) });
     }
   });
 }

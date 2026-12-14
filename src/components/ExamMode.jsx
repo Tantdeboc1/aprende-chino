@@ -1,4 +1,4 @@
-import { trackLessonComplete } from '@/lib/usageAnalytics.js';
+import { trackLessonComplete, trackExamAnswer, trackExamPass } from '@/lib/usageAnalytics.js';
 import { PracticeOption } from '@/components/ui/PracticeControls.jsx';
 import { useSkillSession } from '@/hooks/useSkillSession.js';
 import MistakeReview from '@/components/ui/MistakeReview.jsx';
@@ -232,6 +232,7 @@ export default function ExamMode({
   const handleSelect = (option) => {
     if (feedback) return;
     setSelected(option.char);
+    if (qIndex === 0) trackExamAnswer(lessonNum);
     const isCorrect = option.char === current.correct.char;
     setFeedback(isCorrect ? 'correct' : 'wrong');
     if (!isCorrect) recordMistake({ word: current.correct, chosenWord: option });
@@ -257,6 +258,7 @@ export default function ExamMode({
         trackLessonComplete(lessonNum);
         // XP por examen: perfecto +20, aprobado (≥70%, nota 良/优) +10.
         const pct = Math.round((newScore / total) * 100);
+        if (pct >= 70) trackExamPass(lessonNum);
         if (newScore === total) {
           addXP(20);
           trackAchievement('perfect_score', 1);

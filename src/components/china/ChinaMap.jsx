@@ -9,6 +9,7 @@
 import { useState, useRef, useEffect, useCallback, memo } from 'react';
 import { useTranslation } from 'react-i18next';
 import { J, resolveColor } from '@/styles/tokens';
+import ChinaRoute, { RouteSwitch } from './ChinaRoute';
 import { PROVINCE_BASE } from '@/data/provinces/base.js';
 import { loadProvinces } from '@/data/provinces/loader.js';
 import { CHINA_PATHS, CHINA_VIEWBOX, CHINA_LABELS } from '@/data/chinaGeo.js';
@@ -77,7 +78,7 @@ const ProvinceLabel = memo(function ProvinceLabel({ lx, ly, cn, selected, fontSi
   );
 });
 
-function ChinaSvg({ selectedId, onSelect }) {
+function ChinaSvg({ selectedId, onSelect, line }) {
   const { t } = useTranslation();
   const ids = Object.keys(CHINA_PATHS);
   const svgRef = useRef(null);
@@ -258,6 +259,11 @@ function ChinaSvg({ selectedId, onSelect }) {
             />
           );
         })}
+        {line?.length>0 && <g pointerEvents="none" fill={J.sand} stroke={J.ink} strokeWidth="3">
+          <polyline fill="none" strokeWidth="7" strokeDasharray="13 6" stroke={J.red}
+            points={line.map(id=>CHINA_LABELS[id].slice(0,2).join(',')).join(' ')}/>
+          {line.map(id=><circle key={id} cx={CHINA_LABELS[id][0]} cy={CHINA_LABELS[id][1]} r="10"/>)}
+        </g>}
       </svg>
 
       {/* Controles de zoom */}
@@ -388,6 +394,7 @@ export default function ChinaMap({ goBack, speakChinese }) {
   const { t, i18n } = useTranslation();
   const lang = i18n.language;
   const [selectedId, setSelectedId] = useState('sichuan'); // arranca con una ficha
+  const [route,setRoute]=useState(false);
   const [texts, setTexts] = useState(null);
   const total = Object.keys(CHINA_PATHS).length;
 
@@ -433,6 +440,8 @@ export default function ChinaMap({ goBack, speakChinese }) {
           </div>
         </div>
 
+        <RouteSwitch active={route} onClick={()=>setRoute(!route)}/>
+        {route ? <ChinaRoute MapView={ChinaSvg} places={BY_ID} details={texts}/> : <>
         <p className="text-[0.6875rem] mb-4 mt-2 px-1" style={{ color: J.mute }}>
           {t('china_map_disclaimer', '{{n}} provincias · toca cualquiera para explorar', { n: total })}
         </p>
@@ -450,6 +459,7 @@ export default function ChinaMap({ goBack, speakChinese }) {
             <DetailPanel province={selected} onClose={() => setSelectedId(null)} onSpeak={speakChinese} />
           </div>
         </div>
+        </>}
       </div>
     </div>
   );

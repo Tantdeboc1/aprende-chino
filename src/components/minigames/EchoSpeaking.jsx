@@ -19,7 +19,7 @@ import { updateChallengeProgress } from '@/utils/dailyChallenges.js';
 import {
   recognize, isSpeechRecognitionSupported, SpeechErrorCode,
 } from '@/utils/speechRecognition.js';
-import { scorePronunciation } from '@/utils/pronunciationScore.js';
+import { matchVoice } from '@/utils/voiceMatch.js';
 import { speakChineseEnhanced } from '@/utils/tts-enhanced.js';
 import { LESSON_COLORS, LESSON_NUMBERS, DEFAULT_LESSON_COLOR } from '@/styles/lessonColors.js';
 import { useLessonFilter } from '@/utils/lessonFilter.js';
@@ -75,7 +75,10 @@ export default function EchoSpeaking({ goBack, selectedLesson }) {
   // la grabación pulsando de nuevo el botón, sin esperar al timeout.
   const controlsRef = useRef(null);
   const roundScoreRef = useRef(0);
-  useEffect(() => () => { aliveRef.current = false; controlsRef.current?.abort(); }, []);
+  useEffect(() => {
+    aliveRef.current = true;
+    return () => { aliveRef.current = false; controlsRef.current?.abort(); };
+  }, []);
 
   // Frases del idioma activo (chunk por idioma); null mientras carga.
   const phrases = useTranslationPhrases();
@@ -123,13 +126,13 @@ export default function EchoSpeaking({ goBack, selectedLesson }) {
     setErrorMsg(null);
     setScoreInfo(null);
     try {
-      const { transcript } = await recognize({
+      const recognition = await recognize({
         lang: 'zh-CN', timeoutMs: 9000,
         onControls: (c) => { controlsRef.current = c; },
       });
       if (!aliveRef.current) return;
       setStatus('processing');
-      const info = scorePronunciation(current.hanzi, transcript);
+      const info = matchVoice(current.hanzi, recognition);
       setScoreInfo(info);
       setRevealed(true);      // tras el intento, mostramos la frase como corrección
       setStatus('result');

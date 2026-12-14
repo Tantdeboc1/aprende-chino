@@ -48,6 +48,7 @@ export default function StartingGuide({ characters = [], onFinish, onBack }) {
         {phase === 'result' && <>
           <p className="text-2xl font-bold mt-4" style={{ color: J.jade }}>{text.lesson} {result.lesson}</p>
           <p className="text-sm mt-3" style={{ color: J.inkSoft }}>{result.source === 'beginner' ? text.beginnerResult : text.sampleHint}</p>
+          {result.reinforce?.length > 0 && <p className="font-cn text-xl mt-3" lang="zh-Hans">{result.reinforce.join(' · ')}</p>}
           {result.perSkill && <div className="text-sm mt-3 space-y-1"><p>{text.vocabulary}: {result.perSkill.vocabulary.correct}/{result.perSkill.vocabulary.total}</p><p>{text.sentences}: {result.perSkill.grammar.correct}/{result.perSkill.grammar.total}</p></div>}
           <button style={primary} onClick={() => onFinish(result, true)}>{text.start}</button>
           <button style={button} onClick={() => onFinish(result, false)}>{text.explore}</button>

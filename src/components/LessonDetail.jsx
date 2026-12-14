@@ -1,9 +1,12 @@
+import {tr as translateExtra} from '../data/courseText';
 import { VIDEO_CATALOG, LESSON_VIDEOS } from '@/data/lessonVideos.js';
 import ReadingAid from '@/components/ui/ReadingAid.jsx';
 import { motionReduced } from '@/utils/learningPrefs.js';
 import { useLocalSnapshot } from '@/hooks/useLocalSnapshot.js';
 import WordExamples from '@/components/ui/WordExamples.jsx';
-// src/components/LessonDetail.jsx
+// Optional course supplement. Keep it outside the book's word array.
+const ExtraVocabulary=lazyWithRetry(()=>import('./HskExtras.jsx'));
+const extraTitle=translateExtra('Vocabulario extra HSK 1/2|Extra HSK 1/2 vocabulary|Vocabulaire bonus HSK 1/2|Zusatzwortschatz HSK 1/2|Vocabolario extra HSK 1/2|Vocabulário extra HSK 1/2');
 import { useState, useMemo, useEffect, useRef, Suspense } from 'react';
 import { lazyWithRetry } from '@/utils/lazyWithRetry.js';
 import { trackEvent } from '@/utils/analytics.js';
@@ -162,6 +165,7 @@ export default function LessonDetail({
     onStateChange?.(lessonNum, { showSupp, showLegend, selectedCard });
   }, [lessonNum, showSupp, showLegend, selectedCard, onStateChange]);
 
+  const [extraLesson,openExtra]=useState(null);
   const mainWords = useMemo(() => characters.filter(c => c.lesson === lessonNum && !c.isSupplementary), [characters, lessonNum]);
   const suppWords  = useMemo(() => characters.filter(c => c.lesson === lessonNum && c.isSupplementary),  [characters, lessonNum]);
   const shownWords = showSupp ? [...mainWords, ...suppWords] : mainWords;
@@ -330,6 +334,12 @@ export default function LessonDetail({
           <div>
             {hasIntro && <button type="button" className="mb-3 block min-h-11 rounded-xl border border-[var(--hair)] px-4 py-2 font-semibold"
               onClick={() => handleTabChange('study')}>{loc(locationIntro.vocabStudy, i18n.language)}</button>}
+            <button type="button" className="mb-3 w-full rounded-xl border border-[var(--hair)] px-4 py-3 font-semibold"
+              style={{color:J.jadeDeep,background:J.jadeBg}} aria-expanded={extraLesson===lessonNum}
+              onClick={()=>openExtra(extraLesson===lessonNum?null:lessonNum)}>
+              {loc(extraTitle,i18n.language)} {extraLesson===lessonNum?'−':'+'}
+            </button>
+            {extraLesson===lessonNum && <Suspense fallback={<p>…</p>}><ExtraVocabulary key={lessonNum} lesson={Number(lessonNum)}/></Suspense>}
             {/* Leyenda de símbolos. Los círculos (○ ◑ ★) no se explicaban en
                 ninguna parte y las etiquetas SRS solo tenían un title=, que
                 con el dedo no se puede leer. */}
